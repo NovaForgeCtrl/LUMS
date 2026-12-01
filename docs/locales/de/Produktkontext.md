@@ -27,7 +27,7 @@ Administratoren verwenden LUMS im täglichen Betrieb, um den Zustand der Systemf
 ## Markenverpflichtungen
 
 - Den Namen LUMS und das vorhandene Logo beibehalten.
-- Der Benutzer bezeichnet das Stadion-Theme ausdrücklich als „LUMS-Stadion“ und hat darum gebeten, dessen vorhandenes Stadion-Hintergrundbild auf dem Systemstatus-Dashboard und in der Live-Überwachung zu verwenden.
+- Der Benutzer bezeichnet das Stadium-Theme ausdrücklich als „LUMS-Stadium" und hat darum gebeten, dessen vorhandenes Stadium-Hintergrundbild auf dem Systemstatus-Dashboard und in der Live-Überwachung zu verwenden.
 
 ## Vorliegende Belege
 

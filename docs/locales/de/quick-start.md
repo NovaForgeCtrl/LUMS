@@ -1,6 +1,6 @@
 # LUMS-Schnelleinstieg – Deutsch
 
-Dies ist eine kurze Einsteigerhilfe. Viele nutzer- und adminrelevante
+Dies ist eine kurze Einsteigerhilfe. Viele nutzer- und administrationrelevante
 Dokumente sind auch in andere Sprachen übersetzt; die vollständige Übersicht
 findest du in der [Dokumentation nach Sprache](../../README.md). Die englischen
 Originale bleiben die maßgebliche Quelle und können umfassender oder aktueller
@@ -16,7 +16,7 @@ aus.
 
 ## Wenn du nur LUMS verwendest
 
-Öffne die Webadresse, die dir die Administration gegeben hat, und melde dich
+Öffne die Webadresse, die dir der Administrator gegeben hat, und melde dich
 mit deinem persönlichen Benutzerkonto an. Die verfügbaren Aktionen hängen von
 deinen Berechtigungen ab. Teile weder dein Konto noch ein Client-Token mit
 anderen Personen. Wähle die gewünschte Sprache oben rechts auf der
@@ -24,8 +24,8 @@ Anmeldeseite; nach der Anmeldung kann LUMS deine Kontoeinstellung speichern.
 
 ## Installation und Betrieb
 
-Eine Testinstallation ist kein Produktivserver. Für einen sicheren
-Produktivbetrieb brauchst du unter anderem HTTPS, ein geschütztes Secret,
+Eine Testinstallation ist kein Produktionserver. Für einen sicheren
+Produktionbetrieb brauchst du unter anderem HTTPS, ein geschütztes Secret,
 dauerhafte Datenbankablage und geprüfte Backups. Server und Linux-Clients
 werden getrennt eingerichtet. Folge der [englischen Installationsanleitung](../../../install.md)
 Schritt für Schritt; ersetze Platzhalter wie `LUMS-SERVER` und prüfe jeden

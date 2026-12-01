@@ -1,8 +1,6 @@
 # LUMS-Datenbank-Backup wiederherstellen
 
-Diese Anleitung stellt eine `.db`- oder `.db.gz`-Sicherung in einem Docker-
-Deployment wieder her. Beim Wiederherstellen wird die aktive Datenbank ersetzt.
-Arbeite sorgfältig und führe die Schritte auf dem Debian-Host aus.
+Diese Anleitung stellt eine `.db`- oder `.db.gz`-Sicherung in einem Docker-Deployment wieder her. Beim Wiederherstellen wird die aktive Datenbank ersetzt. Arbeite sorgfältig und führe die Schritte auf dem Debian-Host aus.
 
 ## Voraussetzungen
 

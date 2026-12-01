@@ -120,20 +120,20 @@ LUMS versucht nicht, diese zu ersetzen.
 
 Stattdessen bietet LUMS eine Verwaltungsebene um diese Werkzeuge, damit Administratoren zentral Fragen wie diese beantworten können:
 
-* Which clients exist?
-* Which software is installed?
-* Which updates are available?
-* Which packages should be installed or removed?
-* Which update jobs are running?
-* What happened during an update?
-* Did the client successfully report the result?
-* Was a reboot required?
-* Can an interrupted job recover safely?
-* Who initiated an administrative action?
+* Welche Clients existieren?
+* Welche Software ist installiert?
+* Welche Updates sind verfügbar?
+* Welche Pakete sollten installiert oder entfernt werden?
+* Welche Update-Aufträge werden ausgeführt?
+* Was ist während eines Updates geschehen?
+* Hat der Client das Ergebnis erfolgreich gemeldet?
+* War ein Neustart erforderlich?
+* Kann ein unterbrochener Job sicher wiederhergestellt werden?
+* Wer hat eine administrative Aktion eingeleitet?
 
-The goal is not to hide the underlying Linux package manager.
+Das Ziel ist nicht, den zugrunde liegenden Linux-Paketmanager zu verbergen.
 
-The goal is to make its operation **manageable and auditable**.
+Das Ziel ist, seinen Betrieb **verwaltbar und nachvollziehbar** zu machen.
 
 ---
 
@@ -152,9 +152,9 @@ Administratoren können:
 * register clients
 * disable clients
 * rotate client tokens
-* inspect client status
-* monitor client reporting
-* view client telemetry (CPU, memory, network when telemetry is enabled)
+* Inspizieren Sie den Client-Status
+* Überwachen Sie die Client-Meldung
+* Zeigen Sie Client-Telemetrie an (CPU, Speicher, Netzwerk wenn Telemetrie aktiviert ist)
 
 ---
 
@@ -182,8 +182,8 @@ Das `/health`-Dashboard bietet:
 * 1-hour, 24-hour, and 7-day historical views
 * Client filtering (by status, stale telemetry, high load)
 * Searchable client list with sortable columns
-* Automatic data refresh every 5 seconds
-* Latest backup status
+* Automatische Datenaktualisierung alle 5 Sekunden
+* Aktuellster Backup-Status
 
 Telemetrie-Daten werden 7 Tage lang gespeichert. Die Telemetrie-Übermittlung erfolgt ungefähr alle 5 Sekunden, wenn der systemd-Timer des Agenten aktiviert ist und der Client den Server erreichen kann.
 
@@ -193,12 +193,12 @@ Telemetrie-Daten werden 7 Tage lang gespeichert. Die Telemetrie-Übermittlung er
 
 LUMS bietet ein optionales Themensystem mit sechs visuellen Themen:
 
-* **standard** - default LUMS interface
-* **LUMSStadium** - alternative corporate theme
-* **golf** - calming aesthetic
-* **nerd** - developer-focused theme
-* **geek** - technical theme
-* **admin** - administrator-specific theme
+* **standard** - Standard-LUMS-Schnittstelle
+* **LUMSStadium** - Alternative Corporate-Theme
+* **golf** - Beruhigendes Design
+* **nerd** - Entwicklerzentrierte Theme
+* **geek** - Technische Theme
+* **admin** - Spezifische Administratortheме
 
 Themen sind nur visuell und ändern nicht die Authentifizierung, Autorisierung, Update-Ausführung oder Sicherheitskontrollen. Die Theme-Voreinstellung wird im Browser-Speicher gespeichert und bleibt über Sitzungen hinweg bestehen.
 
@@ -331,10 +331,10 @@ Die Client-Kommunikation wird mit pro-Client-Tokens authentifiziert.
 
 Tokens sind:
 
-* individually assigned
-* rotatable
-* stored server-side only as SHA-256 digests
-* validated before accepting client reports
+* individuell zugewiesen
+* rotierbar
+* serverseitig nur als SHA-256-Digests gespeichert
+* validiert, bevor Client-Berichte akzeptiert werden
 
 Die Token-Rotation ermöglicht einem Administrator, eine zuvor ausgegebene Client-Anmeldedaten zu invalidieren, ohne den Client neu zu erstellen.
 
@@ -380,23 +380,23 @@ Dies umfasst sicherheitsempfindliche Operationen wie authentifizierungsbezogene 
 
 ---
 
-## Design Principle
+## Designprinzip
 
-LUMS follows a simple principle:
+LUMS folgt einem einfachen Prinzip:
 
-> **Make Linux update management visible, controlled, recoverable, and auditable — without hiding the Linux tools underneath.**
+> **Machen Sie Linux-Update-Management sichtbar, kontrolliert, wiederherstellbar und nachvollziehbar – ohne die Linux-Tools darunter zu verbergen.**
 
-## Architecture
+## Architektur
 
-LUMS separates management, execution, and persistence into clearly defined components.
+LUMS trennt Management, Ausführung und Persistenz in klar definierte Komponenten.
 
-The server is responsible for orchestration and policy.
+Der Server ist verantwortlich für Orchestrierung und Richtlinien.
 
-The client is responsible for local system interaction.
+Der Client ist verantwortlich für lokale Systeminteraktion.
 
-The package manager remains responsible for actually installing, removing, or updating software.
+Der Paketmanager bleibt verantwortlich für die tatsächliche Installation, das Entfernen oder die Aktualisierung von Software.
 
-This separation is intentional.
+Diese Trennung ist beabsichtigt.
 
 ```text
 Browser
@@ -417,24 +417,24 @@ Browser
 │  SQLite Persistence                       │
 └───────────────────┬──────────────────────┘
                     │
-                    │ HTTPS / Client API
+                    │ HTTPS / Client-API
                     ▼
 ┌──────────────────────────────────────────┐
-│               LUMS Agent                  │
+│               LUMS-Agent                  │
 │                                          │
-│  Authentication                          │
-│  Inventory Reporting                     │
-│  Update Detection                        │
-│  Package Search                          │
-│  Job Execution                           │
-│  Result Reporting                        │
-│  Reboot Detection                        │
-│  Idle Detection                          │
+│  Authentifizierung                       │
+│  Inventarberichte                        │
+│  Update-Erkennung                        │
+│  Paketsuche                              │
+│  Job-Ausführung                          │
+│  Ergebnisberichte                        │
+│  Neustart-Erkennung                      │
+│  Idle-Erkennung                          │
 └───────────────────┬──────────────────────┘
                     │
                     ▼
           ┌────────────────────┐
-          │ Package Manager    │
+          │ Paketmanager       │
           │                    │
           │ APT / dpkg         │
           │ pacman             │
@@ -443,102 +443,102 @@ Browser
 
 ---
 
-## Server Components
+## Server-Komponenten
 
-The LUMS server provides the central management layer.
+Der LUMS-Server bietet die zentrale Verwaltungsebene.
 
-### Web Application
+### Webanwendung
 
-The web application provides the administrative interface for:
+Die Webanwendung bietet die Verwaltungsoberfläche für:
 
-* client management
-* software inventory
-* update information
-* update jobs
-* package management
-* update history
-* user management
-* system maintenance
+* Clientverwaltung
+* Softwareinventar
+* Update-Informationen
+* Update-Aufträge
+* Paketverwaltung
+* Update-Verlauf
+* Benutzerverwaltung
+* Systemwartung
 
-The interface respects the current user's RBAC role.
+Die Schnittstelle beachtet die RBAC-Rolle des aktuellen Benutzers.
 
-Frontend visibility is therefore adapted to the user's permissions, but authorization is always enforced server-side as well.
+Die Frontend-Sichtbarkeit wird daher an die Berechtigungen des Benutzers angepasst, aber die Autorisierung wird auch immer serverseitig erzwungen.
 
 ---
 
 ### API
 
-The API connects the web interface and Linux clients to the server-side application logic.
+Die API verbindet die Webschnittstelle und Linux-Clients mit der serverseitigen Anwendungslogik.
 
-It handles operations such as:
+Sie behandelt Operationen wie:
 
-* client registration and management
-* client reports
-* package searches
-* package-search results
-* update jobs
-* job results
-* user management
-* audit events
+* Client-Registrierung und -Verwaltung
+* Client-Berichte
+* Paketsuchen
+* Paketsuche-Ergebnisse
+* Update-Aufträge
+* Job-Ergebnisse
+* Benutzerverwaltung
+* Audit-Ereignisse
 
-API endpoints validate their input before performing state-changing operations.
+API-Endpunkte validieren ihre Eingabe, bevor sie zustandsändernde Operationen ausführen.
 
 ---
 
-### Authentication and Sessions
+### Authentifizierung und Sitzungen
 
-Administrative users authenticate through the LUMS web application.
+Administrative Benutzer authentifizieren sich über die LUMS-Webanwendung.
 
-Sessions are server-controlled and support explicit session revocation.
+Sitzungen werden vom Server gesteuert und unterstützen explizite Sitzungswiderrufungen.
 
-Authentication security includes:
+Die Authentifizierungssicherheit umfasst:
 
-* password hashing using Argon2
-* session management
-* session revocation
-* login rate limiting
-* CSRF protection
-* role-based authorization
+* Passwort-Hashing mit Argon2
+* Sitzungsverwaltung
+* Sitzungswiderruf
+* Login-Ratenbegrenzung
+* CSRF-Schutz
+* rollenbasierte Autorisierung
 
-Client authentication is separate from administrative authentication.
+Client-Authentifizierung ist getrennt von administrativer Authentifizierung.
 
 ---
 
 ### RBAC
 
-LUMS combines role templates with per-user permissions. The Administrator,
-Operator, and Viewer templates provide starting permission sets that can be
-customized for each account.
+LUMS kombiniert Rollenvorlagen mit benutzerbasierten Berechtigungen. Die Vorlagen Administrator,
+Operator und Viewer bieten Ausgangssätze von Berechtigungen, die für jedes Konto
+angepasst werden können.
 
-Authorization is enforced on the server using the account's stored permissions.
+Die Autorisierung wird auf dem Server unter Verwendung der gespeicherten Berechtigungen des Kontos durchgesetzt.
 
-The frontend additionally hides functionality that the user's permissions do
-not allow.
+Das Frontend blendet zusätzlich Funktionalität aus, die die
+Berechtigungen des Benutzers nicht erlauben.
 
-This means that hiding a button is never treated as a security boundary.
+Dies bedeutet, dass das Verbergen einer Schaltfläche niemals als Sicherheitsgrenze behandelt wird.
 
 ---
 
-### SQLite Persistence
+### SQLite-Persistenz
 
-LUMS uses SQLite for persistent application state.
+LUMS verwendet SQLite für persistenten Anwendungszustand.
 
-The database stores information such as:
+Die Datenbank speichert Informationen wie:
 
-* users
-* sessions
-* clients
-* client authentication state
-* software inventory
-* available updates
-* update jobs
-* package-level job results
-* package-search requests and results
-* audit information
+* Benutzer
+* Sitzungen
+* Clients
+* Client-Authentifizierungsstatus
+* Softwareinventar
+* verfügbare Updates
+* Update-Aufträge
+* Ergebnisse auf Paketebene
+* Paketsuche-Anfragen und -Ergebnisse
+* Audit-Informationen
 
-The application explicitly enables SQLite foreign-key enforcement for database connections.
+Die Anwendung aktiviert explizit die SQLite-Fremdschlüssel-Durchsetzung für Datenbankverbindungen.
 
-The current production SQLite baseline is:
+Die aktuelle produktive SQLite-Baseline ist:
 
 ```text
 journal_mode = wal
@@ -547,106 +547,106 @@ synchronous = 2
 foreign_keys = ON
 ```
 
-LUMS uses SQLite WAL mode in the current production configuration.
+LUMS nutzt SQLite WAL-Modus in der aktuellen produktiven Konfiguration.
 
 ---
 
-## Container Architecture
+## Container-Architektur
 
-The LUMS server is deployed as a hardened Docker container.
+Der LUMS-Server wird als gehärteter Docker-Container bereitgestellt.
 
-The application container is intentionally treated as disposable.
+Der Anwendungs-Container wird absichtlich als verwerfbar behandelt.
 
-Persistent application state is stored in the dedicated Docker volume:
+Der persistente Anwendungszustand wird im dedizierten Docker-Volume gespeichert:
 
 ```text
 lums-data
 ```
 
-The production container uses a read-only root filesystem.
+Der produktive Container nutzt ein schreibgeschütztes Root-Dateisystem.
 
-Writable locations are deliberately restricted to required runtime and persistent storage paths.
+Schreibbare Orte sind bewusst auf erforderliche Laufzeit- und persistente Speicherpfade beschränkt.
 
-The production security baseline includes:
+Die produktive Sicherheits-Baseline umfasst:
 
 ```text
-read-only root filesystem
-all Linux capabilities dropped
+schreibgeschütztes Root-Dateisystem
+alle Linux-Capabilities gelöscht
 no-new-privileges
-restricted /tmp
-restricted /run
-read-only secret mount
-dedicated persistent data volume
-non-root application user
+eingeschränktes /tmp
+eingeschränktes /run
+schreibgeschützter Secret-Mount
+dediziertes persistentes Daten-Volume
+Nicht-Root-Anwendungsbenutzer
 ```
 
-The application is exposed internally through:
+Die Anwendung wird intern über bereitgestellt:
 
 ```text
 127.0.0.1:5050
 ```
 
-External HTTPS access is provided through the reverse proxy.
+Externer HTTPS-Zugriff wird durch den Reverse-Proxy bereitgestellt.
 
 ---
 
-## Persistent and Disposable Components
+## Persistente und verwerfbare Komponenten
 
-LUMS separates persistent state from replaceable runtime components.
+LUMS trennt den persistenten Zustand von ersetzbaren Laufzeitkomponenten.
 
 ```text
 Persistent
-├── SQLite database
-├── client state
-├── user state
-├── job state
-└── audit state
+├── SQLite-Datenbank
+├── Client-Zustand
+├── Benutzer-Zustand
+├── Job-Zustand
+└── Audit-Zustand
 
-Disposable
-├── Docker container
-├── application process
-└── generated runtime state
+Verwerfbar
+├── Docker-Container
+├── Anwendungsprozess
+└── Generierter Laufzeitzustand
 ```
 
-Replacing the application container therefore does not inherently remove the LUMS database.
+Das Ersetzen des Anwendungs-Containers entfernt daher nicht inhärent die LUMS-Datenbank.
 
-This separation is important for upgrades and recovery.
+Diese Trennung ist wichtig für Upgrades und Wiederherstellung.
 
 ---
 
-## Client Architecture
+## Client-Architektur
 
-The Linux client consists of several cooperating components.
+Der Linux-Client besteht aus mehreren zusammenarbeitenden Komponenten.
 
-### LUMS Agent
+### LUMS-Agent
 
-The agent is responsible for interaction with the LUMS server and the local Linux system.
+Der Agent ist verantwortlich für die Interaktion mit dem LUMS-Server und dem lokalen Linux-System.
 
-Current agent version:
+Aktuelle Agent-Version:
 
 ```text
 1.7.0
 ```
 
-The agent handles:
+Der Agent behandelt:
 
-* authentication
-* inventory collection
-* update detection
-* package search
-* package operations
-* update-job execution
-* result reporting
-* reboot detection
-* idle-state handling
+* Authentifizierung
+* Inventarerfassung
+* Update-Erkennung
+* Paketsuche
+* Paketoperationen
+* Update-Job-Ausführung
+* Ergebnisberichte
+* Neustart-Erkennung
+* Idle-State-Handling
 
 ---
 
-### Package Manager Layer
+### Paketmanager-Schicht
 
-The package-manager layer provides a controlled abstraction around the native Linux package manager.
+Die Paketmanager-Schicht bietet eine kontrollierte Abstraktion um den nativen Linux-Paketmanager.
 
-The agent does not require LUMS to replace the package manager.
+Der Agent erfordert nicht, dass LUMS den Paketmanager ersetzt.
 
 Instead:
 

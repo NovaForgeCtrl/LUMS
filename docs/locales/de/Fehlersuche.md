@@ -1,19 +1,19 @@
 # LUMS Fehlerbehebung
 
-This guide provides troubleshooting procedures for the LUMS server, Linux agents, execution watcher, update jobs, authentication, package management, database, and Docker deployment.
+Dieser Leitfaden bietet Fehlerbehebungsverfahren für den LUMS-Server, Linux-Agenten, Ausführungs-Watcher, Update-Jobs, Authentifizierung, Paketverwaltung, Datenbank und Docker-Bereitstellung.
 
-The troubleshooting process should always begin with **observation before modification**.
+Der Fehlerbehebungsprozess sollte immer mit **Beobachtung vor Änderung** beginnen.
 
-The objective is to identify the first component where the expected behavior stops without unnecessarily changing configuration, database state, credentials, or security controls.
+Ziel ist es, die erste Komponente zu identifizieren, an der das erwartete Verhalten stoppt, ohne unnötigerweise die Konfiguration, den Datenbankstatus, die Anmeldeinformationen oder Sicherheitssteuerungen zu ändern.
 
 ---
 
 ## Erste Schritte: Sichere Fehlerbehebung
 
-If you are new to Linux, an error does not automatically mean that data has
-been lost. Do not change several things at once. Start with the checks below
-and note **when** the problem occurs and **what action** happened immediately
-before it.
+Wenn du mit Linux neu bist, bedeutet ein Fehler nicht automatisch, dass Daten
+verloren gingen. Ändern Sie nicht mehrere Dinge gleichzeitig. Beginnen Sie mit den folgenden Prüfungen
+und beachten Sie **wann** das Problem auftritt und **welche Aktion** unmittelbar
+davor stattgefunden hat.
 
 ### Erste Überprüfungen auf dem LUMS-Server
 
@@ -24,10 +24,10 @@ sudo systemctl status nginx --no-pager
 sudo nginx -t
 ```
 
-`docker ps -a` also shows stopped containers. `docker logs` reads recent
-application messages. `systemctl status` shows whether Nginx is running;
-`nginx -t` checks its configuration without changing it. If `nginx -t` fails,
-do **not** reload Nginx until the cause has been corrected.
+`docker ps -a` zeigt auch gestoppte Container. `docker logs` liest aktuelle
+Anwendungsmeldungen. `systemctl status` zeigt, ob Nginx läuft;
+`nginx -t` überprüft die Konfiguration, ohne sie zu ändern. Wenn `nginx -t` fehlschlägt,
+laden Sie Nginx **nicht** neu, bis die Ursache korrigiert wurde.
 
 ### Erste Überprüfungen auf einem verwalteten Client
 
@@ -38,33 +38,33 @@ sudo systemctl status lums-agent-watcher.service --no-pager
 sudo journalctl -u lums-agent-watcher.service -n 100 --no-pager
 ```
 
-The Agent and Watcher are separate services: a successful Agent report does
-not prove that the Watcher can run update jobs. For a `oneshot` service,
-`inactive` can be normal after a successful run; check the result and log
-messages as well.
+Der Agent und Watcher sind separate Dienste: Ein erfolgreicher Agent-Bericht
+beweist nicht, dass der Watcher Update-Jobs ausführen kann. Bei einem `oneshot`-Dienst
+kann `inactive` nach einem erfolgreichen Lauf normal sein. Prüfen Sie das Ergebnis und die
+Meldungen im Protokoll.
 
 ### Vor dem Teilen der Befehlsausgabe
 
-Check logs and configuration for passwords, client tokens, session or API
-keys, private keys, and personal information. Never share secret-file contents
-or complete environment-variable values. If you need help, share only the
-relevant error messages after removing sensitive information.
+Überprüfen Sie Protokolle und Konfiguration auf Passwörter, Client-Tokens, Sitzungs- oder
+API-Schlüssel, private Schlüssel und persönliche Daten. Teilen Sie niemals die Inhalte
+der Secret-Datei oder komplette Umgebungsvariablenwerte. Wenn Sie Hilfe benötigen, teilen Sie nur die
+relevanten Fehlermeldungen nach dem Entfernen sensibler Daten.
 
-**Do not start by** deleting the database or Docker volume, running the
-container as privileged, disabling security options, removing package-manager
-lock files, or rotating tokens. These actions can damage data, erase evidence,
-or make the problem worse. If a check fails, save its output and continue to
-the relevant section below.
+**Beginnen Sie nicht damit**, die Datenbank oder das Docker-Volume zu löschen, den
+Container mit erhöhten Rechten auszuführen, Sicherheitsoptionen zu deaktivieren, Sperrzeichnisse der Paketmanager zu entfernen oder Tokens zu rotieren. Diese Aktionen
+können Daten beschädigen, Nachweise löschen
+oder das Problem verschlimmern. Wenn eine Überprüfung fehlschlägt, speichern Sie die Ausgabe und gehen Sie zu
+dem entsprechenden Abschnitt unten.
 
 ---
 
 # 1. Fehlerbehebungsphilosophie
 
-LUMS consists of several independent components.
+LUMS besteht aus mehreren unabhängigen Komponenten.
 
-A successful client report does not automatically mean that update execution is working.
+Ein erfolgreicher Client-Bericht bedeutet nicht automatisch, dass die Update-Ausführung funktioniert.
 
-The main operational path is:
+Der Hauptbetriebspfad ist:
 
 ```text
 Linux Client
@@ -86,7 +86,7 @@ Linux Client
          SQLite
 ```
 
-Update execution adds the package-management layer:
+Update-Ausführung fügt die Paketverwaltungsebene hinzu:
 
 ```text
 Browser
@@ -119,35 +119,35 @@ LUMS API
 SQLite
 ```
 
-When troubleshooting, identify the **first failing component**.
+Identifizieren Sie bei der Fehlerbehebung **die erste ausfallende Komponente**.
 
-For example:
+Beispiel:
 
 ```text
-Agent report fails
+Agent-Bericht fehlgeschlagen
     ↓
-Check agent service
+Prüfen Sie den Agent-Dienst
     ↓
-Check network
+Prüfen Sie das Netzwerk
     ↓
-Check TLS
+Prüfen Sie TLS
     ↓
-Check client token
+Prüfen Sie das Client-Token
     ↓
-Check LUMS API
+Prüfen Sie die LUMS-API
 ```
 
-Do not immediately:
+Führen Sie nicht sofort aus:
 
-* modify the database
-* delete the Docker volume
-* reinstall the Agent
-* rotate credentials
-* remove package-manager lock files
-* disable security controls
-* make the container privileged
+* die Datenbank ändern
+* das Docker-Volume löschen
+* den Agenten neu installieren
+* Anmeldeinformationen rotieren
+* Sperrzeichnisse des Paketmanagers entfernen
+* Sicherheitssteuerungen deaktivieren
+* den Container mit erhöhten Rechten ausführen
 
-These actions can destroy useful diagnostic information or create additional problems.
+Diese Aktionen können nützliche Diagnoseinformationen zerstören oder zusätzliche Probleme verursachen.
 
 ---
 
