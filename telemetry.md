@@ -9,14 +9,15 @@ sends measurements to the LUMS server.
 The server stores telemetry samples and exposes an authenticated history API
 used by the client telemetry dashboard.
 
-Telemetry is separate from the existing LUMS reporting Agent and Watcher.
-It does not replace either component or perform package updates.
+Telemetry is separate from the existing LUMS Agent (1.7.0) and Execution Watcher (1.2.1).
+The Telemetry Collector (1.1.0) is an optional separate component. It does not replace either
+component or perform package updates.
 
 ## Components
 
 | Component | Responsibility |
 | --- | --- |
-| `agent/telemetry.py` | Collects CPU, memory, host, network, sensor, service and container metrics |
+| `agent/telemetry.py` | Telemetry Collector (1.1.0): Collects CPU, memory, host, network, sensor, service and container metrics |
 | `agent/lums-telemetry.service` | Runs the telemetry agent as a restricted systemd service |
 | `agent/lums-telemetry.timer` | Schedules recurring telemetry collection |
 | `server/app.py` | Authenticates submissions, validates metrics and stores samples |

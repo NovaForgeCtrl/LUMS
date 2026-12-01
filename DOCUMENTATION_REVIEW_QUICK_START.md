@@ -22,7 +22,7 @@
 
 A comprehensive review compared the LUMS documentation against the actual codebase to ensure:
 - ✅ Version numbers are correct
-- ✅ Architecture descriptions are accurate  
+- ✅ Architecture descriptions are accurate
 - ✅ Security documentation is current
 - ✅ Operational procedures are valid
 - ✅ Configuration details match code

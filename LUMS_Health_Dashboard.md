@@ -12,13 +12,13 @@ selected LUMS and fleet state:
 - alert history and detected telemetry interruptions;
 - whether the configured backup directory can be inspected and the latest
   backup file that the application recognizes, and the last successful backup
-  creation recorded in the audit log.
+  creation recorded in the audit log;
 - optional Wazuh and Suricata systemd service-state rows when configured.
 
 Detailed per-client host and network readings, temperatures, service and
-container states, and security-event summaries are on the separate
+container states, and security event summaries are on the separate
 `/monitoring` page. The telemetry unit has read-only access to the system
-journal for event summaries; it does not send raw log messages, usernames or
+journal for event summaries; it does not send raw log messages, usernames, or
 source addresses. Container details are unavailable unless the telemetry
 service account can inspect the runtime without additional privileges. These
 pages do not prove that the host, Docker daemon, reverse proxy, network, or
