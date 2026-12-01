@@ -58,7 +58,7 @@ the path, for example `weekend/lums-backup-....db.gz`.
 
 ```bash
 BACKUP_ROOT=/mnt/lums-nas-backups
-BACKUP_FILE=lums-backup-DATEINAME.db.gz
+BACKUP_FILE=lums-backup-FILENAME.db.gz
 LUMS_VOLUME=lums-data
 LUMS_IMAGE=lums:SET-TO-ACTIVE-IMAGE-TAG
 ```

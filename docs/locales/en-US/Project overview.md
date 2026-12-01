@@ -313,7 +313,7 @@ The authenticated health dashboard at `/health` summarizes the database status,
 client reporting status, backup-storage visibility, and CPU/memory telemetry
 when telemetry is configured. It is a quick operational view, not a substitute
 for checking container, reverse-proxy, host, and backup logs or for performing
-a restore test. See [LUMS_Health_Dashboard.md](../../../LUMS_Health_Dashboard.md).
+a restore test. See [LUMS Health Dashboard](LUMS%20Health%20Dashboard.md).
 
 ---
 
