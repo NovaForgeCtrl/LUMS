@@ -19,46 +19,46 @@ help; do not share accounts or use a client token as a web password.
 [administration guide](administration.md). If something goes wrong, use the
 [troubleshooting guide](troubleshooting.md). These detailed technical guides
 are maintained in English; translated guides are listed in
-[`docs/README.md`](docs/README.md). Translation coverage can vary, so use the
-English source when a localized procedure is incomplete or differs.
+[`docs/README.md`](docs/README.md). La couverture de la traduction peut varier, donc utilisez la
+source anglaise lorsqu'une procédure localisée est incomplète ou diffère.
 **Vous installez ou exploitez LUMS ?** Commencez par le [guide d'installation](<Installation et mises à niveau.md>), puis lisez le [guide d'administration](<Administration et sauvegardes.md>). Si quelque chose ne va pas, utilisez le [guide de dépannage](Dépannage.md). Des guides traduits sont également disponibles, mais leur couverture peut différer des références techniques en anglais. L'[index de la documentation](../../README.md) répertorie les versions linguistiques disponibles.
 
 A test run or a successfully built Docker image is **not** a production
-installation. A production deployment also needs HTTPS, a protected application
-secret, persistent data, verified backups, and a hardened container. Do not
-copy production commands until you have checked their placeholders and storage
-paths against your own installation.
+installation. Un déploiement en production nécessite également HTTPS, un secret d'application protégé,
+des données persistantes, des sauvegardes vérifiées et un conteneur durci. Ne
+copiez pas les commandes de production avant d'avoir vérifié leurs espaces réservés et leurs chemins de stockage
+par rapport à votre propre installation.
 
-### Web interface languages
+### Langues de l'interface web
 
-The web interface offers German, English (US and UK), French, Spanish,
-Simplified Chinese, Japanese, Polish, Swedish, Norwegian Bokmål, and Finnish.
-Choose a language from the upper-right corner of the login page. If you do not
-choose one, LUMS tries to use the browser language; after sign-in, a language
-saved to your account takes precedence. Some technical or dynamic text may
-remain in its original language when a translation is not available. Markdown
-guides are separate from the web interface and are not translated
-automatically.
+L'interface web offre l'allemand, l'anglais (américain et britannique), le français, l'espagnol,
+le chinois simplifié, le japonais, le polonais, le suédois, le bokmal norvégien et le finnois.
+Choisissez une langue depuis le coin supérieur droit de la page de connexion. Si vous ne
+en choisissez pas une, LUMS essaie d'utiliser la langue du navigateur ; après la connexion, une langue
+enregistrée dans votre compte prend la priorité. Certains textes techniques ou dynamiques peuvent
+rester dans leur langue d'origine lorsqu'une traduction n'est pas disponible. Les guides Markdown
+sont séparés de l'interface web et ne sont pas traduits automatiquement.
 
 ---
 
-LUMS is a Linux update management server designed to provide controlled, auditable, and secure software and update management for Linux clients.
+LUMS est un serveur de gestion des mises à jour Linux conçu pour fournir une gestion
+contrôlée, vérifiable et sécurisée des logiciels et mises à jour pour les clients Linux.
 
-Instead of relying on uncontrolled client-side update activity, LUMS provides a central management layer for software inventory, update detection, package operations, update jobs, execution monitoring, and result reporting.
+Au lieu de compter sur une activité de mise à jour côté client incontrôlée, LUMS fournit une couche de gestion centralisée pour l'inventaire des logiciels, la détection des mises à jour, les opérations de paquets, les jobs de mise à jour, la surveillance de l'exécution et la génération de rapports.
 
-LUMS is designed for environments where updates should be **visible, controlled, traceable, and recoverable**.
+LUMS est conçu pour les environnements où les mises à jour doivent être **visibles, contrôlées, traçables et récupérables**.
 
 ---
 
 Qu'est-ce que LUMS?
 
-LUMS (**Linux Update Management Server**) consists of a central server and lightweight Linux clients.
+LUMS (**Linux Update Management Server** - Serveur de gestion des mises à jour Linux) se compose d'un serveur central et de clients Linux légers.
 
-The server provides the management interface, API, authentication, authorization, job management, audit logging, and persistent state.
+Le serveur fournit l'interface de gestion, l'API, l'authentification, l'autorisation, la gestion des jobs, l'enregistrement d'audit et l'état persistant.
 
-The client-side agent performs local package-manager operations and reports the results back to the server.
+L'agent côté client effectue les opérations du gestionnaire de paquets local et rapporte les résultats au serveur.
 
-The basic architecture is:
+L'architecture de base est :
 
 ```text
                     ┌──────────────────────┐
@@ -95,26 +95,26 @@ The basic architecture is:
 
 Pourquoi LUMS?
 
-Linux systems already provide excellent package-management tools.
+Les systèmes Linux fournissent déjà d'excellents outils de gestion des paquets.
 
-LUMS does not attempt to replace them.
+LUMS ne cherche pas à les remplacer.
 
-Instead, LUMS provides a management layer around those tools so that administrators can centrally answer questions such as:
+À la place, LUMS fournit une couche de gestion autour de ces outils pour que les administrateurs puissent répondre de manière centralisée à des questions telles que :
 
-* Which clients exist?
-* Which software is installed?
-* Which updates are available?
-* Which packages should be installed or removed?
-* Which update jobs are running?
-* What happened during an update?
-* Did the client successfully report the result?
-* Was a reboot required?
-* Can an interrupted job recover safely?
-* Who initiated an administrative action?
+* Quels clients existent ?
+* Quel logiciel est installé ?
+* Quelles mises à jour sont disponibles ?
+* Quels paquets doivent être installés ou supprimés ?
+* Quels jobs de mise à jour sont en cours d'exécution ?
+* Que s'est-il passé lors d'une mise à jour ?
+* Le client a-t-il rapporté le résultat avec succès ?
+* Un redémarrage était-il requis ?
+* Un job interrompu peut-il récupérer en toute sécurité ?
+* Qui a lancé une action administrative ?
 
-The goal is not to hide the underlying Linux package manager.
+L'objectif n'est pas de masquer le gestionnaire de paquets Linux sous-jacent.
 
-The goal is to make its operation **manageable and auditable**.
+L'objectif est de rendre son fonctionnement **gérable et vérifiable**.
 
 ---
 
@@ -124,108 +124,108 @@ The goal is to make its operation **manageable and auditable**.
 
 LUMS maintains registered Linux clients and their authentication state.
 
-Each client receives an individual authentication token.
+Chaque client reçoit un jeton d'authentification individuel.
 
-Client tokens are not stored as plaintext credentials. The server stores a SHA-256 digest and validates incoming client authentication against that digest.
+Les jetons client ne sont pas stockés en tant que credentials en texte brut. Le serveur stocke un digest SHA-256 et valide l'authentification client entrante par rapport à ce digest.
 
-Administrators can:
+Les administrateurs peuvent :
 
-* register clients
-* disable clients
-* rotate client tokens
+* enregistrer des clients
+* désactiver des clients
+* effectuer la rotation des jetons client
 * inspect client status
 * monitor client reporting
 * view client telemetry (CPU, memory, network when telemetry is enabled)
 
 ---
 
-### Software Inventory
+### Inventaire des logiciels
 
-Clients report their installed software to the LUMS server.
+Les clients rapportent leurs logiciels installés au serveur LUMS.
 
-The server stores the inventory and exposes it through the management interface.
+Le serveur stocke l'inventaire et l'expose via l'interface de gestion.
 
-The installed-software view is intentionally separate from package-management search.
+La vue des logiciels installés est intentionnellement séparée de la recherche de gestion des paquets.
 
-This allows administrators and read-only users to inspect installed software without automatically exposing package-management operations.
-
----
-
-### Fleet Telemetry and Health Dashboard
-
-The optional telemetry system monitors CPU utilization, memory utilization, and network traffic across the fleet.
-
-The `/health` dashboard provides:
-
-* Real-time client status (online, unknown, offline)
-* CPU and memory utilization charts (line, area, or current-value gauges)
-* Network traffic monitoring (receive/transmit bytes per second)
-* 1-hour, 24-hour, and 7-day historical views
-* Client filtering (by status, stale telemetry, high load)
-* Searchable client list with sortable columns
-* Automatic data refresh every 5 seconds
-* Latest backup status
-
-Telemetry data is retained for 7 days. Telemetry submission occurs approximately every 5 seconds when the agent's systemd timer is enabled and the client can reach the server.
+Cela permet aux administrateurs et aux utilisateurs en lecture seule d'inspecter les logiciels installés sans exposer automatiquement les opérations de gestion des paquets.
 
 ---
 
-### Theme System
+### Tableau de bord de télémétrie et d'état de la flotte
 
-LUMS includes an optional theme system providing six visual themes:
+Le système de télémétrie optionnel surveille l'utilisation du CPU, l'utilisation de la mémoire et le trafic réseau sur l'ensemble de la flotte.
 
-* **standard** - default LUMS interface
-* **LUMSStadium** - alternative corporate theme
-* **golf** - calming aesthetic
-* **nerd** - developer-focused theme
-* **geek** - technical theme
-* **admin** - administrator-specific theme
+Le tableau de bord `/health` fournit :
 
-Themes are visual presentation only and do not modify authentication, authorization, update execution, or security controls. Theme preference is stored in browser local storage and persists across sessions.
+* État client en temps réel (en ligne, inconnu, hors ligne)
+* Graphiques d'utilisation du CPU et de la mémoire (ligne, zone ou jauges de valeur actuelle)
+* Surveillance du trafic réseau (octets reçus/transmis par seconde)
+* Vues historiques de 1 heure, 24 heures et 7 jours
+* Filtrage des clients (par statut, télémétrie obsolète, charge élevée)
+* Liste des clients consultable avec colonnes triables
+* Actualisation automatique des données toutes les 5 secondes
+* Dernier statut de sauvegarde
 
----
-
-### Update Inventory
-
-Clients periodically determine whether package updates are available.
-
-The server stores the reported update information and makes it available to authorized users.
-
-Update information can be used as the basis for controlled update jobs.
+Les données de télémétrie sont conservées pendant 7 jours. La soumission de télémétrie se produit environ toutes les 5 secondes lorsque la minuterie systemd de l'agent est activée et que le client peut atteindre le serveur.
 
 ---
 
-### Package Management
+### Système de thèmes
 
-LUMS provides package-management operations through the client agent.
+LUMS inclut un système de thèmes optionnel fournissant six thèmes visuels :
 
-Supported package operations include:
+* **standard** - interface LUMS par défaut
+* **LUMSStadium** - thème corporatif alternatif
+* **golf** - esthétique apaisante
+* **nerd** - thème axé développeur
+* **geek** - thème technique
+* **admin** - thème spécifique aux administrateurs
+
+Les thèmes ne concernent que la présentation visuelle et ne modifient pas l'authentification, l'autorisation, l'exécution des mises à jour ou les contrôles de sécurité. La préférence de thème est stockée dans le stockage local du navigateur et persiste d'une session à l'autre.
+
+---
+
+### Inventaire des mises à jour
+
+Les clients déterminent périodiquement s'il y a des mises à jour de paquets disponibles.
+
+Le serveur stocke les informations de mise à jour rapportées et les met à disposition des utilisateurs autorisés.
+
+Les informations de mise à jour peuvent servir de base à des jobs de mise à jour contrôlés.
+
+---
+
+### Gestion des paquets
+
+LUMS fournit les opérations de gestion des paquets via l'agent client.
+
+Les opérations de paquets supportées incluent :
 
 * `INSTALL_PACKAGE`
 * `REMOVE_PACKAGE`
 * `UPDATE_PACKAGE`
 * `UPDATE_SYSTEM`
 
-The package-management layer abstracts the underlying package manager.
+La couche de gestion des paquets abstrait le gestionnaire de paquets sous-jacent.
 
-Current supported package-manager families are:
+Les familles de gestionnaires de paquets actuellement supportées sont :
 
-* **Debian / Ubuntu:** APT / dpkg
-* **Arch Linux:** pacman
+* **Debian / Ubuntu :** APT / dpkg
+* **Arch Linux :** pacman
 
-Package search is also available through LUMS.
+La recherche de paquets est également disponible via LUMS.
 
-Search requests are sent to the target client, executed using the local package manager, and returned to the server for display.
+Les demandes de recherche sont envoyées au client cible, exécutées à l'aide du gestionnaire de paquets local et renvoyées au serveur pour affichage.
 
 ---
 
-### Update Jobs
+### Jobs de mise à jour
 
-Update operations are represented as persistent jobs.
+Les opérations de mise à jour sont représentées comme des jobs persistants.
 
-A job can contain one or more package operations and maintains a server-side execution state.
+Un job peut contenir une ou plusieurs opérations de paquets et maintient un état d'exécution côté serveur.
 
-The general lifecycle is:
+Le cycle de vie général est :
 
 ```text
 PENDING
@@ -238,86 +238,86 @@ RUNNING
    └──────────────► FAILED
 ```
 
-Package-level results are tracked independently so that interrupted jobs can be recovered without unnecessarily repeating operations that already completed successfully.
+Les résultats au niveau des paquets sont suivis indépendamment afin que les jobs interrompus puissent être récupérés sans répéter inutilement les opérations qui se sont déjà déroulées avec succès.
 
 ---
 
-### Controlled Execution
+### Exécution contrôlée
 
-LUMS does not execute arbitrary shell commands supplied by the web interface.
+LUMS n'exécute pas de commandes shell arbitraires fournies par l'interface web.
 
-The server creates structured jobs using validated actions and package names.
+Le serveur crée des jobs structurés en utilisant des actions et des noms de paquets validés.
 
-The client agent maps those actions to the appropriate local package-manager operation.
+L'agent client mappe ces actions à l'opération du gestionnaire de paquets local appropriée.
 
-This creates a deliberate boundary between:
+Cela crée une limite délibérée entre :
 
 ```text
-Web UI
+Interface web
    ↓
 API
    ↓
-Validated Job
+Job validé
    ↓
 Agent
    ↓
-Package Manager
+Gestionnaire de paquets
 ```
 
 ---
 
-### Idle-Aware Execution
+### Exécution consciente de l'inactivité
 
-LUMS can defer update execution while a client is considered active.
+LUMS peut différer l'exécution des mises à jour alors qu'un client est considéré comme actif.
 
-The current idle threshold is **300 seconds**.
+Le seuil d'inactivité actuel est **300 secondes**.
 
-Where supported, the agent uses the local system's session/idle information through `loginctl`.
+Le cas échéant, l'agent utilise les informations de session/inactivité du système local via `loginctl`.
 
-If idle detection is unavailable, LUMS does not pretend that the client is idle.
+Si la détection d'inactivité n'est pas disponible, LUMS ne prétend pas que le client est inactif.
 
-This distinction is important because **unknown idle state is not the same as confirmed idle state**.
-
----
-
-### Job Recovery
-
-Update jobs are designed to survive interruptions.
-
-The server maintains persistent job and package-item state.
-
-During recovery, already successful package items are not unnecessarily executed again.
-
-This provides a checkpoint-like execution model for multi-package operations.
-
-The goal is:
-
-> **Recover the job, not blindly restart the entire job.**
+Cette distinction est importante car **l'état d'inactivité inconnu n'est pas la même chose que l'état d'inactivité confirmé**.
 
 ---
 
-### Reboot Detection
+### Récupération des jobs
 
-Some package operations can require a system reboot.
+Les jobs de mise à jour sont conçus pour survivre aux interruptions.
 
-LUMS therefore treats reboot detection as part of update-result handling rather than assuming that a successful package-manager exit always means that the system is fully operational.
+Le serveur maintient l'état persistant du job et du paquets.
 
-The client reports the detected reboot requirement back to the server.
+Lors de la récupération, les paquets déjà réussis ne sont pas inutilement exécutés à nouveau.
+
+Cela fournit un modèle d'exécution de type point de contrôle pour les opérations multi-paquets.
+
+L'objectif est :
+
+> **Récupérer le job, ne pas simplement redémarrer l'intégralité du job.**
 
 ---
 
-### Client Authentication
+### Détection du redémarrage
 
-Client communication is authenticated using per-client tokens.
+Certaines opérations de paquets peuvent nécessiter un redémarrage du système.
 
-Tokens are:
+LUMS traite donc la détection du redémarrage comme faisant partie du traitement des résultats de mise à jour plutôt que de supposer qu'une sortie de gestionnaire de paquets réussie signifie toujours que le système est complètement opérationnel.
 
-* individually assigned
-* rotatable
-* stored server-side only as SHA-256 digests
-* validated before accepting client reports
+Le client rapporte l'exigence de redémarrage détectée au serveur.
 
-Token rotation allows an administrator to invalidate a previously issued client credential without recreating the client.
+---
+
+### Authentification des clients
+
+La communication du client est authentifiée à l'aide de jetons par client.
+
+Les jetons sont :
+
+* attribués individuellement
+* pivotables
+* stockés côté serveur uniquement comme digests SHA-256
+* validés avant d'accepter les rapports du client
+
+La rotation des jetons permet à un administrateur d'invalider une credential client précédemment émise sans recréer le client.
 
 ---
 
@@ -346,9 +346,9 @@ LUMS inclut une API de gestion des alertes et un tableau de bord simple pour les
 
 ### Auditabilité
 
-Administrative and security-relevant actions are recorded through the LUMS audit-log system.
+Les actions administratives et liées à la sécurité sont enregistrées dans le système de journal d'audit LUMS.
 
-The audit trail is intended to answer:
+La piste d'audit est destinée à répondre à :
 
 ```text
 Who?
@@ -358,27 +358,27 @@ Against which object?
 With which result?
 ```
 
-This includes security-sensitive operations such as authentication-related actions, client management, user management, and update-job creation.
+Cela comprend les opérations sensibles à la sécurité telles que les actions liées à l'authentification, la gestion des clients, la gestion des utilisateurs et la création de jobs de mise à jour.
 
 ---
 
-## Design Principle
+## Principe de conception
 
-LUMS follows a simple principle:
+LUMS suit un principe simple :
 
-> **Make Linux update management visible, controlled, recoverable, and auditable — without hiding the Linux tools underneath.**
+> **Rendre la gestion des mises à jour Linux visible, contrôlée, récupérable et vérifiable — sans masquer les outils Linux sous-jacents.**
 
 ## Architecture
 
-LUMS separates management, execution, and persistence into clearly defined components.
+LUMS sépare la gestion, l'exécution et la persistance en composants clairement définis.
 
-The server is responsible for orchestration and policy.
+Le serveur est responsable de l'orchestration et de la politique.
 
-The client is responsible for local system interaction.
+Le client est responsable de l'interaction avec le système local.
 
-The package manager remains responsible for actually installing, removing, or updating software.
+Le gestionnaire de paquets reste responsable de l'installation, de la suppression ou de la mise à jour réelle des logiciels.
 
-This separation is intentional.
+Cette séparation est intentionnelle.
 
 ```text
 Browser
@@ -425,102 +425,99 @@ Browser
 
 ---
 
-## Composants du serveur
+Le serveur LUMS fournit la couche de gestion centralisée.
 
-The LUMS server provides the central management layer.
+### Application Web
 
-### Web Application
+L'application web fournit l'interface administrative pour :
 
-The web application provides the administrative interface for:
+* la gestion des clients
+* l'inventaire des logiciels
+* les informations de mise à jour
+* les jobs de mise à jour
+* la gestion des paquets
+* l'historique des mises à jour
+* la gestion des utilisateurs
+* la maintenance du système
 
-* client management
-* software inventory
-* update information
-* update jobs
-* package management
-* update history
-* user management
-* system maintenance
+L'interface respecte le rôle RBAC de l'utilisateur actuel.
 
-The interface respects the current user's RBAC role.
-
-Frontend visibility is therefore adapted to the user's permissions, but authorization is always enforced server-side as well.
+La visibilité du frontend est donc adaptée aux permissions de l'utilisateur, mais l'autorisation est toujours appliquée côté serveur également.
 
 ---
 
 ### API
 
-The API connects the web interface and Linux clients to the server-side application logic.
+L'API connecte l'interface web et les clients Linux à la logique d'application côté serveur.
 
-It handles operations such as:
+Elle gère les opérations telles que :
 
-* client registration and management
-* client reports
-* package searches
-* package-search results
-* update jobs
-* job results
-* user management
-* audit events
+* l'enregistrement et la gestion des clients
+* les rapports des clients
+* les recherches de paquets
+* les résultats de recherche de paquets
+* les jobs de mise à jour
+* les résultats des jobs
+* la gestion des utilisateurs
+* les événements d'audit
 
-API endpoints validate their input before performing state-changing operations.
+Les endpoints API valident leur entrée avant d'effectuer des opérations qui modifient l'état.
 
 ---
 
-### Authentication and Sessions
+### Authentification et sessions
 
-Administrative users authenticate through the LUMS web application.
+Les utilisateurs administratifs s'authentifient via l'application web LUMS.
 
-Sessions are server-controlled and support explicit session revocation.
+Les sessions sont contrôlées par le serveur et prennent en charge la révocation explicite des sessions.
 
-Authentication security includes:
+La sécurité de l'authentification inclut :
 
-* password hashing using Argon2
-* session management
-* session revocation
-* login rate limiting
-* CSRF protection
-* role-based authorization
+* le hachage des mots de passe à l'aide d'Argon2
+* la gestion des sessions
+* la révocation des sessions
+* la limitation du taux de connexion
+* la protection CSRF
+* l'autorisation basée sur les rôles
 
-Client authentication is separate from administrative authentication.
+L'authentification des clients est séparée de l'authentification administrative.
 
 ---
 
 ### RBAC
 
-LUMS combines role templates with per-user permissions. The Administrator,
-Operator, and Viewer templates provide starting permission sets that can be
-customized for each account.
+LUMS combine les modèles de rôles avec des permissions par utilisateur. Les modèles Administrator,
+Operator et Viewer fournissent des ensembles de permissions de départ qui peuvent être
+personnalisés pour chaque compte.
 
-Authorization is enforced on the server using the account's stored permissions.
+L'autorisation est appliquée sur le serveur en utilisant les permissions stockées du compte.
 
-The frontend additionally hides functionality that the user's permissions do
-not allow.
+Le frontend masque également les fonctionnalités que les permissions de l'utilisateur ne permettent pas.
 
-This means that hiding a button is never treated as a security boundary.
+Cela signifie que masquer un bouton n'est jamais traité comme une limite de sécurité.
 
 ---
 
-### SQLite Persistence
+### Persistance SQLite
 
-LUMS uses SQLite for persistent application state.
+LUMS utilise SQLite pour l'état persistant de l'application.
 
-The database stores information such as:
+La base de données stocke des informations telles que :
 
-* users
-* sessions
-* clients
-* client authentication state
-* software inventory
-* available updates
-* update jobs
-* package-level job results
-* package-search requests and results
-* audit information
+* les utilisateurs
+* les sessions
+* les clients
+* l'état d'authentification des clients
+* l'inventaire des logiciels
+* les mises à jour disponibles
+* les jobs de mise à jour
+* les résultats des jobs au niveau des paquets
+* les demandes et résultats de recherche de paquets
+* les informations d'audit
 
-The application explicitly enables SQLite foreign-key enforcement for database connections.
+L'application active explicitement l'application de la clé étrangère SQLite pour les connexions à la base de données.
 
-The current production SQLite baseline is:
+La base de configuration SQLite de production actuelle est :
 
 ```text
 journal_mode = wal
@@ -529,167 +526,167 @@ synchronous = 2
 foreign_keys = ON
 ```
 
-LUMS uses SQLite WAL mode in the current production configuration.
+LUMS utilise le mode WAL de SQLite dans la configuration de production actuelle.
 
 ---
 
-## Container Architecture
+## Architecture des conteneurs
 
-The LUMS server is deployed as a hardened Docker container.
+Le serveur LUMS est déployé en tant que conteneur Docker durci.
 
-The application container is intentionally treated as disposable.
+Le conteneur d'application est intentionnellement traité comme jetable.
 
-Persistent application state is stored in the dedicated Docker volume:
+L'état persistant de l'application est stocké dans le volume Docker dédié :
 
 ```text
 lums-data
 ```
 
-The production container uses a read-only root filesystem.
+Le conteneur de production utilise un système de fichiers racine en lecture seule.
 
-Writable locations are deliberately restricted to required runtime and persistent storage paths.
+Les emplacements accessibles en écriture sont délibérément limités aux chemins de stockage persistent et de runtime requis.
 
-The production security baseline includes:
+La base de sécurité de production inclut :
 
 ```text
-read-only root filesystem
-all Linux capabilities dropped
+système de fichiers racine en lecture seule
+toutes les capacités Linux supprimées
 no-new-privileges
-restricted /tmp
-restricted /run
-read-only secret mount
-dedicated persistent data volume
-non-root application user
+/tmp restreint
+/run restreint
+montage des secrets en lecture seule
+volume de données persistent dédié
+utilisateur d'application non-root
 ```
 
-The application is exposed internally through:
+L'application est exposée en interne via :
 
 ```text
 127.0.0.1:5050
 ```
 
-External HTTPS access is provided through the reverse proxy.
+L'accès externe HTTPS est fourni via le proxy inverse.
 
 ---
 
-## Persistent and Disposable Components
+## Composants persistants et jetables
 
-LUMS separates persistent state from replaceable runtime components.
+LUMS sépare l'état persistant des composants remplaçables.
 
 ```text
-Persistent
-├── SQLite database
-├── client state
-├── user state
-├── job state
-└── audit state
+Persistant
+├── Base de données SQLite
+├── état des clients
+├── état des utilisateurs
+├── état des jobs
+└── état d'audit
 
-Disposable
-├── Docker container
-├── application process
-└── generated runtime state
+Jetable
+├── Conteneur Docker
+├── processus d'application
+└── état généré au runtime
 ```
 
-Replacing the application container therefore does not inherently remove the LUMS database.
+Remplacer le conteneur d'application n'enlève donc pas intrinsèquement la base de données LUMS.
 
-This separation is important for upgrades and recovery.
+Cette séparation est importante pour les mises à niveau et la récupération.
 
 ---
 
-## Client Architecture
+## Architecture du client
 
-The Linux client consists of several cooperating components.
+Le client Linux se compose de plusieurs composants coopérants.
 
-### LUMS Agent
+### Agent LUMS
 
-The agent is responsible for interaction with the LUMS server and the local Linux system.
+L'agent est responsable de l'interaction avec le serveur LUMS et le système Linux local.
 
-Current agent version:
+Version actuelle de l'agent :
 
 ```text
 1.7.0
 ```
 
-The agent handles:
+L'agent gère :
 
-* authentication
-* inventory collection
-* update detection
-* package search
-* package operations
-* update-job execution
-* result reporting
-* reboot detection
-* idle-state handling
+* l'authentification
+* la collecte d'inventaire
+* la détection des mises à jour
+* la recherche de paquets
+* les opérations de paquets
+* l'exécution des jobs de mise à jour
+* la génération des rapports
+* la détection du redémarrage
+* la gestion de l'état d'inactivité
 
 ---
 
-### Package Manager Layer
+### Couche de gestion des paquets
 
-The package-manager layer provides a controlled abstraction around the native Linux package manager.
+La couche de gestion des paquets fournit une abstraction contrôlée autour du gestionnaire de paquets Linux natif.
 
-The agent does not require LUMS to replace the package manager.
+L'agent ne nécessite pas que LUMS remplace le gestionnaire de paquets.
 
-Instead:
+À la place :
 
 ```text
-LUMS Action
+Action LUMS
      │
      ▼
-Package Manager Abstraction
+Abstraction du gestionnaire de paquets
      │
      ├── Debian / Ubuntu → APT / dpkg
      │
      └── Arch Linux      → pacman
 ```
 
-This keeps distribution-specific package handling inside the client.
+Cela maintient la gestion des paquets spécifique à la distribution à l'intérieur du client.
 
 ---
 
-### Execution Watcher
+### Moniteur d'exécution
 
-The watcher monitors update-job execution on the client.
+Le moniteur surveille l'exécution des jobs de mise à jour sur le client.
 
-Current watcher version:
+Version actuelle du moniteur :
 
 ```text
 1.2.1
 ```
 
-The watcher works together with the agent and the server-side job state.
+Le moniteur fonctionne ensemble avec l'agent et l'état du job côté serveur.
 
-Its purpose is to ensure that jobs which are expected to execute do not remain indefinitely unprocessed.
+Son objectif est de s'assurer que les jobs qui sont censés s'exécuter ne restent pas indéfiniment non traités.
 
 ---
 
-## Reporting Path
+## Chemin de rapport
 
-Normal client reporting follows this direction:
+Le rapport normal des clients suit cette direction :
 
 ```text
-Linux Client
+Client Linux
     │
-    │ inventory / update information
+    │ inventaire / informations de mise à jour
     ▼
-LUMS API
+API LUMS
     │
     ▼
 SQLite
     │
     ▼
-Web UI
+Interface Web
 ```
 
-For example, an update check performed by the client produces information that is reported to the server and stored as the client's current update state.
+Par exemple, une vérification de mise à jour effectuée par le client produit des informations qui sont rapportées au serveur et stockées comme l'état de mise à jour actuel du client.
 
-The browser does not directly query the client's package manager.
+Le navigateur ne consulte pas directement le gestionnaire de paquets du client.
 
 ---
 
-## Package Search Path
+## Chemin de recherche des paquets
 
-Package search follows a different request/response flow:
+La recherche de paquets suit un flux demande/réponse différent :
 
 ```text
 Browser
@@ -714,75 +711,75 @@ LUMS Server
 Browser
 ```
 
-The server therefore does not need to maintain a complete remote package repository index for every client.
+Le serveur n'a donc pas besoin de maintenir un index complet du référentiel des paquets distants pour chaque client.
 
-The search is performed using the client's own package-management environment.
+La recherche est effectuée à l'aide de l'environnement de gestion des paquets propre au client.
 
 ---
 
-## Update Execution Path
+## Chemin d'exécution des mises à jour
 
-An update job follows the general architecture:
+Un job de mise à jour suit l'architecture générale :
 
 ```text
-Browser
+Navigateur
    │
-   │ create job
+   │ créer un job
    ▼
-LUMS API
+API LUMS
    │
-   │ validate request
+   │ valider la demande
    ▼
 SQLite
    │
-   │ persistent job
+   │ job persistant
    ▼
-Linux Client
+Client Linux
    │
-   │ execute action
+   │ exécuter l'action
    ▼
 APT / dpkg / pacman
    │
-   │ result
+   │ résultat
    ▼
-Linux Client
+Client Linux
    │
-   │ validated result
+   │ résultat validé
    ▼
-LUMS API
+API LUMS
    │
    ▼
 SQLite
    │
    ▼
-Browser
+Navigateur
 ```
 
-This creates the central LUMS execution chain:
+Cela crée la chaîne d'exécution centrale LUMS :
 
-> **Browser → API → SQLite → Agent → Package Manager → Result → SQLite → UI**
-
----
-
-## Atomic Job Claiming
-
-Update jobs are persistent server-side objects.
-
-Before execution, the agent must obtain a job that is eligible for execution.
-
-Job claiming is performed atomically so that the same pending job is not unintentionally claimed by multiple execution paths.
-
-This is particularly important when timers, retries, recovery, or multiple client-side processes are involved.
+> **Navigateur → API → SQLite → Agent → Gestionnaire de paquets → Résultat → SQLite → Interface utilisateur**
 
 ---
 
-## Job Execution
+## Revendication atomique de job
 
-The server creates structured jobs.
+Les jobs de mise à jour sont des objets serveur persistants.
 
-The client agent interprets the supported job actions and executes the corresponding local operation.
+Avant l'exécution, l'agent doit obtenir un job qui est éligible pour l'exécution.
 
-The supported package actions are:
+La revendication de job est effectuée atomiquement afin que le même job en attente ne soit pas involontairement revendiqué par plusieurs chemins d'exécution.
+
+C'est particulièrement important lorsque des minuteries, des tentatives, une récupération ou plusieurs processus côté client sont impliqués.
+
+---
+
+## Exécution des jobs
+
+Le serveur crée des jobs structurés.
+
+L'agent client interprète les actions de jobs supportées et exécute l'opération locale correspondante.
+
+Les actions de paquets supportées sont :
 
 ```text
 INSTALL_PACKAGE
@@ -791,19 +788,19 @@ UPDATE_PACKAGE
 UPDATE_SYSTEM
 ```
 
-Package names are validated before a package job is created.
+Les noms de paquets sont validés avant la création d'un job de paquets.
 
-The agent does not treat package names as arbitrary shell fragments.
+L'agent ne traite pas les noms de paquets comme des fragments shell arbitraires.
 
 ---
 
-## Package Management Abstraction
+## Abstraction de la gestion des paquets
 
-Package operations are deliberately implemented behind a package-manager abstraction.
+Les opérations de paquets sont délibérément implémentées derrière une abstraction du gestionnaire de paquets.
 
-This keeps the higher-level LUMS job model independent from distribution-specific commands.
+Cela maintient le modèle de job LUMS de haut niveau indépendant des commandes spécifiques à la distribution.
 
-For example:
+Par exemple :
 
 ```text
 INSTALL_PACKAGE
@@ -813,263 +810,263 @@ INSTALL_PACKAGE
        └── Arch Linux      → pacman
 ```
 
-The same principle applies to removal and package updates.
+Le même principe s'applique à la suppression et aux mises à jour de paquets.
 
 ---
 
 ## Debian / Ubuntu
 
-On Debian-family systems, LUMS uses the native APT/dpkg tooling.
+Sur les systèmes Debian, LUMS utilise l'outillage natif APT/dpkg.
 
-Typical responsibilities include:
+Les responsabilités typiques incluent :
 
-* package search
-* package metadata lookup
-* package installation
-* package removal
-* package updates
-* system updates
-* update detection
+* recherche de paquets
+* recherche de métadonnées de paquets
+* installation de paquets
+* suppression de paquets
+* mises à jour de paquets
+* mises à jour du système
+* détection des mises à jour
 
-The LUMS agent does not replace APT.
+L'agent LUMS ne remplace pas APT.
 
-It provides controlled orchestration around it.
+Il fournit une orchestration contrôlée autour de celui-ci.
 
 ---
 
 ## Arch Linux
 
-On Arch Linux systems, LUMS uses the native pacman package manager.
+Sur les systèmes Arch Linux, LUMS utilise le gestionnaire de paquets natif pacman.
 
-Typical responsibilities include:
+Les responsabilités typiques incluent :
 
-* package search
-* package metadata lookup
-* package installation
-* package removal
-* package updates
-* system updates
-* update detection
+* recherche de paquets
+* recherche de métadonnées de paquets
+* installation de paquets
+* suppression de paquets
+* mises à jour de paquets
+* mises à jour du système
+* détection des mises à jour
 
-Distribution-specific behavior remains inside the package-manager layer.
+Le comportement spécifique à la distribution reste à l'intérieur de la couche du gestionnaire de paquets.
 
 ---
 
-## Package Search
+## Recherche de paquets
 
-Package search is separate from the installed-software inventory.
+La recherche de paquets est séparée de l'inventaire des logiciels installés.
 
-This distinction is important:
+Cette distinction est importante :
 
 ```text
-Installed Software
+Logiciel installé
         │
-        └── What is already installed?
+        └── Qu'est-ce qui est déjà installé ?
 
-Package Management Search
+Recherche de gestion des paquets
         │
-        └── What package can the client currently find?
+        └── Quel paquets le client peut-il actuellement trouver ?
 ```
 
-Search results may contain package information such as:
+Les résultats de recherche peuvent contenir des informations de paquets telles que :
 
-* package name
+* nom du paquets
 * version
 * description
-* repository information where available
+* informations du dépôt le cas échéant
 
-Search results are returned to the LUMS server and displayed in the Package Management interface.
+Les résultats de recherche sont renvoyés au serveur LUMS et affichés dans l'interface de gestion des paquets.
 
 ---
 
-## Package Management Permissions
+## Permissions de gestion des paquets
 
-Package management is a privileged operation.
+La gestion des paquets est une opération privilégiée.
 
-The current permission model is:
+Le modèle de permission actuel est :
 
 ```text
-Administrator → allowed
-Operator      → allowed
-Viewer        → not allowed
+Administrateur → autorisé
+Opérateur      → autorisé
+Spectateur     → non autorisé
 ```
 
-A Viewer can still inspect installed software.
+Un spectateur peut toujours inspecter les logiciels installés.
 
-The Package Management interface itself is hidden for Viewers, and corresponding server-side mutation endpoints enforce authorization independently.
-
----
-
-## Update Result Handling
-
-LUMS treats the result of an update operation as structured state rather than simply displaying raw command output.
-
-Relevant information can include:
-
-* success or failure
-* package-level result
-* execution state
-* error information
-* reboot requirement
-* completion timestamps
-
-This allows the server to maintain a meaningful update history.
+L'interface de gestion des paquets elle-même est masquée pour les spectateurs, et les points de terminaison de mutation côté serveur correspondants appliquent l'autorisation indépendamment.
 
 ---
 
-## Reboot Detection
+## Gestion des résultats de mise à jour
 
-After package operations, the client checks whether the operation indicates that a reboot is required.
+LUMS traite le résultat d'une opération de mise à jour comme un état structuré plutôt que d'afficher simplement une sortie de commande brute.
 
-The result is reported to the server as part of the job result.
+Les informations pertinentes peuvent incluent :
 
-A reboot requirement therefore remains associated with the update operation instead of being lost in a client-side terminal session.
+* succès ou échec
+* résultat au niveau des paquets
+* état d'exécution
+* informations d'erreur
+* exigence de redémarrage
+* horodatages de termine
+
+Cela permet au serveur de maintenir un historique de mise à jour significatif.
 
 ---
 
-## Client Authentication Boundary
+## Détection du redémarrage
 
-The client API uses a separate authentication mechanism from administrative web sessions.
+Après les opérations de paquets, le client vérifie si l'opération indique qu'un redémarrage est requis.
+
+Le résultat est rapporté au serveur comme faisant partie du résultat du job.
+
+Une exigence de redémarrage reste donc associée à l'opération de mise à jour au lieu d'être perdue dans une session de terminal côté client.
+
+---
+
+## Limite d'authentification du client
+
+L'API client utilise un mécanisme d'authentification séparé des sessions web administratives.
 
 ```text
-Administrative User
+Utilisateur administratif
         │
         ▼
- Web Authentication
+ Authentification web
         │
         ▼
-    LUMS Server
+    Serveur LUMS
 
-Linux Client
+Client Linux
         │
         ▼
- Client Token
+ Jeton client
         │
         ▼
-    LUMS Server
+    Serveur LUMS
 ```
 
-This separation prevents administrative browser sessions and client credentials from becoming interchangeable authentication mechanisms.
+Cette séparation empêche les sessions de navigateur administratif et les credentials clients de devenir des mécanismes d'authentification interchangeables.
 
 ---
 
-## Audit Trail
+## Piste d'audit
 
-Security-relevant and administrative actions are recorded by the server-side audit system.
+Les actions liées à la sécurité et administratives sont enregistrées par le système d'audit côté serveur.
 
-The audit trail complements normal application logging.
+La piste d'audit complète l'enregistrement normal de l'application.
 
-Logging answers questions about application behavior.
+L'enregistrement répond à des questions sur le comportement de l'application.
 
-Audit logging additionally records important administrative actions and their context.
+L'enregistrement d'audit enregistre en outre les actions administratives importantes et leur contexte.
 
-This distinction is useful when investigating changes to clients, users, authentication state, or update jobs.
+Cette distinction est utile lors de l'investigation de modifications apportées aux clients, utilisateurs, état d'authentification ou jobs de mise à jour.
 
 ---
 
-## Operational Principle
+## Principe opérationnel
 
-LUMS deliberately separates:
+LUMS sépare délibérément :
 
 ```text
-Management
+Gestion
      │
      ▼
-Policy / Authorization
+Politique / Autorisation
      │
      ▼
 Job
      │
      ▼
-Client Execution
+Exécution du client
      │
      ▼
-Native Package Manager
+Gestionnaire de paquets natif
 ```
 
-Each layer has a defined responsibility.
+Chaque couche a une responsabilité définie.
 
-The server manages.
+Le serveur gère.
 
-The agent executes.
+L'agent exécute.
 
-The package manager performs the actual system change.
+Le gestionnaire de paquets effectue le changement système réel.
 
-The result travels back through the same controlled chain.
+Le résultat voyage en arrière à travers la même chaîne contrôlée.
 
-## Role-Based Access Control
+## Contrôle d'accès basé sur les rôles
 
-LUMS uses three administrative roles:
+LUMS utilise trois rôles administratifs :
 
 ```text
-Administrator
-Operator
-Viewer
+Administrateur
+Opérateur
+Spectateur
 ```
 
-Authorization is enforced server-side.
+L'autorisation est appliquée côté serveur.
 
-The frontend additionally adapts the visible interface to the user's
-permissions, but frontend visibility is never considered a security boundary.
+Le frontend adapte également l'interface visible aux permissions de l'utilisateur,
+mais la visibilité du frontend n'est jamais considérée comme une limite de sécurité.
 
-### Administrator
+### Administrateur
 
-Administrators have access to:
+Les administrateurs ont accès à :
 
-* view clients
-* view installed software
-* view available updates
-* create and execute update jobs
-* view update history
-* use package management
-* perform system maintenance
-* create and disable clients
-* rotate client tokens
-* create and manage users
-* manage roles and user access
+* voir les clients
+* voir les logiciels installés
+* voir les mises à jour disponibles
+* créer et exécuter des jobs de mise à jour
+* voir l'historique des mises à jour
+* utiliser la gestion des paquets
+* effectuer la maintenance du système
+* créer et désactiver les clients
+* rotation des jetons clients
+* créer et gérer les utilisateurs
+* gérer les rôles et l'accès utilisateur
 
-### Operator
+### Opérateur
 
-Operators have access to:
+Les opérateurs ont accès à :
 
-* view clients
-* view installed software
-* view available updates
-* create and execute update jobs
-* view update history
-* use package management
-* perform system maintenance
+* voir les clients
+* voir les logiciels installés
+* voir les mises à jour disponibles
+* créer et exécuter des jobs de mise à jour
+* voir l'historique des mises à jour
+* utiliser la gestion des paquets
+* effectuer la maintenance du système
 
-Operators do not have access to:
+Les opérateurs n'ont pas accès à :
 
-* user management
-* role administration
-* client creation or disabling
-* client-token rotation
+* la gestion des utilisateurs
+* l'administration des rôles
+* la création ou la désactivation des clients
+* la rotation des jetons clients
 
-### Viewer
+### Spectateur
 
-Viewers have read-only access to:
+Les spectateurs ont un accès en lecture seule à :
 
-* clients
-* installed software
+* les clients
+* les logiciels installés
 
-The following functionality is unavailable to Viewers:
+Les fonctionnalités suivantes ne sont pas disponibles pour les spectateurs :
 
-* available-update management
-* update jobs
-* update history
-* package management
-* system maintenance
-* other state-changing administrative operations
+* la gestion des mises à jour disponibles
+* les jobs de mise à jour
+* l'historique des mises à jour
+* la gestion des paquets
+* la maintenance du système
+* autres opérations administratives qui modifient l'état
 
-The server independently enforces these restrictions.
+Le serveur applique indépendamment ces restrictions.
 
 ---
 
-## User Management
+## Gestion des utilisateurs
 
-LUMS provides user management to accounts with the `users.manage` permission.
+LUMS fournit la gestion des utilisateurs aux comptes avec la permission `users.manage`.
 
 Users with this permission can create accounts using a role template and
 then assign permissions individually or explicitly apply that template. New
@@ -1083,128 +1080,128 @@ within that mounted location. See [`administration.md`](administration.md) and
 the in-app Markdown restore guide for Docker storage setup and recovery.
 Les administrateurs disposant de `backups.manage` peuvent créer des sauvegardes de base de données `.db` ou `.db.gz` validées dans un répertoire configuré sur le serveur et choisir un sous-dossier sûr dans cet emplacement monté. Voir [`administration.md`](<Administration et sauvegardes.md>) et le guide de restauration Markdown intégré à l'application pour la configuration du stockage Docker et la récupération.
 
-User passwords are stored using Argon2 password hashing rather than plaintext or reversible encryption.
+Les mots de passe des utilisateurs sont stockés à l'aide du hachage des mots de passe Argon2 plutôt que du texte brut ou du chiffrement réversible.
 
-User-management operations are protected by:
+Les opérations de gestion des utilisateurs sont protégées par :
 
-* authentication
-* permission-based authorization
-* CSRF protection
-* input validation
-* duplicate-user checks
-* audit logging
+* authentification
+* autorisation basée sur les permissions
+* protection CSRF
+* validation des entrées
+* vérifications d'utilisateurs en doublon
+* enregistrement d'audit
 
-The user-management interface is not exposed without `users.manage`.
-
----
-
-## Session Security
-
-Administrative authentication uses server-side session handling.
-
-Session security includes:
-
-* authenticated session state
-* session revocation
-* CSRF protection for state-changing requests
-* login rate limiting
-* disabled-account enforcement
-* role checks
-
-Revoking a session invalidates the corresponding authenticated state rather than merely hiding the user interface.
+L'interface de gestion des utilisateurs n'est pas exposée sans `users.manage`.
 
 ---
 
-## Login Rate Limiting
+## Sécurité des sessions
 
-Repeated failed login attempts are subject to progressive rate limiting.
+L'authentification administrative utilise la gestion des sessions côté serveur.
 
-The current thresholds are:
+La sécurité des sessions comprend :
+
+* état de session authentifié
+* révocation de session
+* protection CSRF pour les demandes qui modifient l'état
+* limitation du taux de connexion
+* application des comptes désactivés
+* vérifications de rôles
+
+La révocation d'une session invalide l'état authentifié correspondant plutôt que de simplement masquer l'interface utilisateur.
+
+---
+
+## Limitation du taux de connexion
+
+Les tentatives de connexion échouées répétées sont soumises à une limitation du taux progressive.
+
+Les seuils actuels sont :
 
 ```text
-5 attempts  → 30 seconds
-6 attempts  → 60 seconds
-7 attempts  → 120 seconds
-8+ attempts → 300 seconds
+5 tentatives  → 30 secondes
+6 tentatives  → 60 secondes
+7 tentatives  → 120 secondes
+8+ tentatives → 300 secondes
 ```
 
-The relevant state is persisted in SQLite.
+L'état pertinent est persistant dans SQLite.
 
-Successful authentication clears the applicable failure state.
+L'authentification réussie efface l'état d'échec applicable.
 
-This prevents a simple application restart from being used to bypass the login protection.
+Cela empêche qu'un simple redémarrage de l'application soit utilisé pour contourner la protection de connexion.
 
 ---
 
-## Client Token Security
+## Sécurité des jetons clients
 
-Each registered client has its own authentication token.
+Chaque client enregistré a son propre jeton d'authentification.
 
-The server stores the token as a SHA-256 digest.
+Le serveur stocke le jeton en tant que condensé SHA-256.
 
-The original token is not required for normal server-side validation.
+Le jeton original n'est pas requis pour la validation côté serveur normale.
 
-Token rotation allows administrators to invalidate an existing credential and issue a replacement.
+La rotation des jetons permet aux administrateurs d'invalider une credential existante et d'en émettre une nouvelle.
 
-This creates a clear lifecycle:
+Cela crée un cycle de vie clair :
 
 ```text
-Create
+Créer
   │
   ▼
-Use
+Utiliser
   │
   ▼
-Rotate
+Rotation
   │
   ▼
-Old token invalid
+Ancien jeton invalide
 ```
 
 ---
 
-## API Security
+## Sécurité de l'API
 
-LUMS validates API input before performing state-changing operations.
+LUMS valide l'entrée de l'API avant d'effectuer des opérations qui modifient l'état.
 
-Security controls include:
+Les contrôles de sécurité incluent :
 
-* authentication
-* per-user permission authorization
-* CSRF protection where applicable
-* input validation
-* package-name validation
-* structured job actions
-* parameterized database queries
-* controlled error handling
+* l'authentification
+* l'autorisation des permissions par utilisateur
+* la protection CSRF le cas échéant
+* la validation des entrées
+* la validation des noms de paquets
+* les actions de job structurées
+* les requêtes de base de données paramétrées
+* la gestion contrôlée des erreurs
 
-The application does not use user-provided package names as unrestricted shell commands.
-
----
-
-## SQL Injection Protection
-
-Database operations use parameterized SQL statements.
-
-User-controlled values are not directly concatenated into SQL queries.
-
-This applies to areas such as:
-
-* authentication
-* client management
-* user management
-* package searches
-* update jobs
-* audit data
-* result reporting
-
-The goal is to keep data values separate from SQL instructions.
+L'application n'utilise pas les noms de paquets fournis par l'utilisateur en tant que commandes shell sans restriction.
 
 ---
 
-## SQLite Security Baseline
+## Protection contre l'injection SQL
 
-The current production SQLite configuration is:
+Les opérations de base de données utilisent des instructions SQL paramétrées.
+
+Les valeurs contrôlées par l'utilisateur ne sont pas directement concaténées dans les requêtes SQL.
+
+Cela s'applique à des domaines tels que :
+
+* l'authentification
+* la gestion des clients
+* la gestion des utilisateurs
+* les recherches de paquets
+* les jobs de mise à jour
+* les données d'audit
+* la génération de rapports
+
+L'objectif est de maintenir les valeurs de données séparées des instructions SQL.
+
+---
+
+## Base de sécurité SQLite
+
+La configuration SQLite actuelle de production est :
 
 ```text
 journal_mode = wal
@@ -1213,43 +1210,43 @@ synchronous = 2
 foreign_keys = ON
 ```
 
-Foreign-key enforcement is explicitly enabled by the application for database connections.
+L'application active explicitement l'application de la clé étrangère pour les connexions à la base de données.
 
-The current configuration uses WAL mode.
+La configuration actuelle utilise le mode WAL.
 
-The database is stored in the persistent Docker volume rather than inside the disposable application container filesystem.
+La base de données est stockée dans le volume Docker persistent plutôt que dans le système de fichiers du conteneur d'application jetable.
 
 ---
 
-## Job Recovery and Checkpointing
+## Récupération des jobs et points de contrôle
 
-LUMS treats update jobs as persistent state machines.
+LUMS traite les jobs de mise à jour comme des machines d'état persistantes.
 
-A multi-package job may contain several individual package operations.
+Un job multi-paquets peut contenir plusieurs opérations de paquets individuelles.
 
-Each package item can reach its own result state.
+Chaque élément de paquets peut atteindre son propre état de résultat.
 
-If execution is interrupted, recovery can distinguish between:
+Si l'exécution est interrompue, la récupération peut faire la distinction entre :
 
 ```text
-already successful
+déjà réussi
         │
-        └── do not unnecessarily repeat
+        └── ne pas répéter inutilement
 
-not completed
+non complété
         │
-        └── eligible for recovery
+        └── éligible pour la récupération
 ```
 
-This reduces the risk of blindly repeating completed package operations after an interruption.
+Cela réduit le risque de répéter aveuglément les opérations de paquets complétées après une interruption.
 
 ---
 
-## Controlled Update Execution
+## Exécution contrôlée des mises à jour
 
-LUMS deliberately limits the actions that can be requested through the update-job API.
+LUMS délibérément limite les actions qui peuvent être demandées via l'API de job de mise à jour.
 
-Supported actions are:
+Les actions supportées sont :
 
 ```text
 INSTALL_PACKAGE
@@ -1258,178 +1255,178 @@ UPDATE_PACKAGE
 UPDATE_SYSTEM
 ```
 
-The server validates the action and relevant package information before creating the job.
+Le serveur valide l'action et les informations pertinentes des paquets avant de créer le job.
 
-The agent then maps the structured action to the appropriate package-manager operation.
+L'agent mappe ensuite l'action structurée à l'opération du gestionnaire de paquets appropriée.
 
-This avoids turning the update system into a generic remote-command execution mechanism.
+Cela évite de transformer le système de mise à jour en un mécanisme d'exécution de commandes distantes génériques.
 
 ---
 
-## Package Operations
+## Opérations des paquets
 
-Package operations are executed through the native package manager of the client.
+Les opérations de paquets sont exécutées via le gestionnaire de paquets natif du client.
 
 ### Installation
 
-A validated package name is passed to the package-manager abstraction for installation.
+Un nom de paquets validé est passé à l'abstraction du gestionnaire de paquets pour installation.
 
-### Removal
+### Suppression
 
-A validated package name is passed to the package-manager abstraction for removal.
+Un nom de paquets validé est passé à l'abstraction du gestionnaire de paquets pour suppression.
 
-### Package Update
+### Mise à jour de paquets
 
-A specific package can be updated when the client reports it as an available update.
+Un paquets spécifique peut être mis à jour lorsque le client le rapporte comme étant une mise à jour disponible.
 
-### System Update
+### Mise à jour du système
 
-The system update operation delegates the update process to the native package manager.
+L'opération de mise à jour du système délègue le processus de mise à jour au gestionnaire de paquets natif.
 
-All operations return structured results to the LUMS server.
-
----
-
-## Package Manager Safety
-
-LUMS treats the package manager as a privileged local component.
-
-The agent therefore does not attempt to emulate package-manager behavior itself.
-
-Instead, it:
-
-1. validates the requested operation
-2. selects the appropriate package-manager implementation
-3. executes the controlled operation
-4. captures the result
-5. reports the result to the server
-
-Distribution-specific behavior remains isolated inside the package-manager layer.
+Toutes les opérations renvoient des résultats structurés au serveur LUMS.
 
 ---
 
-## Reboot Handling
+## Sécurité du gestionnaire de paquets
 
-Some package operations may require a reboot.
+LUMS traite le gestionnaire de paquets comme un composant local privilégié.
 
-LUMS records reboot requirements as part of update-job results.
+L'agent ne tente donc pas d'émuler le comportement du gestionnaire de paquets lui-même.
 
-This allows administrators to distinguish between:
+À la place, il :
+
+1. valide l'opération demandée
+2. sélectionne l'implémentation du gestionnaire de paquets appropriée
+3. exécute l'opération contrôlée
+4. capture le résultat
+5. rapporte le résultat au serveur
+
+Le comportement spécifique à la distribution reste isolé à l'intérieur de la couche du gestionnaire de paquets.
+
+---
+
+## Gestion du redémarrage
+
+Certaines opérations de paquets peuvent nécessiter un redémarrage.
+
+LUMS enregistre les exigences de redémarrage dans les résultats des jobs de mise à jour.
+
+Cela permet aux administrateurs de distinguer entre :
 
 ```text
-Update completed
+Mise à jour complétée
 ```
 
-and:
+et :
 
 ```text
-Update completed
-Reboot required
+Mise à jour complétée
+Redémarrage requis
 ```
 
-The reboot requirement is therefore part of the operational state rather than being treated as an unrelated notification.
+L'exigence de redémarrage fait donc partie de l'état opérationnel plutôt que d'être traitée comme une notification sans rapport.
 
 ---
 
-## Audit Logging
+## Enregistrement d'audit
 
-LUMS maintains an application audit trail for important administrative and security-relevant actions.
+LUMS maintient une piste d'audit d'application pour les actions administratives et liées à la sécurité importantes.
 
-Examples include:
+Les exemples incluent :
 
-* authentication-related events
-* client management
-* token operations
-* user management
-* update-job creation
-* security-sensitive state changes
+* les événements liés à l'authentification
+* la gestion des clients
+* les opérations de jetons
+* la gestion des utilisateurs
+* la création de jobs de mise à jour
+* les changements d'état sensibles à la sécurité
 
-Audit logging is separate from ordinary diagnostic logging.
+L'enregistrement d'audit est séparé de l'enregistrement diagnostique ordinaire.
 
-Diagnostic logs help troubleshoot the application.
+Les journaux de diagnostic aident au dépannage de l'application.
 
-Audit records provide an administrative history of relevant actions.
+Les enregistrements d'audit fournissent un historique administratif des actions pertinentes.
 
 ---
 
-## Security Hardening
+## Durcissement de sécurité
 
-The current deployment includes multiple layers of hardening.
+Le déploiement actuel comprend plusieurs couches de durcissement.
 
-### Container Hardening
+### Durcissement du conteneur
 
-The production container uses:
+Le conteneur de production utilise :
 
-* non-root application execution
-* read-only root filesystem
-* dropped Linux capabilities
-* `no-new-privileges`
-* restricted temporary filesystems
-* read-only secret mount
-* dedicated persistent data volume
+* exécution d'application non-root
+* système de fichiers racine en lecture seule
+* capacités Linux réduites
+* `pas-de-nouveaux-privileges`
+* systèmes de fichiers temporaires restreints
+* montage des secrets en lecture seule
+* volume de données persistantes dédié
 
-### Network Hardening
+### Durcissement réseau
 
-The application container is bound to loopback on the host:
+Le conteneur d'application est lié à loopback sur l'hôte :
 
 ```text
 127.0.0.1:5050
 ```
 
-The application port is therefore not directly exposed as a LAN service.
+Le port d'application n'est donc pas directement exposé en tant que service LAN.
 
-External access is handled through the HTTPS reverse proxy.
+L'accès externe est géré par le proxy inverse HTTPS.
 
-The firewall does not expose the internal application port.
+Le pare-feu n'expose pas le port d'application interne.
 
-### Transport Security
+### Sécurité du transport
 
-Administrative access is provided through HTTPS.
+L'accès administratif est fourni via HTTPS.
 
-The reverse proxy handles external TLS termination.
+Le proxy inverse gère l'arrêt TLS externe.
 
-HTTP requests are redirected to HTTPS.
+Les demandes HTTP sont redirigées vers HTTPS.
 
-### Secrets and Configuration
+### Secrets et configuration
 
-Sensitive runtime credentials are kept outside the application source tree.
+Les credentials de runtime sensibles sont conservés en dehors de l'arborescence source de l'application.
 
-The production secret is mounted into the container as a read-only secret file.
+Le secret de production est monté dans le conteneur en tant que fichier de secret en lecture seule.
 
-Repository and Docker build context rules prevent common backup, secret, database, and certificate artifacts from unintentionally entering the image build context.
+Les règles de contexte de dépôt et de construction Docker empêchent les artefacts courants de sauvegarde, de secrets, de base de données et de certificats d'entrer involontairement dans le contexte de construction de l'image.
 
-### Dependency and Build Security
+### Sécurité des dépendances et de la construction
 
-The production Python dependencies are pinned.
+Les dépendances Python de production sont épinglées.
 
-The production Python base image is pinned by digest.
+L'image de base Python de production est épinglée par condensé.
 
-The Docker build context is restricted through `.dockerignore`.
+Le contexte de construction Docker est restreint via `.dockerignore`.
 
-These controls improve build reproducibility and reduce accidental inclusion of sensitive files.
+Ces contrôles améliorent la reproductibilité de la construction et réduisent l'inclusion accidentelle de fichiers sensibles.
 
 ---
 
-## Security Audit Status
+## État d'audit de sécurité
 
-The LUMS security review has covered the following areas:
+L'examen de sécurité LUMS a couvert les domaines suivants :
 
-* SQLite foreign-key enforcement
-* SQLite runtime configuration
-* update timeout and process handling
-* login rate limiting
-* API input validation
-* session revocation
-* client-token rotation
-* offline/IP handling
-* job recovery and checkpointing
-* APT robustness
-* Arch reboot detection
-* unit and API result validation
-* simulation testing
-* continuous integration
-* application and audit logging
-* versioning and release handling
+* Application des clés étrangères SQLite
+* Configuration d'exécution SQLite
+* délai d'expiration de la mise à jour et gestion des processus
+* limitation du taux de connexion
+* validation des entrées API
+* révocation de session
+* rotation du jeton client
+* gestion hors ligne / IP
+* récupération et point de contrôle des jobs
+* robustesse APT
+* Détection du redémarrage Arch
+* validation des tests unitaires et des résultats de l'API
+* test de simulation
+* intégration continue
+* enregistrement d'application et d'audit
+* versioning et gestion des versions
 * RBAC
 * session and CSRF security
 * credential security
@@ -1441,51 +1438,51 @@ The LUMS security review has covered the following areas:
 * network exposure
 * repository artifact hygiene
 
-The remaining documentation review is handled separately as part of the final release-readiness process.
+L'examen restant de la documentation est géré séparément dans le cadre du processus final d'approbation de la version.
 La documentation doit être mise en cohérence avec l'implémentation lorsque le code ou le comportement du déploiement change, afin qu'elle décrive le système réellement présent.
 
 ---
 
 ## Tests et IC
 
-LUMS includes automated tests covering core application behavior and security controls.
+LUMS comprend des tests automatisés couvrant le comportement principal de l'application et les contrôles de sécurité.
 
-Run the complete test suite from the repository root:
+Exécutez la suite de tests complète à partir de la racine du dépôt :
 
 ```bash
 ./.venv-test/bin/pytest -q
 ```
 
-The number of tests changes over time. The required result is that the complete
-suite finishes successfully with no failures. The test suite includes coverage
-for areas such as:
+Le nombre de tests change au fil du temps. Le résultat requis est que la suite complète
+se termine avec succès sans aucun échec. La suite de tests inclut une couverture
+pour les domaines tels que :
 
-* authentication
+* l'authentification
 * RBAC
-* client management
-* user management
-* package search
-* update jobs
-* job-result validation
-* security behavior
-* API behavior
+* la gestion des clients
+* la gestion des utilisateurs
+* la recherche de paquets
+* les jobs de mise à jour
+* la validation des résultats des jobs
+* le comportement de sécurité
+* le comportement de l'API
 
-Continuous integration executes the automated test suite before changes are considered ready.
+L'intégration continue exécute la suite de tests automatisée avant que les changements ne soient considérés comme prêts.
 
-A successful test run is required, but tests are only one part of the release process.
+Une exécution de test réussie est requise, mais les tests ne sont qu'une partie du processus de sortie.
 
-The release process also requires:
+Le processus de sortie nécessite également :
 
 ```text
-Implementation
+Implémentation
     ↓
-Security Review
+Examen de sécurité
     ↓
-Documentation Review
+Examen de la documentation
     ↓
-Full Test Suite
+Suite de tests complète
     ↓
-CI
+IC
     ↓
 Version
     ↓
@@ -1496,81 +1493,81 @@ GitHub Release
 
 ---
 
-## Development Status
+## État de développement
 
-LUMS is currently in active development.
+LUMS est actuellement en développement actif.
 
-The core management architecture, client execution model, package management, RBAC, security hardening, and recovery mechanisms are implemented.
+L'architecture de gestion centrale, le modèle d'exécution du client, la gestion des paquets, RBAC, le renforcement de la sécurité et les mécanismes de récupération sont implémentés.
 
-The project is intentionally not considered a finished release merely because the application is functional.
+Le projet ne doit pas être considéré comme une sortie terminée simplement parce que l'application est fonctionnelle.
 
-Release readiness also requires the surrounding documentation and operational procedures to describe the same current system.
+La préparation à la sortie nécessite également que la documentation environnante et les procédures opérationnelles décrivent le même système actuel.
 
-This is why documentation consistency is treated as part of the engineering process rather than as an afterthought.
+C'est pourquoi la cohérence de la documentation est traitée comme faisant partie du processus d'ingénierie plutôt que comme une idée après coup.
 
 ## Systèmes supportés
 
-LUMS is designed to manage Linux systems using supported native package managers.
+LUMS est conçu pour gérer les systèmes Linux utilisant les gestionnaires de paquets natifs supportés.
 
 ### Debian / Ubuntu
 
-Supported package-management stack:
+Pile de gestion des paquets supportée :
 
 ```text
 APT
 dpkg
 ```
 
-The client uses the native Debian package-management tooling for:
+Le client utilise les outils de gestion des paquets Debian natifs pour :
 
-* package inventory
-* update detection
-* package search
-* package installation
-* package removal
-* package updates
-* system updates
+* l'inventaire des paquets
+* la détection des mises à jour
+* la recherche de paquets
+* l'installation de paquets
+* la suppression de paquets
+* les mises à jour de paquets
+* les mises à jour du système
 
 ### Arch Linux
 
-Supported package-management stack:
+Pile de gestion des paquets supportée :
 
 ```text
 pacman
 ```
 
-The client uses the native Arch package-management tooling for:
+Le client utilise les outils de gestion des paquets Arch natifs pour :
 
-* package inventory
-* update detection
-* package search
-* package installation
-* package removal
-* package updates
-* system updates
+* l'inventaire des paquets
+* la détection des mises à jour
+* la recherche de paquets
+* l'installation de paquets
+* la suppression de paquets
+* les mises à jour de paquets
+* les mises à jour du système
 
 ---
 
-## Client Requirements
+## Exigences du client
 
-A managed Linux client requires:
+Un client Linux géré nécessite :
 
-* a supported Linux distribution
-* the LUMS agent
-* network connectivity to the LUMS server
-* a registered client token
-* a working native package manager
-* systemd for the timer/service-based execution components
+* une distribution Linux supportée
+* l'agent LUMS
+* une connectivité réseau au serveur LUMS
+* un jeton de client enregistré
+* un gestionnaire de paquets natif fonctionnant
+* systemd pour les composants d'exécution basés sur minuterie/service
 
-The client does not require the LUMS server to directly access its package database.
+Le client ne nécessite pas que le serveur LUMS accède directement à sa base de données de paquets.
 
-The client performs local package operations and reports the results to the server.
+Le client effectue les opérations de paquets locales et rapporte les résultats au serveur.
 
 ---
 
 ## Pile technologique
 
-### Server
+### Serveur
 
 * Python
 * Flask
@@ -1582,15 +1579,15 @@ The client performs local package operations and reports the results to the serv
 * Nginx
 * Docker
 
-### Authentication and Security
+### Authentification et sécurité
 
-* Argon2 password hashing
-* server-side sessions
-* CSRF protection
-* role templates with per-user permissions
-* SHA-256 client-token digests
+* Hachage des mots de passe Argon2
+* sessions côté serveur
+* protection CSRF
+* modèles de rôles avec permissions par utilisateur
+* condensés de jetons clients SHA-256
 * HTTPS
-* audit logging
+* enregistrement d'audit
 
 ### Client
 
@@ -1598,15 +1595,15 @@ The client performs local package operations and reports the results to the serv
 * systemd
 * APT / dpkg
 * pacman
-* `loginctl` where idle-state information is available
+* `loginctl` où les informations d'état d'inactivité sont disponibles
 
 ---
 
 ## Structure du projet
 
-The repository is organized into separate server, client, frontend, and test components.
+Le dépôt est organisé en composants serveur, client, frontend et test séparés.
 
-A simplified structure is:
+Une structure simplifiée est :
 
 ```text id="1rq7v7"
 LUMS/
@@ -1636,74 +1633,74 @@ LUMS/
 
 The exact repository layout may evolve as LUMS develops.
 
-The architectural separation between server, agent, package-manager abstraction, frontend, and tests is intentional.
+La séparation architecturale entre le serveur, l'agent, l'abstraction du gestionnaire de paquets, le frontend et les tests est intentionnelle.
 
 ---
 
-## Server Application
+## Application serveur
 
-The Flask application provides the central LUMS API and web interface.
+L'application Flask fournit l'API LUMS centrale et l'interface web.
 
-Its responsibilities include:
+Ses responsabilités incluent :
 
-* authentication
-* authorization
-* session handling
-* client management
-* user management
-* software inventory
-* update inventory
-* package search
-* update jobs
-* job-result handling
-* audit logging
-* database persistence
+* authentification
+* autorisation
+* gestion des sessions
+* gestion des clients
+* gestion des utilisateurs
+* inventaire logiciel
+* inventaire des mises à jour
+* recherche de paquets
+* jobs de mise à jour
+* gestion des résultats de jobs
+* journalisation d'audit
+* persistance de base de données
 
-The application is served by Gunicorn inside the container.
+L'application est servie par Gunicorn à l'intérieur du conteneur.
 
-Nginx provides the external HTTPS entry point.
+Nginx fournit le point d'entrée HTTPS externe.
 
 ---
 
 ## Agent
 
-The LUMS agent is installed directly on managed Linux clients.
+L'agent LUMS est installé directement sur les clients Linux gérés.
 
-Current agent version:
+Version actuelle de l'agent :
 
 ```text id="w8p4wz"
 1.7.0
 ```
 
-The agent is responsible for the client-side part of the LUMS execution chain.
+L'agent est responsable de la partie client de la chaîne d'exécution LUMS.
 
-Its responsibilities include:
+Ses responsabilités incluent :
 
-* reporting client state
-* collecting installed software
-* detecting available updates
-* searching packages
-* executing package operations
-* reporting job results
-* detecting reboot requirements
-* handling idle-state information
-* participating in job recovery
+* signalisation de l'état du client
+* collecte des logiciels installés
+* détection des mises à jour disponibles
+* recherche de paquets
+* exécution des opérations de paquets
+* signalisation des résultats des jobs
+* détection des exigences de redémarrage
+* gestion des informations d'état d'inactivité
+* participation à la récupération des jobs
 
-The agent does not provide an unrestricted remote shell.
+L'agent ne fournit pas un shell distant sans restriction.
 
 ---
 
-## Package Manager Layer
+## Couche du gestionnaire de paquets
 
-The package-manager implementation isolates distribution-specific behavior from the rest of the agent.
+L'implémentation du gestionnaire de paquets isole le comportement spécifique à la distribution du reste de l'agent.
 
-Conceptually:
+Conceptuellement :
 
 ```text id="zq8xq3"
 Agent
   │
   ▼
-Package Manager Interface
+Interface du gestionnaire de paquets
   │
   ├── Debian / Ubuntu
   │      └── APT / dpkg
@@ -1712,108 +1709,108 @@ Package Manager Interface
          └── pacman
 ```
 
-This allows the higher-level update-job system to work with structured operations without needing to know every distribution-specific command.
+Cela permet au système de jobs de mise à jour de niveau supérieur de fonctionner avec des opérations structurées sans avoir besoin de connaître chaque commande spécifique à la distribution.
 
 ---
 
-## Watcher
+## Moniteur
 
-The LUMS execution watcher monitors jobs that are expected to execute on the client.
+Le moniteur d'exécution LUMS surveille les jobs qui sont censés s'exécuter sur le client.
 
-Current watcher version:
+Version actuelle du moniteur :
 
 ```text id="7k6w3s"
 1.2.1
 ```
 
-The watcher operates together with the agent and server-side job state.
+Le moniteur fonctionne avec l'agent et l'état du job côté serveur.
 
-This architecture allows LUMS to detect execution situations where a job remains pending or otherwise requires attention.
-
----
-
-## systemd Integration
-
-The client uses systemd for scheduled and controlled execution.
-
-Relevant components include service and timer units for:
-
-* client reporting
-* update detection
-* job execution/watching
-
-This provides predictable execution without requiring a continuously running foreground process for every periodic operation.
-
-The client agent can also be executed manually during installation and troubleshooting.
+Cette architecture permet à LUMS de détecter les situations d'exécution où un job reste en attente ou nécessite autrement une attention.
 
 ---
 
-## Idle-Aware Execution
+## Intégration systemd
 
-Idle-aware execution is designed to reduce interference with active users.
+Le client utilise systemd pour l'exécution planifiée et contrôlée.
 
-The current idle threshold is:
+Les composants pertinents incluent les unités de service et de minuterie pour :
+
+* signalisation du client
+* détection des mises à jour
+* exécution/surveillance des jobs
+
+Cela fournit une exécution prévisible sans nécessiter un processus de premier plan continuellement exécuté pour chaque opération périodique.
+
+L'agent client peut également être exécuté manuellement pendant l'installation et le dépannage.
+
+---
+
+## Exécution consciente de l'inactivité
+
+L'exécution consciente de l'inactivité est conçue pour réduire l'interférence avec les utilisateurs actifs.
+
+Le seuil d'inactivité actuel est :
 
 ```text id="g8v0lq"
-300 seconds
+300 secondes
 ```
 
-The client determines idle state using the available local session information.
+Le client détermine l'état d'inactivité en utilisant les informations de session locale disponibles.
 
-Where supported, `loginctl` is used.
+Le cas échéant, `loginctl` est utilisé.
 
-The agent distinguishes between:
+L'agent distingue entre :
 
 ```text id="6v3m4k"
-confirmed idle
-active
-idle state unavailable
+inactivité confirmée
+actif
+état d'inactivité indisponible
 ```
 
-An unavailable idle state is not silently interpreted as idle.
+Un état d'inactivité indisponible n'est pas silencieusement interprété comme inactif.
 
-This makes the execution decision explicit and diagnosable.
+Cela rend la décision d'exécution explicite et diagnosticable.
 
 ---
 
-## Update Job Lifecycle
+## Cycle de vie du job de mise à jour
 
-The complete lifecycle of an update job can be represented as:
+Le cycle de vie complet d'un job de mise à jour peut être représenté comme :
 
 ```text id="h4d9kv"
-Create
+Créer
   │
   ▼
-Validate
+Valider
   │
   ▼
-Persist
+Persister
   │
   ▼
-Claim
+Revendiquer
   │
   ▼
-Execute
+Exécuter
   │
-  ├──────────────► SUCCESS
+  ├──────────────► SUCCÈS
   │
-  ├──────────────► FAILED
+  ├──────────────► ÉCHEC
   │
-  └──────────────► RECOVERY
+  └──────────────► RÉCUPÉRATION
                          │
                          ▼
-                      Execute
+                      Exécuter
 ```
 
-A job is persisted before execution.
+Un job est persistant avant l'exécution.
 
-This means the server retains knowledge of the intended operation even if the client or application is interrupted.
+Cela signifie que le serveur conserve la connaissance de l'opération prévue même si le client ou l'application est interrompu.
 
 ---
 
-## Job Types
+## Types de jobs
 
-LUMS currently supports structured update actions including:
+LUMS prend actuellement en charge les actions de mise à jour structurées incluant :
 
 ```text id="v7r1f8"
 INSTALL_PACKAGE
@@ -1822,192 +1819,192 @@ UPDATE_PACKAGE
 UPDATE_SYSTEM
 ```
 
-These actions are intentionally limited.
+Ces actions sont intentionnellement limitées.
 
-LUMS is an update-management system, not a general-purpose remote-command framework.
+LUMS est un système de gestion des mises à jour, pas un framework de commande à distance à usage général.
 
 ---
 
-## Package-Level Job State
+## État du job au niveau des paquets
 
-Jobs containing multiple packages can track package-level progress.
+Les jobs contenant plusieurs paquets peuvent suivre la progression au niveau des paquets.
 
-For example:
+Par exemple :
 
 ```text id="v9w1sh"
 Job #42
 
-package-a → SUCCESS
-package-b → SUCCESS
-package-c → FAILED
-package-d → PENDING
+paquet-a → SUCCÈS
+paquet-b → SUCCÈS
+paquet-c → ÉCHEC
+paquet-d → EN ATTENTE
 ```
 
-Recovery can therefore operate on the incomplete portions of the job rather than blindly repeating successful package operations.
+La récupération peut donc fonctionner sur les portions incomplètes du job plutôt que de répéter aveuglément les opérations de paquets réussies.
 
 ---
 
-## Job Recovery
+## Récupération des jobs
 
-Recovery is designed around persistent checkpoints.
+La récupération est conçue autour de points de contrôle persistants.
 
-The server maintains the job state.
+Le serveur maintient l'état du job.
 
-The client reports package-level results.
+Le client rapporte les résultats au niveau des paquets.
 
-If execution is interrupted, the server can determine which work has already completed and which work remains eligible for recovery.
+Si l'exécution est interrompue, le serveur peut déterminer quel travail a déjà été complété et quel travail reste admissible pour la récupération.
 
-The intended recovery principle is:
+Le principe de récupération prévu est :
 
-> **Continue from known state instead of assuming that nothing happened.**
-
----
-
-## Result Validation
-
-Client job results are validated before being accepted into persistent server state.
-
-This protects the job state from malformed or incomplete result submissions.
-
-Validation is applied to relevant fields such as:
-
-* job identity
-* execution state
-* package result data
-* error information
-* reboot information
-
-The result-processing layer therefore acts as another boundary between an authenticated client and persistent server state.
+> **Continuer à partir d'un état connu au lieu de supposer que rien ne s'est passé.**
 
 ---
 
-## User Management
+## Validation des résultats
 
-User management requires the `users.manage` permission.
+Les résultats des jobs clients sont validés avant d'être acceptés dans l'état persistant du serveur.
 
-Authorized users can create users from a role template and customize the
-individual permissions assigned to each account.
+Cela protège l'état du job contre les soumissions de résultats mal formées ou incomplètes.
 
-The current roles are:
+La validation est appliquée aux champs pertinents tels que :
+
+* identité du job
+* état d'exécution
+* données de résultat du paquets
+* informations d'erreur
+* informations de redémarrage
+
+La couche de traitement des résultats agit donc comme une autre limite entre un client authentifié et l'état persistant du serveur.
+
+---
+
+## Gestion des utilisateurs
+
+La gestion des utilisateurs nécessite la permission `users.manage`.
+
+Les utilisateurs autorisés peuvent créer des utilisateurs à partir d'un modèle de rôle et personnaliser les
+permissions individuelles attribuées à chaque compte.
+
+Les rôles actuels sont :
 
 ```text id="2xqv79"
-Administrator
-Operator
-Viewer
+Administrateur
+Opérateur
+Spectateur
 ```
 
-User-management actions are authenticated, permission-checked, validated,
-protected against CSRF where applicable, and recorded in the audit trail.
+Les actions de gestion des utilisateurs sont authentifiées, vérifiées par les permissions, validées,
+protégées contre les attaques CSRF le cas échéant, et enregistrées dans la piste d'audit.
 
 ---
 
-## Client Management
+## Gestion des clients
 
-Administrators can manage registered clients.
+Les administrateurs peuvent gérer les clients enregistrés.
 
-Client-management functions include:
+Les fonctions de gestion des clients incluent :
 
-* registration
-* disabling
-* token rotation
-* client status inspection
+* enregistrement
+* désactivation
+* rotation des jetons
+* inspection de l'état du client
 
-Client authentication is independent for every registered client.
+L'authentification du client est indépendante pour chaque client enregistré.
 
-Disabling a client prevents it from continuing normal authenticated communication with the server.
-
----
-
-## Update History
-
-LUMS maintains persistent update-job state so that completed and failed operations remain visible after execution.
-
-Authorized users can inspect the history of update operations according to their role.
-
-The history is intended to provide operational context rather than merely showing the latest package inventory.
+Désactiver un client empêche de continuer la communication authentifiée normale avec le serveur.
 
 ---
 
-## Auditability
+## Historique des mises à jour
 
-LUMS maintains two related but distinct forms of operational information:
+LUMS maintient l'état persistant du job de mise à jour afin que les opérations complétées et échouées restent visibles après l'exécution.
 
-### Application Logs
+Les utilisateurs autorisés peuvent inspecter l'historique des opérations de mise à jour selon leur rôle.
 
-Used primarily for:
-
-* diagnostics
-* errors
-* runtime behavior
-* troubleshooting
-
-### Audit Logs
-
-Used primarily for:
-
-* administrative actions
-* security-relevant events
-* changes to important state
-* accountability
-
-Keeping these concepts separate makes troubleshooting and administrative review easier.
+L'historique est destiné à fournir un contexte opérationnel plutôt que d'afficher simplement l'inventaire des paquets les plus récents.
 
 ---
 
-## Testing Strategy
+## Vérifiabilité
 
-The LUMS test suite covers multiple layers of the application.
+LUMS maintient deux formes d'information opérationnelle liées mais distinctes :
 
-### Authentication
+### Journaux d'application
 
-Tests cover authentication behavior, session handling, and security controls.
+Utilisés principalement pour :
+
+* les diagnostics
+* les erreurs
+* le comportement au runtime
+* le dépannage
+
+### Journaux d'audit
+
+Utilisés principalement pour :
+
+* les actions administratives
+* les événements liés à la sécurité
+* les changements d'état importants
+* la responsabilité
+
+Maintenir ces concepts séparés facilite le dépannage et l'examen administratif.
+
+---
+
+## Stratégie de test
+
+La suite de tests LUMS couvre plusieurs couches de l'application.
+
+### Authentification
+
+Les tests couvrent le comportement d'authentification, la gestion des sessions et les contrôles de sécurité.
 
 ### RBAC
 
-Tests verify that:
+Les tests vérifient que :
 
-* Administrators can perform administrative actions
-* Operators receive their permitted management functions
-* Viewers remain read-only
+* Les administrateurs peuvent effectuer les actions administratives
+* Les opérateurs reçoivent leurs fonctions de gestion autorisées
+* Les spectateurs restent en lecture seule
 
-### Package Management
+### Gestion des paquets
 
-Tests cover package-search behavior and package-management-related API handling.
+Les tests couvrent le comportement de recherche de paquets et la gestion de l'API liée à la gestion des paquets.
 
-### Update Jobs
+### Jobs de mise à jour
 
-Tests cover:
+Les tests couvrent :
 
-* job creation
-* validation
-* state transitions
-* result handling
-* recovery behavior
+* la création de job
+* la validation
+* les transitions d'état
+* la gestion des résultats
+* le comportement de récupération
 
-### Security
+### Sécurité
 
-Tests cover security-sensitive application behavior and regression cases.
+Les tests couvrent le comportement sensible à la sécurité de l'application et les cas de régression.
 
-### Full Suite
+### Suite complète
 
-Run the complete test suite from the repository root:
+Exécutez la suite de tests complète à partir de la racine du dépôt :
 
 ```bash
 ./.venv-test/bin/pytest -q
 ```
 
-The test count changes as the project evolves; rely on the command's result,
-not a fixed number printed in this document.
+Le nombre de tests change à mesure que le projet évolue ; fiez-vous au résultat de la commande,
+pas à un nombre fixe imprimé dans ce document.
 
 ---
 
-## Continuous Integration
+## Intégration continue
 
-The project uses continuous integration to run automated checks against changes.
+Le projet utilise l'intégration continue pour exécuter des vérifications automatisées sur les modifications.
 
-The CI pipeline helps detect regressions before changes are treated as release-ready.
+Le pipeline CI aide à détecter les régressions avant que les modifications ne soient considérées comme prêtes à la sortie.
 
-The development workflow is therefore:
+Le flux de travail de développement est donc :
 
 ```text id="v3n9k8"
 Change
@@ -2023,7 +2020,7 @@ CI
 Release Preparation
 ```
 
-A successful CI run does not replace manual security or documentation review.
+Une exécution réussie d'IC ne remplace pas l'examen manuel de la sécurité ou de la documentation.
 
 ---
 
@@ -2053,7 +2050,7 @@ Optional CPU and memory telemetry, agent configuration, data retention, security
 
 ### `LUMS_Health_Dashboard.md`
 
-What the authenticated health dashboard reports, how client status is classified, telemetry limits, backup-storage interpretation, and operational checks.
+Ce que rapporte le tableau de bord de santé authentifié, comment le statut du client est classifié, les limites de télémétrie, l'interprétation du stockage des sauvegardes et les vérifications opérationnelles.
 
 ### `telemetry.md`
 
@@ -2083,306 +2080,283 @@ Diagnostic procedures for server, client, jobs, package management, authenticati
 
 Architecture and maintenance guidance for optional LUMS frontend themes.
 
-The documentation is intentionally separated by responsibility so that operational instructions do not become mixed with security design or visual customization.
+La documentation est intentionnellement séparée par responsabilité de sorte que les instructions opérationnelles ne se mélangent pas avec la conception de sécurité ou la personnalisation visuelle.
 
 ---
 
-## Documentation Principle
+## Principe de documentation
 
-Documentation is treated as part of the system.
+La documentation est traitée comme faisant partie du système.
 
-A feature is not considered completely finished when the code works but the documentation still describes an older architecture.
+Une fonctionnalité ne doit pas être considérée comme complètement terminée lorsque le code fonctionne mais que la documentation décrit toujours une architecture plus ancienne.
 
-The intended relationship is:
+La relation prévue est :
 
 ```text id="0m1m5u"
-Implementation
+Implémentation
       │
       ├── Tests
-      ├── Security Review
+      ├── Révision de sécurité
       └── Documentation
                │
                ▼
-          Release Ready
+          Prêt pour la release
 ```
 
-This is particularly important for security-sensitive deployment and administration procedures.
+Ceci est particulièrement important pour les procédures de déploiement et d'administration sensibles à la sécurité.
 
-## Current Status
+## État actuel
 
-LUMS is an actively developed Linux update-management platform.
+LUMS est une plateforme active de gestion des mises à jour Linux en cours de développement.
 
-The current implementation includes:
+L'implémentation actuelle inclut :
 
-* centralized client management
-* software inventory
-* update detection
-* package search
-* package installation and removal
-* package-specific updates
-* system updates
-* persistent update jobs
-* package-level job state
-* job recovery
-* reboot detection
-* idle-aware execution
-* client-token authentication
-* token rotation
-* administrative authentication
-* role-based access control
-* user management
-* audit logging
-* container hardening
-* HTTPS transport
-* automated testing
-* continuous integration
-
-The project is currently in the final documentation and release-readiness phase.
-* la gestion centralisée des clients
-* l'inventaire logiciel
-* la détection des mises à jour
-* la recherche de paquets
-* l'installation et la suppression de paquets
-* les mises à jour spécifiques aux paquets
-* les mises à jour système
-* les jobs de mise à jour persistants
-* l'état des jobs au niveau des paquets
-* la récupération des jobs
-* la détection de redémarrage
-* l'exécution consciente de l'inactivité
-* l'authentification par token client
-* la rotation des tokens
-* l'authentification administrative
-* le contrôle d'accès basé sur les rôles
-* la gestion des utilisateurs
-* la journalisation d'audit
-* le durcissement du conteneur
-* le transport HTTPS
-* les tests automatisés
-* l'intégration continue
-* la télémétrie facultative du processeur, de la mémoire, des disques, du réseau, de l'hôte et des événements
-* la topologie de l'infrastructure à partir des clients enregistrés et de l'inventaire géré manuellement
-* les enregistrements d'alerte persistants et les points de terminaison de gestion des règles, avec les limites décrites dans `docs/LUMS_REALTIME_ALERTING_IMPLEMENTATION.md`
+* gestion centralisée des clients
+* inventaire logiciel
+* détection des mises à jour
+* recherche de paquets
+* installation et suppression de paquets
+* mises à jour spécifiques aux paquets
+* mises à jour système
+* jobs de mise à jour persistants
+* état des jobs au niveau des paquets
+* récupération des jobs
+* détection de redémarrage
+* exécution consciente de l'inactivité
+* authentification par token client
+* rotation des tokens
+* authentification administrative
+* contrôle d'accès basé sur les rôles
+* gestion des utilisateurs
+* journalisation d'audit
+* durcissement du conteneur
+* transport HTTPS
+* tests automatisés
+* intégration continue
+* télémétrie facultative du processeur, de la mémoire, des disques, du réseau, de l'hôte et des événements
+* topologie de l'infrastructure à partir des clients enregistrés et de l'inventaire géré manuellement
+* enregistrements d'alerte persistants et points de terminaison de gestion des règles, avec les limites décrites dans `docs/LUMS_REALTIME_ALERTING_IMPLEMENTATION.md`
 
 Cette liste est un inventaire de haut niveau, et non une affirmation d'exhaustivité fonctionnelle ou de préparation à une release. Les composants facultatifs peuvent nécessiter une installation et une configuration séparées, et certaines fonctions ont des limites documentées. Pour connaître le comportement d'une release précise, consultez la révision du code source et ses tests.
 
 ---
 
-## Security Status
+## État de sécurité
 
-The major security-review areas have been implemented and reviewed.
+Les domaines majeurs de révision de sécurité ont été implémentés et examinés.
 
-The current security baseline includes:
+La ligne de base de sécurité actuelle comprend :
 
 ```text
-Authentication
-    ├── Argon2 password hashing
-    ├── session handling
-    ├── session revocation
-    └── login rate limiting
+Authentification
+    ├── hachage de mot de passe Argon2
+    ├── gestion de session
+    ├── révocation de session
+    └── limitation du taux de connexion
 
-Authorization
-    ├── Administrator
-    ├── Operator
-    └── Viewer
+Autorisation
+    ├── Administrateur
+    ├── Opérateur
+    └── Spectateur
 
-Client Security
-    ├── per-client tokens
-    ├── SHA-256 token digests
-    └── token rotation
+Sécurité du client
+    ├── tokens par client
+    ├── digests de token SHA-256
+    └── rotation des tokens
 
-API Security
-    ├── input validation
-    ├── CSRF protection
-    ├── RBAC enforcement
-    └── parameterized SQL
+Sécurité de l'API
+    ├── validation des entrées
+    ├── protection CSRF
+    ├── application RBAC
+    └── SQL paramétrés
 
-Runtime Security
-    ├── non-root container
-    ├── read-only root filesystem
-    ├── dropped capabilities
-    ├── no-new-privileges
-    ├── restricted temporary filesystems
-    └── protected secret mount
+Sécurité du runtime
+    ├── conteneur non-root
+    ├── système de fichiers racine en lecture seule
+    ├── capacités réduites
+    ├── pas-de-nouveaux-privileges
+    ├── systèmes de fichiers temporaires restreints
+    └── montage des secrets protégé
 
-Network Security
+Sécurité réseau
     ├── HTTPS
-    ├── reverse proxy
-    ├── loopback application binding
-    └── firewall restrictions
+    ├── proxy inverse
+    ├── liaison d'application en loopback
+    └── restrictions du pare-feu
 ```
 
-Security is treated as an ongoing engineering responsibility rather than a one-time checklist.
+La sécurité est traitée comme une responsabilité d'ingénierie continue plutôt que comme une liste de contrôle ponctuelle.
 
 ---
 
-## Release Status
+## État de release
 
-LUMS does not currently claim a stable production release version.
+LUMS ne réclame pas actuellement une version de release stable en production.
 
-There is currently:
+Il y a actuellement :
 
-* no final semantic version
-* no stable release tag
-* no GitHub Release
+* pas de version sémantique finale
+* pas de tag de release stable
+* pas de Release GitHub
 
-The project deliberately follows the release sequence:
+Le projet suit délibérément la séquence de release :
+
 ## Processus de release
 
 ```text id="f3c4y9"
-Implementation
+Implémentation
       ↓
-Security Review
+Révision de sécurité
       ↓
-Documentation Review
+Révision de documentation
       ↓
-Full Test Suite
+Suite de tests complète
       ↓
-CI
+IC
       ↓
-Version Assignment
+Attribution de version
       ↓
-Git Tag
+Tag Git
       ↓
-GitHub Release
+Release GitHub
 ```
 
-The first official release should only be created after the current implementation, security review, documentation, and regression testing are considered complete.
+La première release officielle ne doit être créée qu'après que l'implémentation actuelle, la révision de sécurité, la documentation et les tests de régression soient considérés comme complets.
+
 La disponibilité des releases et des tags peut évoluer indépendamment de cette documentation ; consultez la page Releases et les tags actuels du dépôt. Une release ne doit être publiée qu'une fois terminés l'implémentation, la revue de sécurité, la documentation et les tests de régression de la révision concernée.
 
 ---
 
-## Roadmap
+## Feuille de route
 
-The roadmap is intentionally focused on stability and maintainability rather than adding features without completing the existing foundation.
+La feuille de route est intentionnellement focalisée sur la stabilité et la maintenabilité plutôt que d'ajouter des fonctionnalités sans compléter la base existante.
 
-### Current Phase
+### Phase actuelle
 
-* complete documentation review
-* remove remaining documentation inconsistencies
-* close documentation audit work
-* perform final full test run
-* verify CI
-* prepare release version
-* create the first official Git tag
-* publish the first GitHub Release
+* complète révision de documentation
+* éliminer les incohérences de documentation restantes
+* fermer les travaux d'audit de documentation
+* effectuer une exécution de test complète finale
+* vérifier l'IC
+* préparer la version de release
+* créer le premier tag Git officiel
+* publier la première Release GitHub
 
-### Future Development
 ### Développement futur
 
-Potential future work may include:
+Le travail futur potentiel peut inclure :
 
-* additional Linux distributions
-* additional package-manager backends
-* further UI improvements
-* additional reporting capabilities
-* expanded operational automation
-* additional security controls
-* further test coverage
+* distributions Linux supplémentaires
+* backends de gestionnaire de paquets supplémentaires
+* améliorations supplémentaires de l'interface utilisateur
+* capacités de rapport supplémentaires
+* automatisation opérationnelle étendue
+* contrôles de sécurité supplémentaires
+* couverture de test supplémentaire
 
-Future features should preserve the existing architectural boundaries.
-
----
-
-## What LUMS Is Not
-
-LUMS is intentionally not designed as:
-
-* a general-purpose remote shell
-* a replacement for APT, dpkg, or pacman
-* a full configuration-management platform
-* an endpoint-management suite for every operating system
-* a cloud-only service
-* an uncontrolled command-execution framework
-
-LUMS focuses on a narrower problem:
-
-> **Controlled Linux software and update management with persistent state and auditability.**
+Les futures fonctionnalités devraient préserver les limites architecturales existantes.
 
 ---
 
-## Development Philosophy
+## Ce que LUMS n'est pas
 
-LUMS follows a simple development cycle:
+LUMS n'est intentionnellement pas conçu en tant que :
+
+* un shell distant à usage général
+* un remplacement pour APT, dpkg ou pacman
+* une plateforme de gestion de configuration complète
+* une suite de gestion des endpoints pour chaque système d'exploitation
+* un service cloud uniquement
+* un cadre d'exécution de commandes sans contrôle
+
+LUMS se concentre sur un problème plus étroit :
+
+> **Gestion contrôlée des logiciels Linux et des mises à jour avec état persistant et vérifiabilité.**
+
+---
+
+## Philosophie de développement
+
+LUMS suit un cycle de développement simple :
 
 ```text id="8a0mve"
-Build
+Construire
   ↓
-Test
+Tester
   ↓
-Secure
+Sécuriser
   ↓
-Document
+Documenter
 ```
 
-A feature is not considered complete simply because it works in the developer environment.
+Une fonctionnalité ne doit pas être considérée comme complète simplement parce qu'elle fonctionne dans l'environnement du développeur.
 
-It should also be:
+Elle devrait également être :
 
-* tested
-* security-reviewed
-* documented
-* reproducible
-* understandable
-* recoverable where appropriate
-
----
-
-## Change Philosophy
-
-Changes should be made deliberately.
-
-A typical change should answer:
-
-1. What problem does this solve?
-2. Which component should own the change?
-3. Does the change affect security?
-4. Does it affect persistent state?
-5. Does it affect clients?
-6. Does it require documentation changes?
-7. Which tests prove that existing functionality still works?
-
-This reduces the risk of fixing one part of the system while silently breaking another.
+* testée
+* révisée pour la sécurité
+* documentée
+* reproductible
+* compréhensible
+* récupérable le cas échéant
 
 ---
 
-## Development Workflow
+## Philosophie des changements
 
-The preferred development workflow is:
+Les changements doivent être apportés délibérément.
+
+Un changement typique doit répondre à :
+
+1. Quel problème cela résout-il ?
+2. Quel composant doit être propriétaire du changement ?
+3. Le changement affecte-t-il la sécurité ?
+4. Affecte-t-il l'état persistant ?
+5. Affecte-t-il les clients ?
+6. Nécessite-t-il des modifications de documentation ?
+7. Quels tests prouvent que les fonctionnalités existantes fonctionnent toujours ?
+
+Cela réduit le risque de corriger une partie du système tout en cassant silencieusement une autre partie.
+
+---
+
+## Flux de travail de développement
+
+Le flux de travail de développement préféré est :
 
 ```text id="r8u6o1"
-Understand
+Comprendre
    ↓
-Implement
+Implémenter
    ↓
-Test
+Tester
    ↓
-Inspect
+Inspecter
    ↓
-Harden
+Durcir
    ↓
-Document
+Documenter
    ↓
-Regression Test
+Test de régression
 ```
 
-Security-sensitive changes receive additional verification before being considered complete.
+Les changements sensibles à la sécurité reçoivent une vérification supplémentaire avant d'être considérés comme complets.
 
 ---
 
-## Repository
+## Dépôt
 
-The project repository is hosted on GitHub:
+Le dépôt du projet est hébergé sur GitHub :
 
 **NovaForgeCtrl/LUMS**
 
-The repository contains the application source code, client components, tests, container configuration, and project documentation.
+Le dépôt contient le code source de l'application, les composants du client, les tests, la configuration du conteneur et la documentation du projet.
 
 ---
 
-## Documentation Set
+## Ensemble de documentation
 
-The current documentation set consists of:
+L'ensemble de documentation actuel se compose de :
 
 ```text id="0xw7cy"
 README.md
@@ -2394,140 +2368,138 @@ telemetry.md
 LUMS_Optional_Theme_System.md
 ```
 
-Each document has a defined purpose.
+Chaque document a un objectif défini.
 
-The README provides the project-level overview.
+Le README fournit l'aperçu au niveau du projet.
 
-The installation guide explains deployment.
+Le guide d'installation explique le déploiement.
 
-The administration guide explains ongoing operation.
+Le guide d'administration explique l'exploitation continue.
 
-The security guide documents the security architecture and audit state.
+Le guide de sécurité documente l'architecture de sécurité et l'état d'audit.
 
-The troubleshooting guide provides diagnostic procedures.
+Le guide de dépannage fournit des procédures de diagnostic.
 
-The optional theme document covers frontend theme architecture.
-
----
-
-## License
-
-LUMS is released under the MIT License.
-
-The license is intended to keep the project open and accessible while allowing use, modification, and redistribution under the terms of the license.
-
-See the repository license file for the complete legal text.
+Le document de thème optionnel couvre l'architecture du thème du frontend.
 
 ---
 
-## Community and Contributions
+## Licence
 
-LUMS is an open-source project and contributions are welcome.
+LUMS est publié sous la licence MIT.
 
-Useful contributions can include:
+La licence est destinée à maintenir le projet ouvert et accessible tout en permettant l'utilisation, la modification et la redistribution conformément aux termes de la licence.
 
-* bug reports
-* security reports
-* documentation improvements
+Consultez le fichier de licence du dépôt pour le texte juridique complet.
+
+---
+
+## Communauté et contributions
+
+LUMS est un projet open-source et les contributions sont les bienvenues.
+
+Les contributions utiles peuvent inclure :
+
+* signalements de bogues
+* signalements de sécurité
+* améliorations de documentation
 * tests
-* package-manager support
-* frontend improvements
-* backend improvements
-* deployment improvements
+* support du gestionnaire de paquets
+* améliorations du frontend
+* améliorations du backend
+* améliorations du déploiement
 
-Contributions should preserve the project's architectural and security principles.
-
----
-
-## Security Reports
-
-Security issues should not be treated like ordinary feature requests.
-
-When reporting a security problem, provide enough information to reproduce and understand the issue without unnecessarily exposing sensitive information.
-
-Security-related changes should be reviewed carefully before being merged.
+Les contributions doivent préserver les principes architecturaux et de sécurité du projet.
 
 ---
 
-## Project Identity
+## Rapports de sécurité
 
-LUMS is built around a simple idea:
+Les problèmes de sécurité ne doivent pas être traités comme des demandes de fonctionnalités ordinaires.
 
-> **Linux update management without the noise.**
+Lors de la signalisation d'un problème de sécurité, fournissez suffisamment d'informations pour reproduire et comprendre le problème sans exposer inutilement les informations sensibles.
 
-The project does not attempt to hide complexity by pretending that Linux package management is simple.
+Les changements liés à la sécurité doivent être examinés attentivement avant d'être fusionnés.
 
-Instead, it makes the relevant state visible:
+---
+
+## Identité du projet
+
+LUMS est construit autour d'une idée simple :
+
+> **Gestion des mises à jour Linux sans bruit.**
+
+Le projet ne tente pas de cacher la complexité en prétendant que la gestion des paquets Linux est simple.
+
+Au lieu de cela, il rend l'état pertinent visible :
 
 ```text id="q2j5r0"
-What is installed?
+Qu'est-ce qui est installé ?
         ↓
-What can be updated?
+Qu'est-ce qui peut être mis à jour ?
         ↓
-What should change?
+Qu'est-ce qui devrait changer ?
         ↓
-Who requested it?
+Qui l'a demandé ?
         ↓
-What actually happened?
+Qu'est-ce qui s'est réellement passé ?
         ↓
-What state remains?
+Quel état reste-t-il ?
 ```
 
-That information is the foundation of controlled update management.
+Cette information est la base de la gestion contrôlée des mises à jour.
 
 ---
 
-## Final Architecture
+## Architecture finale
 
-At its highest level, LUMS can be understood as five layers:
+À son plus haut niveau, LUMS peut être compris comme cinq couches :
 
 ```text id="7b4p6n"
 ┌───────────────────────────────────────────────┐
 │                    UI                         │
-│       Human interaction and visibility        │
+│       Interaction humaine et visibilité       │
 └───────────────────────┬───────────────────────┘
                         │
 ┌───────────────────────▼───────────────────────┐
 │                    API                        │
-│    Authentication, authorization, validation  │
+│    Authentification, autorisation, validation │
 └───────────────────────┬───────────────────────┘
                         │
 ┌───────────────────────▼───────────────────────┐
-│                  Persistence                   │
-│       Jobs, clients, users, results, audit   │
+│                  Persistance                  │
+│       Jobs, clients, utilisateurs, résultats, audit   │
 └───────────────────────┬───────────────────────┘
                         │
 ┌───────────────────────▼───────────────────────┐
 │                    Agent                      │
-│      Local execution and system reporting     │
+│      Exécution locale et rapport système     │
 └───────────────────────┬───────────────────────┘
                         │
 ┌───────────────────────▼───────────────────────┐
-│              Native Linux Tools               │
+│              Outils Linux natifs              │
 │              APT / dpkg / pacman             │
 └───────────────────────────────────────────────┘
 ```
 
-Each layer has a specific responsibility.
+Chaque couche a une responsabilité spécifique.
 
-The UI provides interaction.
+L'UI fournit l'interaction.
 
-The API enforces policy.
+L'API applique la politique.
 
-SQLite provides persistent state.
+SQLite fournit l'état persistant.
 
-The agent performs controlled client-side execution.
+L'agent effectue l'exécution contrôlée côté client.
 
-The native package manager performs the actual system change.
+Le gestionnaire de paquets natif effectue le changement système réel.
 
 ---
 
-## Final Principle
+## Principe final
 
-LUMS is built around one central principle:
+LUMS est construit autour d'un principe central :
 
-> **Observe the system. Control the change. Record the result.**
+> **Observez le système. Contrôlez le changement. Enregistrez le résultat.**
 
-That principle applies to the software architecture, update execution, security model, recovery mechanisms, and documentation.
-
-**Gestion des mises à jour Linux sans bruit.**
+Ce principe s'applique à l'architecture logicielle, à l'exécution des mises à jour, au modèle de sécurité, aux mécanismes de récupération et à la documentation.

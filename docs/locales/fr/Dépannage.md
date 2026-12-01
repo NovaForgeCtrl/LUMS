@@ -1527,11 +1527,11 @@ Ne modifiez pas la base de données LUMS avant que la divergence n'ait été ide
 
 ---
 
-# 30. Execution Watcher
+# 30. Moniteur d'exécution
 
-Le watcher d'exécution est responsable de la découverte des jobs qui sont éligibles à l'exécution.
+Le moniteur d'exécution est responsable de la découverte des jobs qui sont éligibles à l'exécution.
 
-Le watcher doit être traité comme un composant indépendant.
+Le moniteur doit être traité comme un composant indépendant.
 
 Vérifiez son service :
 
@@ -1557,13 +1557,13 @@ sudo journalctl \
     --no-pager
 ```
 
-Si l'agent fonctionne mais que les jobs ne démarrent jamais, le watcher devrait être l'un des premiers composants à investiguer.
+Si l'agent fonctionne mais que les jobs ne démarrent jamais, le moniteur devrait être l'un des premiers composants à investiguer.
 
 ---
 
-# 31. Le watcher s'exécute mais n'exécute pas de jobs
+# 31. Le moniteur s'exécute mais n'exécute pas de jobs
 
-Une exécution du watcher ne signifie pas automatiquement qu'un job sera démarré.
+Une exécution du moniteur ne signifie pas automatiquement qu'un job sera démarré.
 
 Le job doit satisfaire les conditions d'exécution.
 
@@ -1580,7 +1580,7 @@ Job is not already completed
 Execution conditions are satisfied
 ```
 
-Si le client n'est pas éligible, le watcher peut correctement laisser le job en attente.
+Si le client n'est pas éligible, le moniteur peut correctement laisser le job en attente.
 
 Ce n'est pas nécessairement une erreur.
 
