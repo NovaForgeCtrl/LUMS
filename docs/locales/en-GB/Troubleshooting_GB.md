@@ -3091,7 +3091,7 @@ The repository uses `.dockerignore` to exclude files such as:
 ```text id="k2x8vw"
 Local backups
 Temporary files
-Editor artifacts
+Editor artefacts
 Backup copies
 Other unnecessary runtime material
 ```
