@@ -4,40 +4,6 @@
 
 ## Kom i gang
 
-LUMS administrerer Linux-oppdateringer sentralt. A server displays clients, installed
-software, and available updates. An agent on each managed Linux system performs
-approved package actions using that system's package manager. LUMS does not
-replace APT on Debian/Ubuntu or pacman on Arch Linux.
-
-**Only using an existing LUMS installation?** Open the address provided by
-your administrator and sign in with your own account. If a feature is missing,
-your account may not have permission to use it. Ask your administrator for
-help; do not share accounts or use a client token as a web password.
-
-**Installing or operating LUMS?** Start with the
-[installation guide](install.md), then read the
-[administration guide](administration.md). If something goes wrong, use the
-[troubleshooting guide](troubleshooting.md). These detailed technical guides
-are maintained in English; translated guides are listed in
-[`docs/README.md`](docs/README.md). Translation coverage can vary, so use the
-English source when a localized procedure is incomplete or differs.
-
-A test run or a successfully built Docker image is **not** a production
-installation. A production deployment also needs HTTPS, a protected application
-secret, persistent data, verified backups, and a hardened container. Do not
-copy production commands until you have checked their placeholders and storage
-paths against your own installation.
-
-### Web interface languages
-
-The web interface offers German, English (US and UK), French, Spanish,
-Simplified Chinese, Japanese, Polish, Swedish, Norwegian Bokmål, and Finnish.
-Choose a language from the upper-right corner of the login page. If you do not
-choose one, LUMS tries to use the browser language; after sign-in, a language
-saved to your account takes precedence. Some technical or dynamic text may
-remain in its original language when a translation is not available. Markdown
-guides are separate from the web interface and are not translated
-automatically.
 LUMS administrerer Linux-oppdateringer sentralt. En server viser klienter,
 installert programvare og tilgjengelige oppdateringer. En agent på hvert
 administrerte Linux-system utfører godkjente pakkehandlinger ved hjelp av
@@ -79,42 +45,33 @@ dekning per språk.
 
 ---
 
-LUMS is a Linux update management server designed to provide controlled, auditable, and secure software and update management for Linux clients.
+## Hva er LUMS?
 
-Instead of relying on uncontrolled client-side update activity, LUMS provides a central management layer for software inventory, update detection, package operations, update jobs, execution monitoring, and result reporting.
-I stedet for å stole på ukontrollert oppdateringsaktivitet på klientsiden gir LUMS et sentralt administrasjonslag for programvareinventar, oppdateringsregistrering, pakkeoperasjoner, oppdateringsjobber, overvåking av kjøringer og rapportering av resultater.
+LUMS (**Linux Update Management Server**) består av en sentralserver og lette
+Linux-klienter.
 
-LUMS is designed for environments where updates should be **visible, controlled, traceable, and recoverable**.
+Serveren tilbyr administrasjonsgrensesnittet, API-et, autentisering, autorisasjon,
+jobbadministrasjon, revisjonslogging og vedvarende tilstand.
 
----
+Agenten på klientsiden utfører lokale operasjoner i pakkebehandleren og rapporterer
+resultatene tilbake til serveren.
 
-Hva er LUMS?
-
-LUMS (**Linux Update Management Server**) consists of a central server and lightweight Linux clients.
-
-The server provides the management interface, API, authentication, authorization, job management, audit logging, and persistent state.
-
-The client-side agent performs local package-manager operations and reports the results back to the server.
-Serveren tilbyr administrasjonsgrensesnittet, API-et, autentisering, autorisasjon, jobbadministrasjon, revisjonslogging og vedvarende tilstand.
-
-Agenten på klientsiden utfører lokale operasjoner i pakkebehandleren og rapporterer resultatene tilbake til serveren.
-
-The basic architecture is:
+Grunnarkitekturen er:
 
 ```text
                     ┌──────────────────────┐
-                    │      Web Browser      │
+                    │      Nettleser       │
                     └──────────┬───────────┘
                                │
                                ▼
                     ┌──────────────────────┐
-                    │     LUMS Server      │
+                    │    LUMS-server       │
                     │                      │
-                    │ Web UI / API         │
-                    │ Authentication       │
+                    │ Nettgrensesnitt / API│
+                    │ Autentisering        │
                     │ RBAC                 │
-                    │ Job Management       │
-                    │ Audit Logging        │
+                    │ Jobbadministrasjon   │
+                    │ Revisjonslogging     │
                     │ SQLite               │
                     └──────────┬───────────┘
                                │
@@ -124,29 +81,27 @@ The basic architecture is:
               │                                 │
               ▼                                 ▼
       ┌─────────────────┐             ┌─────────────────┐
-      │   Linux Client  │             │   Linux Client  │
+      │   Linux-klient  │             │   Linux-klient  │
       │                 │             │                 │
       │ LUMS Agent      │             │ LUMS Agent      │
-      │ Package Manager │             │ Package Manager │
+      │ Pakkebehandler  │             │ Pakkebehandler  │
       │ Watcher         │             │ Watcher         │
       └─────────────────┘             └─────────────────┘
 ```
 
 ---
 
-Hvorfor LUMS?
-
-Linux systems already provide excellent package-management tools.
-
-LUMS does not attempt to replace them.
-
-Instead, LUMS provides a management layer around those tools so that administrators can centrally answer questions such as:
 ## Hvorfor LUMS?
 
 Linux-systemer har allerede utmerkede verktøy for pakkeadministrasjon.
 
-* Which clients exist?
-* Which software is installed?
+LUMS forsøker ikke å erstatte dem.
+
+I stedet tilbyr LUMS et administrasjonslag rundt disse verktøyene slik at
+administratorer sentralt kan svare på spørsmål som:
+
+* Hvilke klienter finnes?
+* Hvilken programvare er installert?
 * Which updates are available?
 * Which packages should be installed or removed?
 * Which update jobs are running?
@@ -197,11 +152,6 @@ Clients report their installed software to the LUMS server.
 * Kan en avbrutt jobb gjenopprettes trygt?
 * Hvem startet en administrativ handling?
 
-The server stores the inventory and exposes it through the management interface.
-
-The installed-software view is intentionally separate from package-management search.
-
-This allows administrators and read-only users to inspect installed software without automatically exposing package-management operations.
 Målet er å gjøre driften av den **håndterbar og reviderbar**.
 
 ---
@@ -212,55 +162,25 @@ Målet er å gjøre driften av den **håndterbar og reviderbar**.
 
 LUMS holder oversikt over registrerte Linux-klienter og deres autentiseringstilstand.
 
----
+Hver klient mottar en individuell autentiseringstoken.
 
-### Fleet Telemetry and Health Dashboard
 Klienttokener lagres ikke som legitimasjon i klartekst. Serveren lagrer en SHA-256-digest og validerer innkommende klientautentisering mot denne digesten.
 
-The optional telemetry system monitors CPU utilization, memory utilization, and network traffic across the fleet.
+Administratorer kan:
 
-The `/health` dashboard provides:
-
-* Real-time client status (online, unknown, offline)
-* CPU and memory utilization charts (line, area, or current-value gauges)
-* Network traffic monitoring (receive/transmit bytes per second)
-* 1-hour, 24-hour, and 7-day historical views
-* Client filtering (by status, stale telemetry, high load)
-* Searchable client list with sortable columns
-* Automatic data refresh every 5 seconds
-* Latest backup status
-
-Telemetry data is retained for 7 days. Telemetry submission occurs approximately every 5 seconds when the agent's systemd timer is enabled and the client can reach the server.
-
----
-
-### Theme System
-
-LUMS includes an optional theme system providing six visual themes:
 * registrere klienter
 * deaktivere klienter
 * rotere klienttokener
 * inspisere klientstatus
 * overvåke klientrapportering
+* vise klienttelemetri (CPU, minne, nettverk når telemetri er aktivert)
 
 ---
 
 ### Programvareinventar
 
-* **standard** - default LUMS interface
-* **LUMSStadium** - alternative corporate theme
-* **golf** - calming aesthetic
-* **nerd** - developer-focused theme
-* **geek** - technical theme
-* **admin** - administrator-specific theme
+Klienter rapporterer installert programvare til LUMS-serveren.
 
-Themes are visual presentation only and do not modify authentication, authorization, update execution, or security controls. Theme preference is stored in browser local storage and persists across sessions.
-
----
-
-### Update Inventory
-
-Clients periodically determine whether package updates are available.
 Serveren lagrer inventaret og viser det gjennom administrasjonsgrensesnittet.
 
 Visningen av installert programvare er bevisst atskilt fra pakkesøk i pakkeadministrasjonen.
@@ -269,28 +189,46 @@ Dette gjør at administratorer og brukere med skrivebeskyttet tilgang kan inspis
 
 ---
 
+### Flåttelemetri og helsedashbord
+
+Det valgfrie telemetrisystemet overvåker CPU-bruk, minnebruk og nettverkstrafikk på tvers av flåten.
+
+Dashbordet `/health` tilbyr:
+
+* Sanntidsklientstatus (online, ukjent, frakoblet)
+* CPU- og minnebruksdiagrammer (linje, areal eller ringmålere for gjeldende verdi)
+* Nettverksoverv åking (mottatte/sendte byte per sekund)
+* 1-time, 24-time og 7-dagershistorisk visning
+* Klientfiltrering (etter status, foreldet telemetri, høy belastning)
+* Søkbar klientliste med sorterbare kolonner
+* Automatisk dataoppdatering hvert femte sekund
+* Siste sikkerhetskopistatus
+
+Telemetridata oppbevares i 7 dager. Telemetrisending skjer omtrent hvert femte sekund når agentens systemd-timer er aktivert og klienten kan nå serveren.
+
+---
+
+### Temasystem
+
+LUMS inkluderer et valgfritt temasystem som tilbyr seks visuelle temaer:
+
+* **Standard** - standard LUMS-grensesnitt
+* **LUMS Stadium** - alternativt firmtema
+* **Golf** - beroligende estetikk
+* **Nerd** - utviklerfokusert tema
+* **Geek** - teknisk tema
+* **Admin** - administratorspesifikt tema
+
+Temaer er bare visuell presentasjon og endrer ikke autentisering, autorisasjon, oppdateringskjøring eller sikkerhetskontroller. Temaprefering lagres i nettleserens lokale lagring og oppbevares på tvers av økter.
+
+---
+
 ### Oppdateringsinventar
 
 Klienter fastslår jevnlig om pakkeoppdateringer er tilgjengelige.
 
-The server stores the reported update information and makes it available to authorized users.
+Serveren lagrer den rapporterte oppdateringsinformasjonen og gjør den tilgjengelig for autoriserte brukere.
 
-Update information can be used as the basis for controlled update jobs.
-
----
-
-### Package Management
-
-LUMS provides package-management operations through the client agent.
-
-Supported package operations include:
-
-* `INSTALL_PACKAGE`
-* `REMOVE_PACKAGE`
-* `UPDATE_PACKAGE`
-* `UPDATE_SYSTEM`
-
-The package-management layer abstracts the underlying package manager.
 Oppdateringsinformasjon kan brukes som grunnlag for kontrollerte oppdateringsjobber.
 
 ---
@@ -306,18 +244,20 @@ Støttede pakkeoperasjoner omfatter:
 * `UPDATE_PACKAGE`
 * `UPDATE_SYSTEM`
 
-Current supported package-manager families are:
+Pakkeadministrasjonslaget abstraherer den underliggende pakkebehandleren.
 
-* **Debian / Ubuntu:** APT / dpkg
-* **Arch Linux:** pacman
-
-Package search is also available through LUMS.
-
-Search requests are sent to the target client, executed using the local package manager, and returned to the server for display.
 Pakkebehandlerfamiliene som støttes i dag, er:
 
 * **Debian / Ubuntu:** APT / dpkg
 * **Arch Linux:** pacman
+
+Pakkesøk er også tilgjengelig gjennom LUMS.
+
+Søkeforespørsler sendes til målklienten, utføres med den lokale pakkebehandleren og returneres til serveren for visning.
+
+---
+
+### Oppdateringsjobber
 
 ---
 

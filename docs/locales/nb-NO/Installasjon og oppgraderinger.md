@@ -1,24 +1,15 @@
-﻿# LUMS Installasjonsveiledning
-# LUMS-installasjonsveiledning
+﻿# LUMS-installasjonsveiledning
 
 ## Linux Update Management Server
 
-**Project:** LUMS
-**Slogan:** Linux Update Management without the noise.
-**Repository:** `NovaForgeCtrl/LUMS`
 **Prosjekt:** LUMS
 **Slagord:** Linux Update Management without the noise.
 **Repositorium:** `NovaForgeCtrl/LUMS`
 
 ---
 
-## Kom i gang: Understand the Installation Before You Begin
 ## Kom i gang: forstå installasjonen før du begynner
 
-This guide covers a complete server installation, including advanced
-maintenance and verification procedures. It is **not** a single script to run
-without review: the server name, TLS certificate, secret file, backup
-destination, network, and database vary between installations.
 Denne veiledningen dekker en komplett serverinstallasjon, inkludert avanserte
 vedlikeholds- og verifiseringsprosedyrer. Den er **ikke** et enkelt skript som
 skal kjøres uten gjennomgang: servernavn, TLS-sertifikat, hemmelighetsfil,
@@ -26,15 +17,6 @@ sikkerhetskopimål, nettverk og database varierer mellom installasjoner.
 
 ### Hva blir installert?
 
-* **LUMS server:** the web interface and API, running in a Docker container.
-* **Nginx:** accepts external HTTPS connections and forwards them locally to
-  the container.
-* **Data volume:** contains the SQLite database. This volume must survive
-  upgrades and must never be deleted during a normal container replacement.
-* **Secret file:** protects application sessions, among other things. Never
-  put it in the Git repository, a Docker image, or a chat message.
-* **LUMS Agent and Watcher:** installed separately on managed Linux clients. A
-  working server alone does not update any clients.
 * **LUMS-server:** webgrensesnittet og API-et, som kjører i en Docker-container.
 * **Nginx:** tar imot eksterne HTTPS-tilkoblinger og videresender dem lokalt
   til containeren.
@@ -47,13 +29,6 @@ sikkerhetskopimål, nettverk og database varierer mellom installasjoner.
 
 | Term | Meaning |
 | --- | --- |
-| Terminal / shell | A text window where you enter Linux commands. |
-| `sudo` | Runs the command that follows with administrator rights. Linux may ask for your password. |
-| Host | The Linux computer running Docker and the LUMS server. |
-| Container | An isolated process running the LUMS web application. |
-| Image | A prepared template Docker uses to start a container. |
-| Volume | Persistent Docker storage that remains when a container is replaced. |
-| Placeholder | Text such as `LUMS-SERVER` that must be replaced with your actual value. |
 | Terminal / skall | Et tekstvindu der du skriver Linux-kommandoer. |
 | `sudo` | Kjører kommandoen som følger med administratorrettigheter. Linux kan be om passordet ditt. |
 | Vert | Linux-maskinen som kjører Docker og LUMS-serveren. |
@@ -62,13 +37,8 @@ sikkerhetskopimål, nettverk og database varierer mellom installasjoner.
 | Volum | Vedvarende Docker-lagring som blir værende når en container byttes ut. |
 | Plassholder | Tekst som `LUMS-SERVER` som må erstattes med din faktiske verdi. |
 
-### Run tests only (this does not install a server)
 ### Kjør bare tester (dette installerer ingen server)
 
-These steps are suitable for Debian 13 to check out the source and run tests
-locally. They do **not** create a production server reachable over the network
-and do not install an agent on another computer. `sudo` is only needed to
-install Debian packages.
 Disse trinnene egner seg for Debian 13 for å hente ut kildekoden og kjøre tester
 lokalt. De oppretter **ikke** en produksjonsserver som er tilgjengelig over
 nettverket, og installerer ikke en agent på en annen datamaskin. `sudo` trengs
@@ -84,18 +54,19 @@ python3 -m venv .venv-test
 ./.venv-test/bin/pytest -q
 ```
 
-`apt update` refreshes package lists; it does not upgrade all installed
-software. The `.venv-test` Python virtual environment keeps test dependencies
-separate from the rest of the system. A successful test run exits with code
-`0`; the number of tests can change as the project grows. If creating the
-environment fails, check that `python3-venv` is installed. If a test fails,
-save the complete error and read the
-[troubleshooting guide](troubleshooting.md); do not delete production data.
+`apt update` oppdaterer pakkelistene; den oppgraderer ikke all installert
+programvare. Det virtuelle Python-miljøet `.venv-test` holder testavhengighetene
+atskilt fra resten av systemet. En vellykket testkjøring avsluttes med
+eksitmeldingen `0`; antallet tester kan endre seg etter hvert som prosjektet vokser.
+Hvis opprettelsen av miljøet mislykkes, sjekk at `python3-venv` er installert.
+Hvis en test mislykkes, lagre den fullstendige feilen og les
+[feilsøkingsveiledningen](Feilsøking.md); ikke slett produksjonsdata.
 
-For a real installation, continue with the numbered sections and read the
-security and backup instructions first. If LUMS is already running, use the
-upgrade procedure in [`administration.md`](administration.md), not the
-first-install procedure.
+For en ekte installasjon må du fortsette med de nummererte avsnittene og lese
+sikkerhet- og sikkerhetskopibeskrivelsene først. Hvis LUMS allerede kjører, bruker
+du oppgraderingsprosedyren i [`administration.md`](administration.md), ikke
+førstegangsinstallasjonen.
+
 `apt update` oppdaterer pakkelistene; den oppgraderer ikke all installert
 programvare. Det virtuelle Python-miljøet `.venv-test` holder testavhengighetene
 atskilt fra resten av systemet. En vellykket testkjøring avsluttes med kode
