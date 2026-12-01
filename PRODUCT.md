@@ -12,7 +12,7 @@ Linux system administrators and IT teams responsible for centrally managing and 
 
 ## Product Purpose
 
-LUMS provides a central view of managed clients, installed software, available updates, and update-job execution. It helps administrators deliberately initiate work and verify its outcome rather than blindly applying updates across every system.
+LUMS provides a central view of managed clients, installed software, available updates, and update job execution. It helps administrators deliberately initiate work and verify its outcome rather than blindly applying updates across every system.
 
 ## Operating Context
 
