@@ -155,7 +155,7 @@ Documentation: See [`docs/README.md`](docs/README.md) for available translations
 ### System Requirements
 - **Server:** Linux (Debian, Ubuntu, CentOS, or similar)
 - **Python:** 3.8+
-- **Database:** SQLite (included)
+- **Database:** PostgreSQL 12+ (recommended for production) or SQLite 3.x (for development/testing)
 - **Clients:** Linux systems with package manager and Python 3.6+
 
 ### Quick Installation (Docker)
