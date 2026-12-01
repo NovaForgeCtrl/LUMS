@@ -4,66 +4,66 @@
 
 ## Komma igång
 
-LUMS hanterar Linux-uppdateringar centralt. A server displays clients, installed
-software, and available updates. An agent on each managed Linux system performs
-approved package actions using that system's package manager. LUMS does not
-replace APT on Debian/Ubuntu or pacman on Arch Linux.
+LUMS hanterar Linux-uppdateringar centralt. En server visar klienter, installerad
+programvara och tillgängliga uppdateringar. En agent på varje hanterad Linux-dator
+utför godkända paketåtgärder med datorns pakethanterare. LUMS ersätter inte
+APT på Debian/Ubuntu eller pacman på Arch Linux.
 
-**Only using an existing LUMS installation?** Open the address provided by
-your administrator and sign in with your own account. If a feature is missing,
-your account may not have permission to use it. Ask your administrator for
-help; do not share accounts or use a client token as a web password.
+**Använder du bara en befintlig LUMS-installation?** Öppna webbadressen som
+administratören har gett dig och logga in med ditt eget konto. Om en funktion
+saknas kan det bero på att ditt konto inte har behörighet att använda den.
+Fråga din administratör om hjälp; dela inte ditt konto eller använd en
+klienttoken som webbkonto lösenord.
 
-**Installing or operating LUMS?** Start with the
-[installation guide](install.md), then read the
-[administration guide](administration.md). If something goes wrong, use the
-[troubleshooting guide](troubleshooting.md). These detailed technical guides
-are maintained in English; translated guides are listed in
-[`docs/README.md`](docs/README.md). Translation coverage can vary, so use the
-English source when a localized procedure is incomplete or differs.
 **Installerar eller driftar du LUMS?** Börja med
-[installationsguiden](<Installation och uppgraderingar.md>), läs sedan
-[administrationsguiden](<Administration och säkerhetskopior.md>). Om något går fel, använd
-[felsökningsguiden](Felsökning.md). Översatta guider finns också, men deras
-omfattning kan skilja sig från de engelska tekniska originalen. I
-[dokumentationsindexet](../../README.md) listas tillgängliga språkversioner.
+[installationsguiden](../../../install.md), läs sedan
+[administrationsguiden](../../../administration.md). Om något går fel, använd
+[felsökningsguiden](../../../troubleshooting.md). Dessa detaljerade tekniska guider
+underhålls på engelska; översatta guider listas i
+[`docs/README.md`](../../../docs/README.md). Omkodningen kan variera, så använd
+den engelska källan när en lokaliserad procedur är ofullständig eller skiljer sig.
+En testförfattning eller en framgångsrikt byggd Docker-avbildning är **inte** en
+produktionsinstallation. En produktionsdistribution behöver också HTTPS, en
+skyddad applikationshemlighet, beständig data, verifierade säkerhetskopior och
+en härdad container. Kopiera inte produktionskommandon förrän du har
+kontrollerat deras platshållare och lagringssökvägar mot din egen installation.
 
-A test run or a successfully built Docker image is **not** a production
-installation. A production deployment also needs HTTPS, a protected application
-secret, persistent data, verified backups, and a hardened container. Do not
-copy production commands until you have checked their placeholders and storage
-paths against your own installation.
+### Webbgränssnittets språk
 
-### Web interface languages
-
-The web interface offers German, English (US and UK), French, Spanish,
-Simplified Chinese, Japanese, Polish, Swedish, Norwegian Bokmål, and Finnish.
-Choose a language from the upper-right corner of the login page. If you do not
-choose one, LUMS tries to use the browser language; after sign-in, a language
-saved to your account takes precedence. Some technical or dynamic text may
-remain in its original language when a translation is not available. Markdown
-guides are separate from the web interface and are not translated
-automatically.
-
----
-
-LUMS is a Linux update management server designed to provide controlled, auditable, and secure software and update management for Linux clients.
-
-Instead of relying on uncontrolled client-side update activity, LUMS provides a central management layer for software inventory, update detection, package operations, update jobs, execution monitoring, and result reporting.
-
-LUMS is designed for environments where updates should be **visible, controlled, traceable, and recoverable**.
+Webbgränssnittet erbjuder tyska, engelska (US och UK), franska, spanska,
+förenklad kinesiska, japanska, polska, svenska, norska (Bokmål) och finska.
+Välj ett språk från det övre högra hörnet på inloggningssidan. Om du inte
+väljer ett försöker LUMS använda webbläsarens språk; efter inloggning får ett
+språk som sparats på ditt konto företräde. Viss teknisk eller dynamisk text
+kan förbli på sitt ursprungsspråk när en översättning inte är tillgänglig.
+Markdown-guider är skilda från webbgränssnittet och översätts inte automatiskt.
 
 ---
 
-Vad är LUMS?
+LUMS är en Linux-uppdateringshanteringsserver utformad för att tillhandahålla
+kontrollerad, revisionsbar och säker program- och uppdateringshantering för
+Linux-klienter.
 
-LUMS (**Linux Update Management Server**) consists of a central server and lightweight Linux clients.
+I stället för att förlita sig på okontrollerad klientsidig uppdateringsaktivitet
+tillhandahåller LUMS ett centralt hanteringslager för programvaruinventering,
+uppdateringsdetektering, paketoperationer, uppdateringsjobb, körningsövervakning
+och resultatrapportering.
 
-The server provides the management interface, API, authentication, authorization, job management, audit logging, and persistent state.
+LUMS är utformat för miljöer där uppdateringar ska vara **synliga, kontrollerade,
+spårbara och återhemtabara**.
 
-The client-side agent performs local package-manager operations and reports the results back to the server.
+---
 
-The basic architecture is:
+LUMS (**Linux Update Management Server**) består av en central server och lätta
+Linux-klienter.
+
+Servern tillhandahåller administrationsgränssnittet, API, autentisering,
+auktorisering, jobbhantering, granskningsloggning och beständigt tillstånd.
+
+Klientsidans agent utför lokala pakethanteringsoperationer och rapporterar
+resultaten tillbaka till servern.
+
+Den grundläggande arkitekturen är:
 
 ```text
                     ┌──────────────────────┐
@@ -98,28 +98,29 @@ The basic architecture is:
 
 ---
 
-Varför LUMS?
+## Varför LUMS?
 
-Linux systems already provide excellent package-management tools.
+Linux-system tillhandahåller redan utmärkta pakethanteringsverktyg.
 
-LUMS does not attempt to replace them.
+LUMS försöker inte ersätta dem.
 
-Instead, LUMS provides a management layer around those tools so that administrators can centrally answer questions such as:
+I stället tillhandahåller LUMS ett hanteringslager omkring dessa verktyg så att
+administratörer centralt kan svara på frågor som:
 
-* Which clients exist?
-* Which software is installed?
-* Which updates are available?
-* Which packages should be installed or removed?
-* Which update jobs are running?
-* What happened during an update?
-* Did the client successfully report the result?
-* Was a reboot required?
-* Can an interrupted job recover safely?
-* Who initiated an administrative action?
+* Vilka klienter finns?
+* Vilken programvara är installerad?
+* Vilka uppdateringar är tillgängliga?
+* Vilka paket bör installeras eller avinstalleras?
+* Vilka uppdateringsjobb körs?
+* Vad hände under en uppdatering?
+* Rapporterade klienten resultatet framgångsrikt?
+* Krävdes en omstart?
+* Kan ett avbrutit jobb återhämta sig säkert?
+* Vem initierade en administrativ åtgärd?
 
-The goal is not to hide the underlying Linux package manager.
+Målet är inte att dölja den underliggande Linux-pakethanteraren.
 
-The goal is to make its operation **manageable and auditable**.
+Målet är att göra dess drift **hanterad och revisionsbar**.
 
 ---
 
@@ -127,301 +128,306 @@ The goal is to make its operation **manageable and auditable**.
 
 ### Klienthantering
 
-LUMS maintains registered Linux clients and their authentication state.
+LUMS underhåller registrerade Linux-klienter och deras autentiseringstillstånd.
 
-Each client receives an individual authentication token.
+Varje klient får en individuell autentiseringstoken.
 
-Client tokens are not stored as plaintext credentials. The server stores a SHA-256 digest and validates incoming client authentication against that digest.
+Klienttokens lagras inte som klartextuppgifter. Servern lagrar en SHA-256-digest
+och validerar inkommande klientautentisering mot den digestet.
 
-Administrators can:
+Administratörer kan:
 
-* register clients
-* disable clients
-* rotate client tokens
-* inspect client status
-* monitor client reporting
-* view client telemetry (CPU, memory, network when telemetry is enabled)
-
----
-
-### Software Inventory
-
-Clients report their installed software to the LUMS server.
-
-The server stores the inventory and exposes it through the management interface.
-
-The installed-software view is intentionally separate from package-management search.
-
-This allows administrators and read-only users to inspect installed software without automatically exposing package-management operations.
+* registrera klienter
+* inaktivera klienter
+* rotera klienttokens
+* inspektera klientstatus
+* övervaka klientrapportering
+* visa klienttelemetri (CPU, minne, nätverk när telemetri är aktiverat)
 
 ---
 
-### Fleet Telemetry and Health Dashboard
+### Programvaruinventering
 
-The optional telemetry system monitors CPU utilization, memory utilization, and network traffic across the fleet.
+Klienter rapporterar sin installerade programvara till LUMS-servern.
 
-The `/health` dashboard provides:
+Servern lagrar inventeringen och exponerar den genom hanteringsgränssnittet.
 
-* Real-time client status (online, unknown, offline)
-* CPU and memory utilization charts (line, area, or current-value gauges)
-* Network traffic monitoring (receive/transmit bytes per second)
-* 1-hour, 24-hour, and 7-day historical views
-* Client filtering (by status, stale telemetry, high load)
-* Searchable client list with sortable columns
-* Automatic data refresh every 5 seconds
-* Latest backup status
+Vyn för installerad programvara är avsiktligt åtskild från pakethanteringssökning.
 
-Telemetry data is retained for 7 days. Telemetry submission occurs approximately every 5 seconds when the agent's systemd timer is enabled and the client can reach the server.
+Detta gör att administratörer och skrivskyddade användare kan inspektera installerad
+programvara utan att automatiskt exponera pakethanteringsoperationer.
 
 ---
 
-### Theme System
+### Flottttelemetri och hälsopanel
 
-LUMS includes an optional theme system providing six visual themes:
+Det valfria telemetrisystemet övervakar CPU-användning, minnesanvändning och
+nätverkstrafik över flottan.
 
-* **standard** - default LUMS interface
-* **LUMSStadium** - alternative corporate theme
-* **golf** - calming aesthetic
-* **nerd** - developer-focused theme
-* **geek** - technical theme
-* **admin** - administrator-specific theme
+Panelen `/health` tillhandahåller:
 
-Themes are visual presentation only and do not modify authentication, authorization, update execution, or security controls. Theme preference is stored in browser local storage and persists across sessions.
+* Realtidsklientstatus (online, okänd, offline)
+* CPU- och minnesanvändningsdiagram (linje, yta eller ringmätare för aktuellt värde)
+* Nätverkstraffikövervakning (mottagna/sända byte per sekund)
+* Historiska vyer för 1 timme, 24 timmar och 7 dagar
+* Klientfiltrering (efter status, inaktuell telemetri, hög belastning)
+* Sökbar klientlista med sorterbara kolumner
+* Automatisk datauppdatering var femte sekund
+* Status för senaste säkerhetskopia
 
----
-
-### Update Inventory
-
-Clients periodically determine whether package updates are available.
-
-The server stores the reported update information and makes it available to authorized users.
-
-Update information can be used as the basis for controlled update jobs.
+Telemetridata behålls i 7 dagar. Telemetriinsändning sker ungefär var femte sekund
+när agentens systemd-timer är aktiverad och klienten kan nå servern.
 
 ---
 
-### Package Management
+### Temasystem
 
-LUMS provides package-management operations through the client agent.
+LUMS innehåller ett valfritt temasystem som tillhandahåller sex visuella teman:
 
-Supported package operations include:
+* **standard** - standardgränssnittet för LUMS
+* **LUMSStadium** - alternativt företagstema
+* **golf** - lugn estetik
+* **nerd** - utvecklarfokuserat tema
+* **geek** - tekniskt tema
+* **admin** - administratörsspecifikt tema
+
+Teman är enbart visuell presentation och ändrar inte autentisering, auktorisering,
+uppdateringskörning eller säkerhetskontroller. Temainställningen lagras i webbläsarens
+lokala lagring och sparas mellan sessioner.
+
+---
+
+### Uppdateringsinventering
+
+Klienter bestämmer periodiskt om paketuppdateringar är tillgängliga.
+
+Servern lagrar den rapporterade uppdateringsinformationen och gör den tillgänglig
+för behöriga användare.
+
+Uppdateringsinformation kan användas som grund för kontrollerade uppdateringsjobb.
+
+---
+
+### Pakethantering
+
+LUMS tillhandahåller pakethanteringsoperationer genom klientagenten.
+
+Paketoperationer som stöds inkluderar:
 
 * `INSTALL_PACKAGE`
 * `REMOVE_PACKAGE`
 * `UPDATE_PACKAGE`
 * `UPDATE_SYSTEM`
 
-The package-management layer abstracts the underlying package manager.
+Pakethanteringsskiktet abstraherar den underliggande pakethanteraren.
 
-Current supported package-manager families are:
+Pakethanterare som för närvarande stöds är:
 
 * **Debian / Ubuntu:** APT / dpkg
 * **Arch Linux:** pacman
 
-Package search is also available through LUMS.
+Paketsökning är också tillgänglig genom LUMS.
 
-Search requests are sent to the target client, executed using the local package manager, and returned to the server for display.
+Sökförfrågningar skickas till målklienten, körs med den lokala pakethanteraren
+och returneras till servern för visning.
 
 ---
 
-### Update Jobs
+### Uppdateringsjobb
 
-Update operations are represented as persistent jobs.
+Uppdateringsoperationer representeras som beständiga jobb.
 
-A job can contain one or more package operations and maintains a server-side execution state.
+Ett jobb kan innehålla en eller flera paketoperationer och underhåller ett
+serverskidans körningstillstånd.
 
-The general lifecycle is:
+Den allmänna livscykeln är:
 
 ```text
-PENDING
+VÄNTAR
    │
    ▼
-RUNNING
+KÖRS
    │
-   ├──────────────► SUCCESS
+   ├──────────────► LYCKADES
    │
-   └──────────────► FAILED
+   └──────────────► MISSLYCKADES
 ```
 
-Package-level results are tracked independently so that interrupted jobs can be recovered without unnecessarily repeating operations that already completed successfully.
+Resultat på paketnivå spåras oberoende så att avbrutna jobb kan återhämtas
+utan att behöva upprepa operationer som redan slutfördes framgångsrikt.
 
 ---
 
-### Controlled Execution
+### Kontrollerad körning
 
-LUMS does not execute arbitrary shell commands supplied by the web interface.
+LUMS kör inte godtyckliga skalkommandon som tillhandahålls av webbgränssnittet.
 
-The server creates structured jobs using validated actions and package names.
+Servern skapar strukturerade jobb med validerade åtgärder och paketnamn.
 
-The client agent maps those actions to the appropriate local package-manager operation.
+Klientagenten mappar dessa åtgärder till motsvarande lokala pakethanteringsoperation.
 
-This creates a deliberate boundary between:
+Detta skapar en avsiktlig gräns mellan:
 
 ```text
-Web UI
+Webbgränssnittet
    ↓
 API
    ↓
-Validated Job
+Validerat jobb
    ↓
 Agent
    ↓
-Package Manager
+Pakethanterare
 ```
 
 ---
 
-### Idle-Aware Execution
+### Vilande-medveten körning
 
-LUMS can defer update execution while a client is considered active.
+LUMS kan skjuta upp uppdateringskörningen medan en klient anses vara aktiv.
 
-The current idle threshold is **300 seconds**.
+Det aktuella tröskelvärdet för inaktivitet är **300 sekunder**.
 
-Where supported, the agent uses the local system's session/idle information through `loginctl`.
+Där det stöds använder agenten den lokala systemets session/viloinformation genom `loginctl`.
 
-If idle detection is unavailable, LUMS does not pretend that the client is idle.
+Om vilodetektion inte är tillgänglig låtsas LUMS inte att klienten är vilande.
 
-This distinction is important because **unknown idle state is not the same as confirmed idle state**.
-
----
-
-### Job Recovery
-
-Update jobs are designed to survive interruptions.
-
-The server maintains persistent job and package-item state.
-
-During recovery, already successful package items are not unnecessarily executed again.
-
-This provides a checkpoint-like execution model for multi-package operations.
-
-The goal is:
-
-> **Recover the job, not blindly restart the entire job.**
+Denna skillnad är viktig eftersom **okänt vilotillstånd är inte detsamma som bekräftat vilotillstånd**.
 
 ---
 
-### Reboot Detection
+### Jobbåterhämtning
 
-Some package operations can require a system reboot.
+Uppdateringsjobb är utformade för att överleva avbrott.
 
-LUMS therefore treats reboot detection as part of update-result handling rather than assuming that a successful package-manager exit always means that the system is fully operational.
+Servern underhåller beständigt tillstånd för jobb och paketposter.
 
-The client reports the detected reboot requirement back to the server.
+Vid återhämtning körs redan framgångsrika paketposter inte onödigt igen.
 
----
+Detta ger en checkpointliknande körningsmodell för multipaketoperationer.
 
-### Client Authentication
+Målet är:
 
-Client communication is authenticated using per-client tokens.
-
-Tokens are:
-
-* individually assigned
-* rotatable
-* stored server-side only as SHA-256 digests
-* validated before accepting client reports
-
-Token rotation allows an administrator to invalidate a previously issued client credential without recreating the client.
+> **Återhämta jobbet, inte blindt starta om hela jobbet.**
 
 ---
 
-### Health dashboard
+### Omstartsdetektion
 
-The authenticated health dashboard at `/health` summarizes the database status,
-client reporting status, backup-storage visibility, and CPU/memory telemetry
-when telemetry is configured. It is a quick operational view, not a substitute
-for checking container, reverse-proxy, host, and backup logs or for performing
-a restore test. See [LUMS_Health_Dashboard.md](LUMS_Health_Dashboard.md).
+Vissa paketoperationer kan kräva en systemomstart.
 
+LUMS behandlar därför omstartsdetektion som en del av uppdateringsresultatshantering
+snarare än att anta att en framgångsrik pakethanterarexit alltid innebär att systemet
+är fullt operativt.
 
----
-
-### Hälsopanel
-
-Den autentiserade panelen på `/health` sammanfattar databasstatus, klienternas rapporteringsstatus, synlighet för säkerhetskopieringslagring samt CPU-/minnestelemetri om den har konfigurerats. Det är en snabb driftöversikt, inte en ersättning för att granska container-, proxy-, värd- och säkerhetskopieringsloggar eller att testa en återställning. Se [guiden till LUMS-hälsopanelen](LUMS-hälsopanel.md).
+Klienten rapporterar det detekterade omstartsbehovet tillbaka till servern.
 
 ---
 
-### Larm
+### Klientautentisering
 
-LUMS har ett API för larmhantering och en grundläggande panel för lagrade larmposter. Administratörer kan hantera regler, utlösa larm manuellt samt kvittera, lösa eller manuellt eskalera ett aktivt larm. Villkor och tröskelvärden lagras som konfiguration, men servern utvärderar dem inte automatiskt mot telemetri. E-post-, Slack-, PagerDuty- och generiska webhookintegrationer är inte tillgängliga via API:t, och massradering är avstängd för att bevara historiken. Se [implementationens gränser för larmhantering](Larmhantering.md).
+Klientkommunikation autentiseras med hjälp av token per klient.
+
+Tokens är:
+
+* individuellt tilldelad
+* roterbar
+* lagras serverskidans endast som SHA-256-digester
+* validerad före godkännande av klientrapporter
+
+Tokenrotation gör det möjligt för en administratör att ogiltigförklara ett tidigare
+utfärdat klientautentiseringsuppgifter utan att behöva återskapa klienten.
 
 ---
 
-### Auditability
+### Larmhantering
 
-Administrative and security-relevant actions are recorded through the LUMS audit-log system.
+LUMS har ett API för larmhantering och en grundläggande panel för lagrade larmposter.
+Administratörer kan hantera regler, utlösa larm manuellt samt kvittera, lösa eller
+manuellt eskalera ett aktivt larm. Villkor och tröskelvärden lagras som konfiguration,
+men servern utvärderar dem inte automatiskt mot telemetri. E-post-, Slack-, PagerDuty-
+och generiska webhookintegrationer är inte tillgängliga via API:t, och massradering är
+avstängd för att bevara historiken. Se [implementationens gränser för larmhantering](Larmhantering.md).
 
-The audit trail is intended to answer:
+---
+
+### Revisionsbarhet
+
+Administrativa och säkerhetskritiska åtgärder registreras genom LUMS
+granskningsloggssystem.
+
+Granskningsspåret är avsett att svara på:
 
 ```text
-Who?
-What?
-When?
-Against which object?
-With which result?
+Vem?
+Vad?
+När?
+Mot vilket objekt?
+Med vilket resultat?
 ```
 
-This includes security-sensitive operations such as authentication-related actions, client management, user management, and update-job creation.
+Detta inkluderar säkerhetskänsliga operationer såsom autentiseringsrelaterade åtgärder,
+klienthantering, användarhantering och skapande av uppdateringsjobb.
 
 ---
 
-## Design Principle
+## Designprincip
 
-LUMS follows a simple principle:
+LUMS följer en enkel princip:
 
-> **Make Linux update management visible, controlled, recoverable, and auditable — without hiding the Linux tools underneath.**
+> **Gör Linux-uppdateringshantering synlig, kontrollerad, återhemtningsbar och
+> revisionsbar — utan att dölja de Linux-verktyg som finns under ytan.**
 
 ## Arkitektur
 
-LUMS separates management, execution, and persistence into clearly defined components.
+LUMS separerar hantering, körning och beständighet in i klart definierade komponenter.
 
-The server is responsible for orchestration and policy.
+Servern är ansvarig för orkestrering och policy.
 
-The client is responsible for local system interaction.
+Klienten är ansvarig för lokal systeminteraktion.
 
-The package manager remains responsible for actually installing, removing, or updating software.
+Pakethanteraren är fortfarande ansvarig för att faktiskt installera, avinstallera
+eller uppdatera programvara.
 
-This separation is intentional.
+Denna separation är avsiktlig.
 
 ```text
-Browser
+Webbläsare
    │
    │ HTTPS
    ▼
 ┌──────────────────────────────────────────┐
-│                LUMS Server                │
+│                LUMS-server                │
 │                                          │
-│  Web UI                                  │
-│  Authentication / Sessions               │
+│  Webbgränssnitt                          │
+│  Autentisering / Sessioner               │
 │  RBAC                                    │
 │  API                                     │
-│  Client Management                       │
-│  Package Search                          │
-│  Update Job Management                   │
-│  Audit Logging                            │
-│  SQLite Persistence                       │
+│  Klienthantering                         │
+│  Paketsökning                            │
+│  Uppdateringsjobbs hantering             │
+│  Granskningsloggning                      │
+│  SQLite-beständighet                     │
 └───────────────────┬──────────────────────┘
                     │
-                    │ HTTPS / Client API
+                    │ HTTPS / Klient-API
                     ▼
 ┌──────────────────────────────────────────┐
-│               LUMS Agent                  │
+│               LUMS-agent                  │
 │                                          │
-│  Authentication                          │
-│  Inventory Reporting                     │
-│  Update Detection                        │
-│  Package Search                          │
-│  Job Execution                           │
-│  Result Reporting                        │
-│  Reboot Detection                        │
-│  Idle Detection                          │
+│  Autentisering                           │
+│  Inventarieövervakning                   │
+│  Uppdateringsdetektering                 │
+│  Paketsökning                            │
+│  Jobbkörning                             │
+│  Resultatövervakning                     │
+│  Omstartsdetektion                       │
+│  Vilodetektion                           │
 └───────────────────┬──────────────────────┘
                     │
                     ▼
           ┌────────────────────┐
-          │ Package Manager    │
+          │ Pakethanterare     │
           │                    │
           │ APT / dpkg         │
           │ pacman             │
@@ -432,100 +438,101 @@ Browser
 
 ## Serverkomponenter
 
-The LUMS server provides the central management layer.
+LUMS-servern tillhandahåller det centrala hanteringsskiktet.
 
-### Web Application
+### Webbapplikation
 
-The web application provides the administrative interface for:
+Webbapplikationen tillhandahåller administrationsgränssnittet för:
 
-* client management
-* software inventory
-* update information
-* update jobs
-* package management
-* update history
-* user management
-* system maintenance
+* klienthantering
+* programvaruinventering
+* uppdateringsinformation
+* uppdateringsjobb
+* pakethantering
+* uppdateringshistorik
+* användarhantering
+* systemunderhål
 
-The interface respects the current user's RBAC role.
+Gränssnittet respekterar den aktuella användarens RBAC-roll.
 
-Frontend visibility is therefore adapted to the user's permissions, but authorization is always enforced server-side as well.
+Frontends synlighet är därför anpassad till användarens behörigheter, men auktorisering
+tillämpas alltid även på serversidan.
 
 ---
 
 ### API
 
-The API connects the web interface and Linux clients to the server-side application logic.
+API:et ansluter webbgränssnittet och Linux-klienter till serversidesapplikationen logik.
 
-It handles operations such as:
+Det hanterar operationer såsom:
 
-* client registration and management
-* client reports
-* package searches
-* package-search results
-* update jobs
-* job results
-* user management
-* audit events
+* klientregistrering och -hantering
+* klientrapporter
+* paketsökningar
+* paketsökningsresultat
+* uppdateringsjobb
+* jobbresultat
+* användarhantering
+* granskningshändelser
 
-API endpoints validate their input before performing state-changing operations.
+API-slutpunkter validerar sin inmatning innan de utför tillståndsändrande operationer.
 
 ---
 
-### Authentication and Sessions
+### Autentisering och sessioner
 
-Administrative users authenticate through the LUMS web application.
+Administrativa användare autentiserar sig genom LUMS-webbapplikationen.
 
-Sessions are server-controlled and support explicit session revocation.
+Sessioner är serverkontrollerade och stöder explicit sessionsspärr.
 
-Authentication security includes:
+Autentiseringssäkerhet inkluderar:
 
-* password hashing using Argon2
-* session management
-* session revocation
-* login rate limiting
-* CSRF protection
-* role-based authorization
+* lösenordshashing med Argon2
+* sessionshantering
+* sessionsåterkallelse
+* hastighetsbegränsning för inloggning
+* CSRF-skydd
+* rollbaserad auktorisering
 
-Client authentication is separate from administrative authentication.
+Klientautentisering är separat från administrativ autentisering.
 
 ---
 
 ### RBAC
 
-LUMS combines role templates with per-user permissions. The Administrator,
-Operator, and Viewer templates provide starting permission sets that can be
-customized for each account.
+LUMS kombinerar rollmallar med behörigheter per användare. Administratören,
+Operatören och Tittaren tillhandahåller startuppsättningar för behörigheter som
+kan anpassas för varje konto.
 
-Authorization is enforced on the server using the account's stored permissions.
+Auktorisering tillämpas på servern med hjälp av kontots lagrade behörigheter.
 
-The frontend additionally hides functionality that the user's permissions do
-not allow.
+Frontendet döljer dessutom funktioner som användarens behörigheter inte tillåter.
 
-This means that hiding a button is never treated as a security boundary.
+Detta innebär att en dold knapp aldrig behandlas som en säkerhetsgräns.
 
 ---
 
-### SQLite Persistence
+### SQLite-beständighet
 
-LUMS uses SQLite for persistent application state.
+LUMS använder SQLite för beständigt programtillstånd.
 
-The database stores information such as:
+Databasen lagrar information såsom:
 
-* users
-* sessions
-* clients
-* client authentication state
-* software inventory
-* available updates
-* update jobs
-* package-level job results
-* package-search requests and results
-* audit information
+* användare
+* sessioner
+* klienter
+* klientautentiseringstillstånd
+* programvaruinventering
+* tillgängliga uppdateringar
+* uppdateringsjobb
+* resultat på paketnivå för jobb
+* paketsökningsförfrågningar och -resultat
+* granskningsinformation
 
-The application explicitly enables SQLite foreign-key enforcement for database connections.
+Applikationen möjliggör uttryckligen SQLite-främmandenyckelsincitament för
+databasanslutningar.
 
-The current production SQLite baseline is:
+Den aktuella produktions-SQLite-baslinjen är:
 
 ```text
 journal_mode = wal
@@ -534,148 +541,151 @@ synchronous = 2
 foreign_keys = ON
 ```
 
-LUMS uses SQLite WAL mode in the current production configuration.
+LUMS använder SQLite WAL-läge i den aktuella produktionskonfigurationen.
 
 ---
 
-## Container Architecture
+## Containerarkitektur
 
-The LUMS server is deployed as a hardened Docker container.
+LUMS-servern distribueras som en härdad Docker-container.
 
-The application container is intentionally treated as disposable.
+Applikationsbehållaren behandlas avsiktligt som engångsbruk.
 
-Persistent application state is stored in the dedicated Docker volume:
+Beständigt programtillstånd lagras i den dedikerade Docker-volymen:
 
 ```text
 lums-data
 ```
 
-The production container uses a read-only root filesystem.
+Produktionsbehållaren använder ett skrivskyddat rotfilsystem.
 
-Writable locations are deliberately restricted to required runtime and persistent storage paths.
+Skrivbara platser är avsiktligt begränsade till obligatoriska körmiljö- och
+beständiga lagringssökvägar.
 
-The production security baseline includes:
+Produktionssäkerhetsbaskonfigurationen inkluderar:
 
 ```text
-read-only root filesystem
-all Linux capabilities dropped
+skrivskyddat rotfilsystem
+alla Linux-kapaciteter borttagna
 no-new-privileges
-restricted /tmp
-restricted /run
-read-only secret mount
-dedicated persistent data volume
-non-root application user
+begränsad /tmp
+begränsad /run
+skrivskyddat hemlighetskop
+dedikerad beständig datavolym
+icke-root-applikationsanvändare
 ```
 
-The application is exposed internally through:
+Applikationen exponeras internt genom:
 
 ```text
 127.0.0.1:5050
 ```
 
-External HTTPS access is provided through the reverse proxy.
+Extern HTTPS-åtkomst tillhandahålls genom omvänd proxy.
 
 ---
 
-## Persistent and Disposable Components
+## Beständiga och engångskomponenter
 
-LUMS separates persistent state from replaceable runtime components.
+LUMS separerar beständigt tillstånd från utbytbara körningskomponenter.
 
 ```text
-Persistent
-├── SQLite database
-├── client state
-├── user state
-├── job state
-└── audit state
+Beständigt
+├── SQLite-databas
+├── klienttillstånd
+├── användaretillstånd
+├── jobbtillstånd
+└── gransk ingstillstånd
 
-Disposable
-├── Docker container
-├── application process
-└── generated runtime state
+Engångsbruk
+├── Docker-container
+├── applikationsprocess
+└── genererat körningstillstånd
 ```
 
-Replacing the application container therefore does not inherently remove the LUMS database.
+Ersättning av applikationsbehållaren tar därför inte avsiktligt bort LUMS-databasen.
 
-This separation is important for upgrades and recovery.
+Denna separation är viktig för uppgraderingar och återhämtning.
 
 ---
 
-## Client Architecture
+## Klientarkitektur
 
-The Linux client consists of several cooperating components.
+Linux-klienten består av flera samarbetande komponenter.
 
-### LUMS Agent
+### LUMS-agent
 
-The agent is responsible for interaction with the LUMS server and the local Linux system.
+Agenten är ansvarig för interaktion mellan LUMS-servern och det lokala Linux-systemet.
 
-Current agent version:
+Aktuell agentversion:
 
 ```text
 1.7.0
 ```
 
-The agent handles:
+Agenten hanterar:
 
-* authentication
-* inventory collection
-* update detection
-* package search
-* package operations
-* update-job execution
-* result reporting
-* reboot detection
-* idle-state handling
+* autentisering
+* inventeringinsamling
+* uppdateringsdetektering
+* paketsökning
+* paketoperationer
+* uppdateringsjobbs körning
+* resultatrapportering
+* omstartsdetektion
+* vilotillståndshantering
 
 ---
 
-### Package Manager Layer
+### Pakethanteringsskikt
 
-The package-manager layer provides a controlled abstraction around the native Linux package manager.
+Pakethanteringsskiktet tillhandahåller en kontrollerad abstraktion omkring
+den ursprungliga Linux-pakethanteraren.
 
-The agent does not require LUMS to replace the package manager.
+Agenten kräver inte att LUMS ersätter pakethanteraren.
 
-Instead:
+I stället:
 
 ```text
-LUMS Action
+LUMS-åtgärd
      │
      ▼
-Package Manager Abstraction
+Pakethanterare abstraktion
      │
      ├── Debian / Ubuntu → APT / dpkg
      │
      └── Arch Linux      → pacman
 ```
 
-This keeps distribution-specific package handling inside the client.
+Detta håller distributionsspecifik pakethantering inne i klienten.
 
 ---
 
-### Execution Watcher
+### Körningsöversyn
 
-The watcher monitors update-job execution on the client.
+Översikten övervakar uppdateringsjobbs körning på klienten.
 
-Current watcher version:
+Aktuell övervakningsversion:
 
 ```text
 1.2.1
 ```
 
-The watcher works together with the agent and the server-side job state.
+Översikten fungerar tillsammans med agenten och jobbtillståndet på servern.
 
-Its purpose is to ensure that jobs which are expected to execute do not remain indefinitely unprocessed.
+Dess syfte är att säkerställa att jobb som förväntas köra inte förblir
+oändligt obehandlade.
 
 ---
 
-## Reporting Path
+## Rapporteringssökväg
 
-Normal client reporting follows this direction:
+Normal klientrapportering följer denna riktning:
 
 ```text
-Linux Client
+Linux-klient
     │
-    │ inventory / update information
+    │ inventarium / uppdateringsinformation
     ▼
 LUMS API
     │
@@ -683,76 +693,78 @@ LUMS API
 SQLite
     │
     ▼
-Web UI
+Webbgränssnitt
 ```
 
-For example, an update check performed by the client produces information that is reported to the server and stored as the client's current update state.
+Till exempel producerar en uppdateringskontroll som utförts av klienten information
+som rapporteras till servern och lagras som klientens aktuella uppdateringstillstånd.
 
-The browser does not directly query the client's package manager.
+Webbläsaren frågar inte direkt klientens pakethanterare.
 
 ---
 
-## Package Search Path
+## Paketsökningssökväg
 
-Package search follows a different request/response flow:
+Paketsökning följer ett annat förfrågnings-/svarflöde:
 
 ```text
-Browser
+Webbläsare
    │
-   │ search request
+   │ sökbegäran
    ▼
-LUMS Server
+LUMS-server
    │
-   │ package-search request
+   │ paketsökningsbegäran
    ▼
-Linux Client
+Linux-klient
    │
-   │ APT / pacman search
+   │ APT / pacman-sökning
    ▼
-Linux Client
+Linux-klient
    │
-   │ search result
+   │ sökresultat
    ▼
-LUMS Server
+LUMS-server
    │
    ▼
-Browser
+Webbläsare
 ```
 
-The server therefore does not need to maintain a complete remote package repository index for every client.
+Servern behöver därför inte underhålla ett komplett fjärr-paketarkivindex för
+varje klient.
 
-The search is performed using the client's own package-management environment.
+Sökningen utförs med hjälp av klientens egen pakethanteringsmiljö.
 
 ---
 
-## Update Execution Path
+## Uppdateringskörningssökväg
 
-An update job follows the general architecture:
+Ett uppdateringsjobb följer den allmänna arkitekturen:
 
 ```text
-Browser
+Webbläsare
    │
-   │ create job
+   │ skapa jobb
    ▼
 LUMS API
    │
-   │ validate request
+   │ validera begäran
    ▼
 SQLite
    │
-   │ persistent job
+   │ beständigt jobb
    ▼
-Linux Client
+Linux-klient
    │
-   │ execute action
+   │ utför åtgärd
    ▼
 APT / dpkg / pacman
    │
-   │ result
+   │ resultat
    ▼
-Linux Client
+Linux-klient
    │
-   │ validated result
+   │ validerat resultat
    ▼
 LUMS API
    │
@@ -760,34 +772,36 @@ LUMS API
 SQLite
    │
    ▼
-Browser
+Webbläsare
 ```
 
-This creates the central LUMS execution chain:
+Detta skapar den centrala LUMS-körningskedjan:
 
-> **Browser → API → SQLite → Agent → Package Manager → Result → SQLite → UI**
-
----
-
-## Atomic Job Claiming
-
-Update jobs are persistent server-side objects.
-
-Before execution, the agent must obtain a job that is eligible for execution.
-
-Job claiming is performed atomically so that the same pending job is not unintentionally claimed by multiple execution paths.
-
-This is particularly important when timers, retries, recovery, or multiple client-side processes are involved.
+> **Webbläsare → API → SQLite → Agent → Pakethanterare → Resultat → SQLite → Gränssnitt**
 
 ---
 
-## Job Execution
+## Atomär jobbkranking
 
-The server creates structured jobs.
+Uppdateringsjobb är beständiga objekter på servern.
 
-The client agent interprets the supported job actions and executes the corresponding local operation.
+Innan körning måste agenten få ett jobb som är berättigat för körning.
 
-The supported package actions are:
+Jobbkranking utförs atomärt så att samma väntande jobb inte oavsiktligt
+kraveras av flera körningsvägar.
+
+Detta är särskilt viktigt när timers, återförsök, återhämtning eller flera
+klientsidans processer är inblandade.
+
+---
+
+## Jobbs körning
+
+Servern skapar strukturerade jobb.
+
+Klientagenten tolkar de stödda jobbåtgärderna och utför motsvarande lokal operation.
+
+De stödda paketåtgärderna är:
 
 ```text
 INSTALL_PACKAGE
@@ -796,19 +810,20 @@ UPDATE_PACKAGE
 UPDATE_SYSTEM
 ```
 
-Package names are validated before a package job is created.
+Paketnamn valideras innan ett paketjobb skapas.
 
-The agent does not treat package names as arbitrary shell fragments.
+Agenten behandlar inte paketnamn som godtyckliga skalfragment.
 
 ---
 
-## Package Management Abstraction
+## Pakethanteringsabstraktion
 
-Package operations are deliberately implemented behind a package-manager abstraction.
+Paketoperationer implementeras avsiktligt bakom en pakethanteringsabstraktion.
 
-This keeps the higher-level LUMS job model independent from distribution-specific commands.
+Detta håller den högre nivå LUMS-jobbmodellen oberoende från
+distributionsspecifika kommandon.
 
-For example:
+Till exempel:
 
 ```text
 INSTALL_PACKAGE
@@ -818,401 +833,408 @@ INSTALL_PACKAGE
        └── Arch Linux      → pacman
 ```
 
-The same principle applies to removal and package updates.
+Samma princip gäller för borttagning och paketuppdateringar.
 
 ---
 
 ## Debian / Ubuntu
 
-On Debian-family systems, LUMS uses the native APT/dpkg tooling.
+På Debian-familjesystem använder LUMS den ursprungliga APT/dpkg-verktygsuppsättningen.
 
-Typical responsibilities include:
+Typiska ansvar inkluderar:
 
-* package search
-* package metadata lookup
-* package installation
-* package removal
-* package updates
-* system updates
-* update detection
+* paketsökning
+* paketmetadata-sökning
+* paketinstallation
+* paketborttagning
+* paketuppdateringar
+* systemuppdateringar
+* uppdateringsdetektering
 
-The LUMS agent does not replace APT.
+LUMS-agenten ersätter inte APT.
 
-It provides controlled orchestration around it.
+Det tillhandahåller kontrollerad orkestrering omkring den.
 
 ---
 
 ## Arch Linux
 
-On Arch Linux systems, LUMS uses the native pacman package manager.
+På Arch Linux-system använder LUMS den ursprungliga pacman-pakethanteraren.
 
-Typical responsibilities include:
+Typiska ansvar inkluderar:
 
-* package search
-* package metadata lookup
-* package installation
-* package removal
-* package updates
-* system updates
-* update detection
+* paketsökning
+* paketmetadata-sökning
+* paketinstallation
+* paketborttagning
+* paketuppdateringar
+* systemuppdateringar
+* uppdateringsdetektering
 
-Distribution-specific behavior remains inside the package-manager layer.
+Distributionsspecifika beteenden förblir inuti pakethanteringsskiktet.
 
 ---
 
-## Package Search
+## Paketsökning
 
-Package search is separate from the installed-software inventory.
+Paketsökning är separat från inventeringen av installerad programvara.
 
-This distinction is important:
+Denna skillnad är viktig:
 
 ```text
-Installed Software
+Installerad programvara
         │
-        └── What is already installed?
+        └── Vad är redan installerat?
 
-Package Management Search
+Pakethanteringssökning
         │
-        └── What package can the client currently find?
+        └── Vilket paket kan klienten för närvarande hitta?
 ```
 
-Search results may contain package information such as:
+Sökresultaten kan innehålla paketinformation såsom:
 
-* package name
+* paketnamn
 * version
-* description
-* repository information where available
+* beskrivning
+* arkivinformation där den finns
 
-Search results are returned to the LUMS server and displayed in the Package Management interface.
+Sökresultat returneras till LUMS-servern och visas i pakethanteringsgränssnittet.
 
 ---
 
-## Package Management Permissions
+## Behörigheter för pakethantering
 
-Package management is a privileged operation.
+Pakethantering är en privilegierad operation.
 
-The current permission model is:
+Den aktuella behörighetsmodellen är:
 
 ```text
-Administrator → allowed
-Operator      → allowed
-Viewer        → not allowed
+Administratör → tillåten
+Operatör      → tillåten
+Tittare       → inte tillåten
 ```
 
-A Viewer can still inspect installed software.
+En Tittare kan fortfarande inspektera installerad programvara.
 
-The Package Management interface itself is hidden for Viewers, and corresponding server-side mutation endpoints enforce authorization independently.
-
----
-
-## Update Result Handling
-
-LUMS treats the result of an update operation as structured state rather than simply displaying raw command output.
-
-Relevant information can include:
-
-* success or failure
-* package-level result
-* execution state
-* error information
-* reboot requirement
-* completion timestamps
-
-This allows the server to maintain a meaningful update history.
+Pakethanteringsgränssnittet själv är dolt för Tittare, och motsvarande serversidesmutering
+slutpunkter tillämpar auktorisering oberoende.
 
 ---
 
-## Reboot Detection
+## Uppdateringsresultatshantering
 
-After package operations, the client checks whether the operation indicates that a reboot is required.
+LUMS behandlar resultatet av en uppdateringsoperation som strukturerat tillstånd
+snarare än att bara visa råa kommandoutdata.
 
-The result is reported to the server as part of the job result.
+Relevant information kan inkludera:
 
-A reboot requirement therefore remains associated with the update operation instead of being lost in a client-side terminal session.
+* framgång eller misslyckande
+* resultat på paketnivå
+* körningstillstånd
+* felinformation
+* omstartsbehovet
+* slutförande tidsstämplar
+
+Detta gör att servern kan upprätthålla en meningsfull uppdateringshistorik.
 
 ---
 
-## Client Authentication Boundary
+## Omstartsdetektion
 
-The client API uses a separate authentication mechanism from administrative web sessions.
+Efter paketoperationer kontrollerar klienten om operationen anger att en omstart krävs.
+
+Resultatet rapporteras till servern som en del av jobbresultatet.
+
+Ett omstartsbehovet förblir därför associerat med uppdateringsoperationen i stället
+för att gå förlorat i en klientsidans terminalsession.
+
+---
+
+## Autentiseringsgräns för klient
+
+Klientens API använder en separat autentiseringsmekanism från administrativa
+webbsessioner.
 
 ```text
-Administrative User
+Administrativ användare
         │
         ▼
- Web Authentication
+ Webbautentisering
         │
         ▼
-    LUMS Server
+    LUMS-server
 
-Linux Client
+Linux-klient
         │
         ▼
- Client Token
+ Klienttoken
         │
         ▼
-    LUMS Server
+    LUMS-server
 ```
 
-This separation prevents administrative browser sessions and client credentials from becoming interchangeable authentication mechanisms.
+Denna separation förhindrar att administrativa webbläsarsessioner och
+klientautentiseringsuppgifter blir utbytbara autentiseringsmekanismer.
 
 ---
 
-## Audit Trail
+## Revisionsspår
 
-Security-relevant and administrative actions are recorded by the server-side audit system.
+Säkerhetskritiska och administrativa åtgärder registreras av serverns
+granskningssystem.
 
-The audit trail complements normal application logging.
+Granskningsspåret kompletterar normal applikationsloggning.
 
-Logging answers questions about application behavior.
+Loggning svarar på frågor om applikationsbeteende.
 
-Audit logging additionally records important administrative actions and their context.
+Granskningsloggning registrerar dessutom viktiga administrativa åtgärder och
+deras sammanhang.
 
-This distinction is useful when investigating changes to clients, users, authentication state, or update jobs.
+Denna skillnad är användbar när man undersöker ändringar av klienter, användare,
+autentiseringstillstånd eller uppdateringsjobb.
 
 ---
 
-## Operational Principle
+## Driftsprincip
 
-LUMS deliberately separates:
+LUMS separerar avsiktligt:
 
 ```text
-Management
+Hantering
      │
      ▼
-Policy / Authorization
+Policy / Auktorisering
      │
      ▼
-Job
+Jobb
      │
      ▼
-Client Execution
+Klientkörning
      │
      ▼
-Native Package Manager
+Ursprunglig pakethanterare
 ```
 
-Each layer has a defined responsibility.
+Varje skikt har ett definierat ansvar.
 
-The server manages.
+Servern hanterar.
 
-The agent executes.
+Agenten kör.
 
-The package manager performs the actual system change.
+Pakethanteraren utför den faktiska systemförändringen.
 
-The result travels back through the same controlled chain.
+Resultatet går tillbaka genom samma kontrollerade kedja.
 
-## Role-Based Access Control
+## Rollbaserad åtkomstkontroll
 
-LUMS uses three administrative roles:
+LUMS använder tre administrativa roller:
 
 ```text
-Administrator
-Operator
-Viewer
+Administratör
+Operatör
+Tittare
 ```
 
-Authorization is enforced server-side.
+Auktorisering tillämpas på servern.
 
-The frontend additionally adapts the visible interface to the user's
-permissions, but frontend visibility is never considered a security boundary.
+Frontendet anpassar dessutom det synliga gränssnittet till användarens
+behörigheter, men frontend-synlighet anses aldrig vara en säkerhetsgräns.
 
-### Administrator
+### Administratör
 
-Administrators have access to:
+Administratörer har åtkomst till:
 
-* view clients
-* view installed software
-* view available updates
-* create and execute update jobs
-* view update history
-* use package management
-* perform system maintenance
-* create and disable clients
-* rotate client tokens
-* create and manage users
-* manage roles and user access
+* visa klienter
+* visa installerad programvara
+* visa tillgängliga uppdateringar
+* skapa och köra uppdateringsjobb
+* visa uppdateringshistorik
+* använda pakethantering
+* utföra systemunderhål
+* skapa och inaktivera klienter
+* rotera klienttokens
+* skapa och hantera användare
+* hantera roller och användaråtkomst
 
-### Operator
+### Operatör
 
-Operators have access to:
+Operatörer har åtkomst till:
 
-* view clients
-* view installed software
-* view available updates
-* create and execute update jobs
-* view update history
-* use package management
-* perform system maintenance
+* visa klienter
+* visa installerad programvara
+* visa tillgängliga uppdateringar
+* skapa och köra uppdateringsjobb
+* visa uppdateringshistorik
+* använda pakethantering
+* utföra systemunderhål
 
-Operators do not have access to:
+Operatörer har inte åtkomst till:
 
-* user management
-* role administration
-* client creation or disabling
-* client-token rotation
+* användarhantering
+* rollådministration
+* skapande av klienter eller inaktivering
+* rotation av klienttoken
 
-### Viewer
+### Tittare
 
-Viewers have read-only access to:
+Tittare har skrivskyddad åtkomst till:
 
-* clients
-* installed software
+* klienter
+* installerad programvara
 
-The following functionality is unavailable to Viewers:
+Följande funktionalitet är inte tillgänglig för Tittare:
 
-* available-update management
-* update jobs
-* update history
-* package management
-* system maintenance
-* other state-changing administrative operations
+* hantering av tillgängliga uppdateringar
+* uppdateringsjobb
+* uppdateringshistorik
+* pakethantering
+* systemunderhål
+* andra tillståndsändrande administrativa operationer
 
-The server independently enforces these restrictions.
+Servern tillämpar dessa restriktioner oberoende.
 
 ---
 
-## User Management
+## Användarhantering
 
-LUMS provides user management to accounts with the `users.manage` permission.
+LUMS tillhandahåller användarhantering för konton med behörigheten `users.manage`.
 
-Users with this permission can create accounts using a role template and
-then assign permissions individually or explicitly apply that template. New
-accounts start without permissions; the permission editor opens after creation.
-User managers can also save private administrative notes that are not visible
-to the account owner.
+Användare med denna behörighet kan skapa konton med hjälp av en rollmall och
+sedan tilldela behörigheter individuellt eller uttryckligen använda den mallen.
+Nya konton startar utan behörigheter; behörighetseditorn öppnas efter skapande.
+Användarledare kan också spara privata administrativa anteckningar som inte är
+synliga för kontoägaren.
 
-Administrators with `backups.manage` can create validated `.db` or `.db.gz`
-database backups in a server-configured directory and choose a safe subfolder
-within that mounted location. See [`administration.md`](administration.md) and
-the in-app Markdown restore guide for Docker storage setup and recovery.
 Administratörer med `backups.manage` kan skapa validerade `.db`- eller `.db.gz`-
 databassäkerhetskopior i en serverkonfigurerad katalog och välja en säker undermapp
-inom den monterade platsen. Se [`administration.md`](<Administration och säkerhetskopior.md>) och
+inom den monterade platsen. Se [administrationsguiden](<Administration och säkerhetskopior.md>) och
 den inbyggda Markdown-återställningsguiden för Docker-lagringsinställning och återställning.
 
-User passwords are stored using Argon2 password hashing rather than plaintext or reversible encryption.
+Användarlösenord lagras med hjälp av Argon2-lösenordshashing snarare än klartextor reversibel kryptering.
 
-User-management operations are protected by:
+Användarhanteringsoperationer är skyddade av:
 
-* authentication
-* permission-based authorization
-* CSRF protection
-* input validation
-* duplicate-user checks
-* audit logging
+* autentisering
+* behörighetsbaserad auktorisering
+* CSRF-skydd
+* indatavalidering
+* dubbletkontroller för användare
+* granskningsloggning
 
-The user-management interface is not exposed without `users.manage`.
-
----
-
-## Session Security
-
-Administrative authentication uses server-side session handling.
-
-Session security includes:
-
-* authenticated session state
-* session revocation
-* CSRF protection for state-changing requests
-* login rate limiting
-* disabled-account enforcement
-* role checks
-
-Revoking a session invalidates the corresponding authenticated state rather than merely hiding the user interface.
+Användarhanteringsgränssnittet exponeras inte utan `users.manage`.
 
 ---
 
-## Login Rate Limiting
+## Sessionssäkerhet
 
-Repeated failed login attempts are subject to progressive rate limiting.
+Administrativ autentisering använder serversidig sessionshantering.
 
-The current thresholds are:
+Sessionssäkerhet inkluderar:
+
+* autentiserat sessionstillstånd
+* sessionsspärr
+* CSRF-skydd för tillståndsändrande förfrågningar
+* hastighetsbegränsning för inloggning
+* tillämpning av inaktiverade konton
+* rollkontroller
+
+Att återkalla en session ogiltigförklarar motsvarande autentiserat tillstånd
+snarare än att bara dölja användaregränssnittet.
+
+---
+
+## Hastighetsbegränsning vid inloggning
+
+Upprepade misslyckade inloggningsförsök är föremål för progressiv hastighetsbegränsning.
+
+De aktuella tröskelvärdena är:
 
 ```text
-5 attempts  → 30 seconds
-6 attempts  → 60 seconds
-7 attempts  → 120 seconds
-8+ attempts → 300 seconds
+5 försök   → 30 sekunder
+6 försök   → 60 sekunder
+7 försök   → 120 sekunder
+8+ försök  → 300 sekunder
 ```
 
-The relevant state is persisted in SQLite.
+Det relevanta tillståndet sparas i SQLite.
 
-Successful authentication clears the applicable failure state.
+Framgångsrik autentisering rensar det tillämpliga feltillståndet.
 
-This prevents a simple application restart from being used to bypass the login protection.
+Detta förhindrar att en enkel omstart av applikationen används för att kringgå
+inloggningsskyddet.
 
 ---
 
-## Client Token Security
+## Säkerhet för klienttoken
 
-Each registered client has its own authentication token.
+Varje registrerad klient har sin egen autentiseringstoken.
 
-The server stores the token as a SHA-256 digest.
+Servern lagrar token som en SHA-256-digest.
 
-The original token is not required for normal server-side validation.
+Den ursprungliga token krävs inte för normal serversidesvalidering.
 
-Token rotation allows administrators to invalidate an existing credential and issue a replacement.
+Tokenrotation gör det möjligt för administratörer att invalidera befintliga autentiseringsuppgifter
+och utfärda en ersättning.
 
-This creates a clear lifecycle:
+Detta skapar en tydlig livscykel:
 
 ```text
-Create
+Skapa
   │
   ▼
-Use
+Använd
   │
   ▼
-Rotate
+Rotera
   │
   ▼
-Old token invalid
+Gammal token ogiltig
 ```
 
 ---
 
-## API Security
+## API-säkerhet
 
-LUMS validates API input before performing state-changing operations.
+LUMS validerar API-inmatning innan tillståndsändrande operationer utförs.
 
-Security controls include:
+Säkerhetskontroller inkluderar:
 
-* authentication
-* per-user permission authorization
-* CSRF protection where applicable
-* input validation
-* package-name validation
-* structured job actions
-* parameterized database queries
-* controlled error handling
+* autentisering
+* behörighetsauktorisering per användare
+* CSRF-skydd där tillämpligt
+* indatavalidering
+* paketnamnsvalidering
+* strukturerade jobbåtgärder
+* parameteriserade databasfrågor
+* kontrollerad felhantering
 
-The application does not use user-provided package names as unrestricted shell commands.
-
----
-
-## SQL Injection Protection
-
-Database operations use parameterized SQL statements.
-
-User-controlled values are not directly concatenated into SQL queries.
-
-This applies to areas such as:
-
-* authentication
-* client management
-* user management
-* package searches
-* update jobs
-* audit data
-* result reporting
-
-The goal is to keep data values separate from SQL instructions.
+Applikationen använder inte användarspecifika paketnamn som obegränsade skalkommandon.
 
 ---
 
-## SQLite Security Baseline
+## SQL-injektionsskydd
 
-The current production SQLite configuration is:
+Databasoperationer använder parameteriserade SQL-uttryck.
+
+Användarkontrollerade värden sammanfogas inte direkt i SQL-frågor.
+
+Detta gäller områden såsom:
+
+* autentisering
+* klienthantering
+* användarhantering
+* paketsökningar
+* uppdateringsjobb
+* granskningsdata
+* resultatrapportering
+
+Målet är att hålla datavärden separata från SQL-instruktioner.
+
+---
+
+## SQLite-säkerhetsbas
+
+Den aktuella produktions-SQLite-konfigurationen är:
 
 ```text
 journal_mode = wal
@@ -1221,43 +1243,44 @@ synchronous = 2
 foreign_keys = ON
 ```
 
-Foreign-key enforcement is explicitly enabled by the application for database connections.
+Främmandenyckelsincitament är uttryckligen aktiverat av applikationen för databasanslutningar.
 
-The current configuration uses WAL mode.
+Den aktuella konfigurationen använder WAL-läge.
 
-The database is stored in the persistent Docker volume rather than inside the disposable application container filesystem.
+Databasen lagras i den beständiga Docker-volymen snarare än inuti det engångsbrukande
+programcontainerns filsystem.
 
 ---
 
-## Job Recovery and Checkpointing
+## Jobbs återhämtning och checkpunkter
 
-LUMS treats update jobs as persistent state machines.
+LUMS behandlar uppdateringsjobb som beständiga tillståndsautomater.
 
-A multi-package job may contain several individual package operations.
+Ett multipaketjobb kan innehålla flera individuella paketoperationer.
 
-Each package item can reach its own result state.
+Varje paketelement kan nå sitt eget resultattillstånd.
 
-If execution is interrupted, recovery can distinguish between:
+Om körning avbryts kan återhämtning skilja mellan:
 
 ```text
-already successful
+redan framgångsrikt
         │
-        └── do not unnecessarily repeat
+        └── upprepa inte onödigt
 
-not completed
+inte slutfört
         │
-        └── eligible for recovery
+        └── berättigat för återhämtning
 ```
 
-This reduces the risk of blindly repeating completed package operations after an interruption.
+Detta minskar risken för att blint upprepa slutförda paketoperationer efter ett avbrott.
 
 ---
 
-## Controlled Update Execution
+## Kontrollerad uppdateringskörning
 
-LUMS deliberately limits the actions that can be requested through the update-job API.
+LUMS begränsar avsiktligt de åtgärder som kan begäras genom API för uppdateringsjobb.
 
-Supported actions are:
+Stödda åtgärder är:
 
 ```text
 INSTALL_PACKAGE
@@ -1266,164 +1289,169 @@ UPDATE_PACKAGE
 UPDATE_SYSTEM
 ```
 
-The server validates the action and relevant package information before creating the job.
+Servern validerar åtgärden och relevant paketinformation innan jobbet skapas.
 
-The agent then maps the structured action to the appropriate package-manager operation.
+Agenten mappar sedan den strukturerade åtgärden till motsvarande
+pakethanteringsoperation.
 
-This avoids turning the update system into a generic remote-command execution mechanism.
+Detta undviker att göra uppdateringssystemet till en generisk fjärrkömningsmekanik.
 
 ---
 
-## Package Operations
+## Paketoperationer
 
-Package operations are executed through the native package manager of the client.
+Paketoperationer utförs genom den ursprungliga pakethanteraren för klienten.
 
 ### Installation
 
-A validated package name is passed to the package-manager abstraction for installation.
+Ett validerat paketnamn skickas till pakethanteringsabstraktionen för installation.
 
-### Removal
+### Borttagning
 
-A validated package name is passed to the package-manager abstraction for removal.
+Ett validerat paketnamn skickas till pakethanteringsabstraktionen för borttagning.
 
-### Package Update
+### Paketuppdatering
 
-A specific package can be updated when the client reports it as an available update.
+Ett specifikt paket kan uppdateras när klienten rapporterar det som en tillgänglig uppdatering.
 
-### System Update
+### Systemuppdatering
 
-The system update operation delegates the update process to the native package manager.
+Systemuppdateringsoperationen delegerar uppdateringsprocessen till den ursprungliga pakethanteraren.
 
-All operations return structured results to the LUMS server.
-
----
-
-## Package Manager Safety
-
-LUMS treats the package manager as a privileged local component.
-
-The agent therefore does not attempt to emulate package-manager behavior itself.
-
-Instead, it:
-
-1. validates the requested operation
-2. selects the appropriate package-manager implementation
-3. executes the controlled operation
-4. captures the result
-5. reports the result to the server
-
-Distribution-specific behavior remains isolated inside the package-manager layer.
+Alla operationer returnerar strukturerade resultat till LUMS-servern.
 
 ---
 
-## Reboot Handling
+## Säkerhet för pakethanterare
 
-Some package operations may require a reboot.
+LUMS behandlar pakethanteraren som en privilegierad lokal komponent.
 
-LUMS records reboot requirements as part of update-job results.
+Agenten försöker därför inte att emuler pakethanterarens beteende själv.
 
-This allows administrators to distinguish between:
+I stället:
+
+1. validerar den begärda operationen
+2. väljer lämplig pakethanteringsimplementering
+3. utför den kontrollerade operationen
+4. fångar resultatet
+5. rapporterar resultatet till servern
+
+Distributionsspecifikt beteende förblir isolerat inuti pakethanteringsskiktet.
+
+---
+
+## Omstartshantering
+
+Vissa paketoperationer kan kräva en omstart.
+
+LUMS registrerar omstartkrav som en del av uppdaterjobbs resultat.
+
+Detta gör det möjligt för administratörer att skilja mellan:
 
 ```text
-Update completed
+Uppdatering genomförd
 ```
 
-and:
+och:
 
 ```text
-Update completed
-Reboot required
+Uppdatering genomförd
+Omstart krävs
 ```
 
-The reboot requirement is therefore part of the operational state rather than being treated as an unrelated notification.
+Omstartkravet är därför en del av drifttillståndet snarare än att behandlas som ett
+orelaterat meddelande.
 
 ---
 
-## Audit Logging
+## Granskningsloggning
 
-LUMS maintains an application audit trail for important administrative and security-relevant actions.
+LUMS upprätthåller en granskningslogg för applikationen för viktiga administrativa och
+säkerhetskänsliga åtgärder.
 
-Examples include:
+Exempel inkluderar:
 
-* authentication-related events
-* client management
-* token operations
-* user management
-* update-job creation
-* security-sensitive state changes
+* autentiseringsrelaterade händelser
+* klienthantering
+* tokenoperationer
+* användarhantering
+* skapande av uppdateringsjobb
+* säkerhetskänsliga tillståndsändringar
 
-Audit logging is separate from ordinary diagnostic logging.
+Granskningsloggning är separat från vanlig diagnostikloggning.
 
-Diagnostic logs help troubleshoot the application.
+Diagnostikloggar hjälper till med felsökning av applikationen.
 
-Audit records provide an administrative history of relevant actions.
+Granskningsposter ger en administrativ historik över relevanta åtgärder.
 
 ---
 
-## Security Hardening
+## Säkerhetshärdning
 
-The current deployment includes multiple layers of hardening.
+Den aktuella distributionen innehåller flera skikt av härdning.
 
-### Container Hardening
+### Containerhärdning
 
-The production container uses:
+Produktionscontainern använder:
 
-* non-root application execution
-* read-only root filesystem
-* dropped Linux capabilities
+* körning av icke-root-applikation
+* skrivskyddat rotfilsystem
+* borttagna Linux-funktioner
 * `no-new-privileges`
-* restricted temporary filesystems
-* read-only secret mount
-* dedicated persistent data volume
+* begränsade temporära filsystem
+* skrivskyddat hemlig montering
+* dedikerad beständig datavolym
 
-### Network Hardening
+### Nätverkshärdning
 
-The application container is bound to loopback on the host:
+Applikationscontainern är bunden till loopback på värden:
 
 ```text
 127.0.0.1:5050
 ```
 
-The application port is therefore not directly exposed as a LAN service.
+Applikationsporten exponeras därför inte direkt som en LAN-tjänst.
 
-External access is handled through the HTTPS reverse proxy.
+Extern åtkomst hanteras genom HTTPS-omvänd proxy.
 
-The firewall does not expose the internal application port.
+Brandväggen exponerar inte den interna applikationsporten.
 
-### Transport Security
+### Transportsäkerhet
 
-Administrative access is provided through HTTPS.
+Administrativ åtkomst tillhandahålls genom HTTPS.
 
-The reverse proxy handles external TLS termination.
+Den omvända proxyn hanterar extern TLS-avslutning.
 
-HTTP requests are redirected to HTTPS.
+HTTP-förfrågningar omdirigeras till HTTPS.
 
-### Secrets and Configuration
+### Hemligheter och konfiguration
 
-Sensitive runtime credentials are kept outside the application source tree.
+Känsliga runtime-autentiseringsuppgifter förvaras utanför applikationskällkoden.
 
-The production secret is mounted into the container as a read-only secret file.
+Produktionshemligheten monteras i containern som en skrivskyddad hemlig fil.
 
-Repository and Docker build context rules prevent common backup, secret, database, and certificate artifacts from unintentionally entering the image build context.
+Databas- och Docker build context-regler förhindrar att vanliga säkerhets-, hemliga-,
+databas- och certifikatartefakter oavsiktligt hamnar i build context-bilden.
 
-### Dependency and Build Security
+### Beroende och byggsäkerhet
 
-The production Python dependencies are pinned.
+Produktionens Python-beroenden är fasta.
 
-The production Python base image is pinned by digest.
+Produktionens Python-basbild är fast efter sammandrag.
 
-The Docker build context is restricted through `.dockerignore`.
+Docker build-contexten är begränsad genom `.dockerignore`.
 
-These controls improve build reproducibility and reduce accidental inclusion of sensitive files.
+Dessa kontroller förbättrar reproducerbarheten för bygget och minskar risk för oavsiktlig
+inkludering av känsliga filer.
 
 ---
 
-## Security Audit Status
+## Status för säkerhetsgranskning
 
-The LUMS security review has covered the following areas:
+Säkerhetsgranskningen av LUMS har täckt följande områden:
 
-* SQLite foreign-key enforcement
-* SQLite runtime configuration
+* SQLite främmandenyckelsincitament
+* SQLite runtime-konfiguration
 * update timeout and process handling
 * login rate limiting
 * API input validation
@@ -1449,75 +1477,83 @@ The LUMS security review has covered the following areas:
 * network exposure
 * repository artifact hygiene
 
-The remaining documentation review is handled separately as part of the final release-readiness process.
+Den återstående dokumentationsgranskningen hanteras separat som en del av den slutliga
+beredskapsprocessen för frigivning.
 
 ---
 
 ## Testning och CI
 
-LUMS includes automated tests covering core application behavior and security controls.
+LUMS innehåller automatiserade tester som täcker kärnapplikationsbeteende och
+säkerhetskontroller.
 
-Run the complete test suite from the repository root:
+Kör den kompletta testsviten från databasroten:
 
 ```bash
 ./.venv-test/bin/pytest -q
 ```
 
-The number of tests changes over time. The required result is that the complete
-suite finishes successfully with no failures. The test suite includes coverage
-for areas such as:
+Antalet tester ändras över tiden. Det nödvändiga resultatet är att den kompletta
+sviten avslutas framgångsrikt utan fel. Testsviten inkluderar täckning
+för områden såsom:
 
-* authentication
+* autentisering
 * RBAC
-* client management
-* user management
-* package search
-* update jobs
-* job-result validation
-* security behavior
-* API behavior
+* klienthantering
+* användarhantering
+* paketsökning
+* uppdateringsjobb
+* validering av jobbs resultat
+* säkerhetsbeteende
+* API-beteende
 
-Continuous integration executes the automated test suite before changes are considered ready.
+Kontinuerlig integration kör den automatiserade testsviten innan ändringar
+anses vara klara.
 
-A successful test run is required, but tests are only one part of the release process.
+En framgångsrik testkörning krävs, men tester är bara en del av
+frigivningsprocessen.
 
-The release process also requires:
+Frigivningsprocessen kräver också:
 
 ```text
-Implementation
+Implementering
     ↓
-Security Review
+Säkerhetsgranskning
     ↓
-Documentation Review
+Dokumentationsgranskning
     ↓
-Full Test Suite
+Fullständig testsvit
     ↓
 CI
     ↓
 Version
     ↓
-Git Tag
+Git-etikett
     ↓
-GitHub Release
+GitHub-utgåva
 ```
 
 ---
 
-## Development Status
+## Utvecklingsstatus
 
-LUMS is currently in active development.
+LUMS är för närvarande under aktiv utveckling.
 
-The core management architecture, client execution model, package management, RBAC, security hardening, and recovery mechanisms are implemented.
+Kärnhanteringsarkitekturen, klientkörningsmodellen, pakethantering, RBAC,
+säkerhetshärdning och återhämtningsmekanismer är implementerade.
 
-The project is intentionally not considered a finished release merely because the application is functional.
+Projektet anses inte avsiktligt vara en slutförd version bara för att applikationen
+är funktionell.
 
-Release readiness also requires the surrounding documentation and operational procedures to describe the same current system.
+Beredskapen för frigivning kräver också att omgivande dokumentation och
+operationella procedurer beskriver samma aktuella system.
 
-This is why documentation consistency is treated as part of the engineering process rather than as an afterthought.
+Detta är anledningen till att dokumentationskonsistens behandlas som en del av
+ingenjörsprocessen snarare än som en eftertanke.
 
 ## Stödda system
 
-LUMS is designed to manage Linux systems using supported native package managers.
+LUMS är utformad för att hantera Linux-system med stödd ursprunglig pakethanterare.
 
 ### Debian / Ubuntu
 
@@ -1540,38 +1576,38 @@ The client uses the native Debian package-management tooling for:
 
 ### Arch Linux
 
-Supported package-management stack:
+Stödd pakethanteringsstapel:
 
 ```text
 pacman
 ```
 
-The client uses the native Arch package-management tooling for:
+Klienten använder det ursprungliga Arch-pakethanteringsverktyget för:
 
-* package inventory
-* update detection
-* package search
-* package installation
-* package removal
-* package updates
-* system updates
+* paketinventering
+* uppdateringsdetektering
+* paketsökning
+* paketinstallation
+* paketborttagning
+* paketuppdateringar
+* systemuppdateringar
 
 ---
 
-## Client Requirements
+## Klientkrav
 
-A managed Linux client requires:
+En hanterad Linux-klient kräver:
 
-* a supported Linux distribution
-* the LUMS agent
-* network connectivity to the LUMS server
-* a registered client token
-* a working native package manager
-* systemd for the timer/service-based execution components
+* en stödd Linux-distribution
+* LUMS-agenten
+* nätverksanslutning till LUMS-servern
+* en registrerad klienttoken
+* en fungerande ursprunglig pakethanterare
+* systemd för timer/servicebaserade körningskomponenter
 
-The client does not require the LUMS server to directly access its package database.
+Klienten kräver inte att LUMS-servern direkt får åtkomst till dess paketdatabas.
 
-The client performs local package operations and reports the results to the server.
+Klienten utför lokala paketoperationer och rapporterar resultaten till servern.
 
 ---
 
@@ -1589,31 +1625,31 @@ The client performs local package operations and reports the results to the serv
 * Nginx
 * Docker
 
-### Authentication and Security
+### Autentisering och säkerhet
 
-* Argon2 password hashing
-* server-side sessions
-* CSRF protection
-* role templates with per-user permissions
-* SHA-256 client-token digests
+* Argon2-lösenordshashing
+* serversidessessioner
+* CSRF-skydd
+* rollmallar med behörigheter per användare
+* SHA-256 klienttokendigest
 * HTTPS
-* audit logging
+* granskningsloggning
 
-### Client
+### Klient
 
 * Python
 * systemd
 * APT / dpkg
 * pacman
-* `loginctl` where idle-state information is available
+* `loginctl` där information om inaktiv status är tillgänglig
 
 ---
 
 ## Projektstruktur
 
-The repository is organized into separate server, client, frontend, and test components.
+Databasen är organiserad i separata server-, klient-, gränssnitts- och testkomponenter.
 
-A simplified structure is:
+En förenklad struktur är:
 
 ```text id="1rq7v7"
 LUMS/
@@ -1641,76 +1677,77 @@ LUMS/
 └── documentation
 ```
 
-The exact repository layout may evolve as LUMS develops.
+Den exakta databaselayouten kan utvecklas när LUMS utvecklas.
 
-The architectural separation between server, agent, package-manager abstraction, frontend, and tests is intentional.
+Den arkitektoniska separationen mellan server, agent, pakethanteringsabstraktion,
+gränssnittsyta och tester är avsiktlig.
 
 ---
 
-## Server Application
+## Serverapplikation
 
-The Flask application provides the central LUMS API and web interface.
+Flask-applikationen tillhandahåller den centrala LUMS API och webbgränssnittet.
 
-Its responsibilities include:
+Dess ansvar omfattar:
 
-* authentication
-* authorization
-* session handling
-* client management
-* user management
-* software inventory
-* update inventory
-* package search
-* update jobs
-* job-result handling
-* audit logging
-* database persistence
+* autentisering
+* auktorisering
+* sessionshantering
+* klienthantering
+* användarhantering
+* programvaruinventering
+* uppdateringsinventering
+* paketsökning
+* uppdateringsjobb
+* hantering av jobbresultat
+* granskningsloggning
+* databasbeständighet
 
-The application is served by Gunicorn inside the container.
+Applikationen serveras av Gunicorn inuti containern.
 
-Nginx provides the external HTTPS entry point.
+Nginx tillhandahåller den externa HTTPS-åtkomstpunkten.
 
 ---
 
 ## Agent
 
-The LUMS agent is installed directly on managed Linux clients.
+LUMS-agenten installeras direkt på hanterade Linux-klienter.
 
-Current agent version:
+Aktuell agentversion:
 
 ```text id="w8p4wz"
 1.7.0
 ```
 
-The agent is responsible for the client-side part of the LUMS execution chain.
+Agenten är ansvarig för klientsidan av LUMS-körningskedjan.
 
-Its responsibilities include:
+Dess ansvar omfattar:
 
-* reporting client state
-* collecting installed software
-* detecting available updates
-* searching packages
-* executing package operations
-* reporting job results
-* detecting reboot requirements
-* handling idle-state information
-* participating in job recovery
+* rapportering av klienttillstånd
+* insamling av installerad programvara
+* detektering av tillgängliga uppdateringar
+* paketsökning
+* körning av paketoperationer
+* rapportering av jobbs resultat
+* detektering av omstartkrav
+* hantering av inaktiv statusinformation
+* deltagande i jobbåterställning
 
-The agent does not provide an unrestricted remote shell.
+Agenten tillhandahåller inte ett obegränsat fjärrska.
 
 ---
 
-## Package Manager Layer
+## Pakethanteringslager
 
-The package-manager implementation isolates distribution-specific behavior from the rest of the agent.
+Pakethanteringsimplementationen isolerar distributionsspecifikt beteende från resten av agenten.
 
-Conceptually:
+Konceptuellt:
 
 ```text id="zq8xq3"
 Agent
   │
   ▼
-Package Manager Interface
+Pakethanteringsgränssnitt
   │
   ├── Debian / Ubuntu
   │      └── APT / dpkg
@@ -1719,108 +1756,112 @@ Package Manager Interface
          └── pacman
 ```
 
-This allows the higher-level update-job system to work with structured operations without needing to know every distribution-specific command.
+Detta gör det möjligt för högre nivåns uppdateringsjobsystem att arbeta med strukturerade operationer
+utan att behöva känna till varje distributionsspecifikt kommando.
 
 ---
 
-## Watcher
+## Bevakning
 
-The LUMS execution watcher monitors jobs that are expected to execute on the client.
+LUMS körningsbevakningen övervakar jobb som förväntas köra på klienten.
 
-Current watcher version:
+Aktuell övervakningsversion:
 
 ```text id="7k6w3s"
 1.2.1
 ```
 
-The watcher operates together with the agent and server-side job state.
+Bevakningen fungerar tillsammans med agenten och serverns jobbtillstånd.
 
-This architecture allows LUMS to detect execution situations where a job remains pending or otherwise requires attention.
-
----
-
-## systemd Integration
-
-The client uses systemd for scheduled and controlled execution.
-
-Relevant components include service and timer units for:
-
-* client reporting
-* update detection
-* job execution/watching
-
-This provides predictable execution without requiring a continuously running foreground process for every periodic operation.
-
-The client agent can also be executed manually during installation and troubleshooting.
+Denna arkitektur tillåter LUMS att detektera körsituationer där ett jobb förblir
+väntande eller annars kräver uppmärksamhet.
 
 ---
 
-## Idle-Aware Execution
+## systemd-integration
 
-Idle-aware execution is designed to reduce interference with active users.
+Klienten använder systemd för schemalagd och kontrollerad körning.
 
-The current idle threshold is:
+Relevanta komponenter inkluderar tjänst- och timerenheter för:
+
+* klientrapportering
+* uppdateringsdetektering
+* jobbkörning/övervakning
+
+Detta ger förutsägbar körning utan att kräva en kontinuerligt körande förgrundprocess
+för varje periodisk operation.
+
+Klientagenten kan också köras manuellt under installation och felsökning.
+
+---
+
+## Inaktivitetsmedveten körning
+
+Inaktivitetsmedveten körning är utformad för att minska störningen för aktiva användare.
+
+Den aktuella inaktiv tröskeln är:
 
 ```text id="g8v0lq"
-300 seconds
+300 sekunder
 ```
 
-The client determines idle state using the available local session information.
+Klienten bestämmer inaktiv tillstånd med hjälp av tillgänglig lokal sessionsinformation.
 
-Where supported, `loginctl` is used.
+Där stödd används `loginctl`.
 
-The agent distinguishes between:
+Agenten skiljer mellan:
 
 ```text id="6v3m4k"
-confirmed idle
-active
-idle state unavailable
+bekräftad inaktiv
+aktiv
+inaktiv tillstånd otillgängligt
 ```
 
-An unavailable idle state is not silently interpreted as idle.
+Ett otillgängligt inaktiv tillstånd tolkas inte tyst som inaktiv.
 
-This makes the execution decision explicit and diagnosable.
+Detta gör körningsbeslut explicit och diagnostiserbart.
 
 ---
 
-## Update Job Lifecycle
+## Uppdateringsjobb livscykel
 
-The complete lifecycle of an update job can be represented as:
+Den kompletta livscykeln för ett uppdateringsjobb kan representeras som:
 
 ```text id="h4d9kv"
-Create
+Skapa
   │
   ▼
-Validate
+Validera
   │
   ▼
-Persist
+Spara
   │
   ▼
-Claim
+Anspråk
   │
   ▼
-Execute
+Utför
   │
-  ├──────────────► SUCCESS
+  ├──────────────► FRAMGÅNG
   │
-  ├──────────────► FAILED
+  ├──────────────► MISSLYCKAD
   │
-  └──────────────► RECOVERY
+  └──────────────► ÅTERSTÄLLNING
                          │
                          ▼
-                      Execute
+                      Utför
 ```
 
-A job is persisted before execution.
+Ett jobb sparas innan körning.
 
-This means the server retains knowledge of the intended operation even if the client or application is interrupted.
+Detta innebär att servern behåller kunskap om den avsedda operationen även om
+klienten eller applikationen avbryts.
 
 ---
 
-## Job Types
+## Jobbtyper
 
-LUMS currently supports structured update actions including:
+LUMS stöder för närvarande strukturerade uppdateringsåtgärder inklusive:
 
 ```text id="v7r1f8"
 INSTALL_PACKAGE
@@ -1829,305 +1870,293 @@ UPDATE_PACKAGE
 UPDATE_SYSTEM
 ```
 
-These actions are intentionally limited.
+Dessa åtgärder är avsiktligt begränsade.
 
-LUMS is an update-management system, not a general-purpose remote-command framework.
+LUMS är ett uppdateringshanteringssystem, inte ett allmänt fjärrkömningsramverk.
 
 ---
 
-## Package-Level Job State
+## Jobbtillstånd på paketnivå
 
-Jobs containing multiple packages can track package-level progress.
+Jobb som innehåller flera paket kan spåra framsteg på paketnivå.
 
-For example:
+Till exempel:
 
 ```text id="v9w1sh"
-Job #42
+Jobb #42
 
-package-a → SUCCESS
-package-b → SUCCESS
-package-c → FAILED
-package-d → PENDING
+paket-a → FRAMGÅNG
+paket-b → FRAMGÅNG
+paket-c → MISSLYCKAD
+paket-d → VÄNTANDE
 ```
 
-Recovery can therefore operate on the incomplete portions of the job rather than blindly repeating successful package operations.
+Återställning kan därför fungera på de ofullständiga delarna av jobbet
+snarare än att blint upprepa framgångsrika paketoperationer.
 
 ---
 
-## Job Recovery
+## Jobbåterställning
 
-Recovery is designed around persistent checkpoints.
+Återställning är utformad kring beständiga checkpunkter.
 
-The server maintains the job state.
+Servern upprätthåller jobbtillståndet.
 
-The client reports package-level results.
+Klienten rapporterar resultat på paketnivå.
 
-If execution is interrupted, the server can determine which work has already completed and which work remains eligible for recovery.
+Om körning avbryts kan servern avgöra vilket arbete som redan har slutförts
+och vilket arbete som är berättigat för återställning.
 
-The intended recovery principle is:
+Den avsedda återställningsprincipen är:
 
-> **Continue from known state instead of assuming that nothing happened.**
-
----
-
-## Result Validation
-
-Client job results are validated before being accepted into persistent server state.
-
-This protects the job state from malformed or incomplete result submissions.
-
-Validation is applied to relevant fields such as:
-
-* job identity
-* execution state
-* package result data
-* error information
-* reboot information
-
-The result-processing layer therefore acts as another boundary between an authenticated client and persistent server state.
+> **Fortsätt från känt tillstånd istället för att anta att ingenting hände.**
 
 ---
 
-## User Management
+## Resultatvalidering
 
-User management requires the `users.manage` permission.
+Klientjobbresultat valideras innan de accepteras i beständigt servertillstånd.
 
-Authorized users can create users from a role template and customize the
-individual permissions assigned to each account.
+Detta skyddar jobbtillståndet från felaktig eller ofullständig resultatöverföring.
 
-The current roles are:
+Validering tillämpas på relevanta fält såsom:
+
+* jobb-identitet
+* körningstillstånd
+* paketresultatdata
+* felinformation
+* omstartsinfo
+
+Resultatet-processlagret fungerar därför som en annan gräns mellan en
+autentiserad klient och beständigt servertillstånd.
+
+---
+
+## Användarhantering
+
+Användarhantering kräver behörigheten `users.manage`.
+
+Auktoriserade användare kan skapa användare från en rollmall och anpassa
+de individuella behörigheter som tilldelats varje konto.
+
+De aktuella rollerna är:
 
 ```text id="2xqv79"
 Administrator
-Operator
-Viewer
+Operatör
+Visare
 ```
 
-User-management actions are authenticated, permission-checked, validated,
-protected against CSRF where applicable, and recorded in the audit trail.
+Användarhanteringsåtgärder är autentiserade, behörighetskontrollerade, validerade,
+skyddade mot CSRF där tillämpligt, och registrerade i granskningsspåret.
 
 ---
 
-## Client Management
+## Klienthantering
 
-Administrators can manage registered clients.
+Administratörer kan hantera registrerade klienter.
 
-Client-management functions include:
+Klienthanteringsfunktioner inkluderar:
 
-* registration
-* disabling
-* token rotation
-* client status inspection
+* registrering
+* inaktivering
+* tokenrotation
+* inspektionav klientstatus
 
-Client authentication is independent for every registered client.
+Klientautentisering är oberoende för varje registrerad klient.
 
-Disabling a client prevents it from continuing normal authenticated communication with the server.
-
----
-
-## Update History
-
-LUMS maintains persistent update-job state so that completed and failed operations remain visible after execution.
-
-Authorized users can inspect the history of update operations according to their role.
-
-The history is intended to provide operational context rather than merely showing the latest package inventory.
+Inaktivering av en klient förhindrar att den fortsätter normal autentiserad
+kommunikation med servern.
 
 ---
 
-## Auditability
+## Uppdateringshistorik
 
-LUMS maintains two related but distinct forms of operational information:
+LUMS upprätthåller beständigt uppdateringsjobbtillstånd så att slutförda och
+misslyckade operationer förblir synliga efter körning.
 
-### Application Logs
+Auktoriserade användare kan inspektera historiken för uppdateringsoperationer
+enligt deras roll.
 
-Used primarily for:
-
-* diagnostics
-* errors
-* runtime behavior
-* troubleshooting
-
-### Audit Logs
-
-Used primarily for:
-
-* administrative actions
-* security-relevant events
-* changes to important state
-* accountability
-
-Keeping these concepts separate makes troubleshooting and administrative review easier.
+Historiken är avsedd att tillhandahålla driftkontext snarare än att bara visa
+den senaste paketinventeringen.
 
 ---
 
-## Testing Strategy
+## Revisionerbarhet
 
-The LUMS test suite covers multiple layers of the application.
+LUMS upprätthåller två relaterade men distinkta former av driftsinformation:
 
-### Authentication
+### Programloggar
 
-Tests cover authentication behavior, session handling, and security controls.
+Används främst för:
+
+* diagnostik
+* fel
+* körningsbeteende
+* felsökning
+
+### Granskningsloggar
+
+Används främst för:
+
+* administrativa åtgärder
+* säkerhetskänsliga händelser
+* ändringar i viktigt tillstånd
+* ansvar
+
+Att hålla dessa begrepp separata gör felsökning och administrativ granskning enklare.
+
+---
+
+## Teststrategi
+
+LUMS-testsviten täcker flera lager av applikationen.
+
+### Autentisering
+
+Tester täcker autentiseringsbeteende, sessionshantering och säkerhetskontroller.
 
 ### RBAC
 
-Tests verify that:
+Tester verifierar att:
 
-* Administrators can perform administrative actions
-* Operators receive their permitted management functions
-* Viewers remain read-only
+* Administratörer kan utföra administrativa åtgärder
+* Operatörer får sina tillåtna hanteringsfunktioner
+* Visare förblir skrivskyddade
 
-### Package Management
+### Pakethantering
 
-Tests cover package-search behavior and package-management-related API handling.
+Tester täcker paketsökningsbeteende och pakethanteringsrelaterad API-hantering.
 
-### Update Jobs
+### Uppdateringsjobb
 
-Tests cover:
+Tester täcker:
 
-* job creation
-* validation
-* state transitions
-* result handling
-* recovery behavior
+* skapande av jobb
+* validering
+* tillståndsövergångar
+* resultathantering
+* återställningsbeteende
 
-### Security
+### Säkerhet
 
-Tests cover security-sensitive application behavior and regression cases.
+Tester täcker säkerhetskänsligt applikationsbeteende och regressionfall.
 
-### Full Suite
+### Full svit
 
-Run the complete test suite from the repository root:
+Kör den kompletta testsviten från databasen:
 
 ```bash
 ./.venv-test/bin/pytest -q
 ```
 
-The test count changes as the project evolves; rely on the command's result,
-not a fixed number printed in this document.
+Testantalet ändras när projektet utvecklas; förlita dig på kommandots resultat,
+inte ett fast antal som skrivs ut i detta dokument.
 
 ---
 
-## Continuous Integration
+## Kontinuerlig integration
 
-The project uses continuous integration to run automated checks against changes.
+Projektet använder kontinuerlig integration för att köra automatiserade kontroller
+mot ändringar.
 
-The CI pipeline helps detect regressions before changes are treated as release-ready.
+CI-pipelinen hjälper till att detektera regressioner innan ändringar anses vara
+klara för release.
 
-The development workflow is therefore:
+Utvecklingsarbetsflödet är därför:
 
 ```text id="v3n9k8"
-Change
+Ändra
   ↓
-Test
+Testa
   ↓
-Security Review
+Säkerhetsgranskning
   ↓
-Documentation Review
+Dokumentationsgranskning
   ↓
 CI
   ↓
-Release Preparation
+Frigivningsförberedelse
 ```
 
-A successful CI run does not replace manual security or documentation review.
+En framgångsrik CI-körning ersätter inte manuell säkerhet eller dokumentationsgranskning.
 
 ---
 
-## Documentation
+## Dokumentation
 
-LUMS maintains separate documentation for different operational concerns.
+LUMS upprätthåller separat dokumentation för olika driftskoncern.
 
 ### `README.md`
 
-Project overview, architecture, features, security baseline, development status, and project direction.
+Projektöversikt, arkitektur, funktioner, säkerhetsbas, utvecklingsstatus och projektriktning.
 
 ### `install.md`
 
-Installation, deployment, client setup, validation, upgrade, and removal procedures.
+Installations-, distributions-, klientinställning-, validerings-, uppgraderings- och
+borttaginingsförfaranden.
 
 ### `administration.md`
 
-Routine administration, maintenance, backups, upgrades, operational procedures, and emergency administration.
+Rutinmässig administration, underhåll, säkerhetskopiering, uppgradering, operationella
+procedurer och nödsituation administration.
 
 ### `security.md`
 
-Security architecture, security controls, audit findings, hardening, and release-readiness security information.
+Säkerhetsarkitektur, säkerhetskontroller, revisionsresultat, härdning och
+frigivningsberedelsesakerhetsinformation.
 
 ### `telemetry.md`
 
-Optional CPU and memory telemetry, agent configuration, data retention, security, and troubleshooting.
+Valfri CPU- och minnestelemetri, agentkonfiguration, datalagring, säkerhet och felsökning.
 
 ### `LUMS_Health_Dashboard.md`
 
-What the authenticated health dashboard reports, how client status is classified, telemetry limits, backup-storage interpretation, and operational checks.
+Vad den autentiserade hälsodashboarden rapporterar, hur klientstatus klassificeras,
+telemetrigränser, tolkning av säkerhetskopiering och operationella kontroller.
 
 ### `troubleshooting.md`
 
-Diagnostic procedures for server, client, jobs, package management, authentication, database, container, and network problems.
+Diagnostiska procedurer för server-, klient-, job-, pakethanterlings-, autentiserings-,
+databas-, container- och nätverksproblem.
 
 ### `LUMS_Optional_Theme_System.md`
 
-Architecture and maintenance guidance for optional LUMS frontend themes.
+Arkitektur- och underhållsvägledning för valfria LUMS-gränssnittsteman.
 
-The documentation is intentionally separated by responsibility so that operational instructions do not become mixed with security design or visual customization.
+Dokumentationen är avsiktligt separerad efter ansvar så att operationsinstruktioner
+inte blandar sig med säkerhetskonstruktion eller visuell anpassning.
 
 ---
 
-## Documentation Principle
+## Dokumentationsprincip
 
-Documentation is treated as part of the system.
+Dokumentation behandlas som en del av systemet.
 
-A feature is not considered completely finished when the code works but the documentation still describes an older architecture.
+En funktion anses inte helt slutförd när koden fungerar men dokumentationen
+fortfarande beskriver en äldre arkitektur.
 
-The intended relationship is:
+Den avsedda relationen är:
 
 ```text id="0m1m5u"
-Implementation
+Implementering
       │
-      ├── Tests
-      ├── Security Review
-      └── Documentation
+      ├── Tester
+      ├── Säkerhetsgranskning
+      └── Dokumentation
                │
                ▼
-          Release Ready
+          Frigivning klar
 ```
 
-This is particularly important for security-sensitive deployment and administration procedures.
+Detta är särskilt viktigt för säkerhetskänslig distribution och administrationsförfaranden.
 
-## Current Status
+## Aktuell status
 
-LUMS is an actively developed Linux update-management platform.
+LUMS är en aktivt utvecklad Linux-uppdateringshanteringsplattform.
 
-The current implementation includes:
-
-* centralized client management
-* software inventory
-* update detection
-* package search
-* package installation and removal
-* package-specific updates
-* system updates
-* persistent update jobs
-* package-level job state
-* job recovery
-* reboot detection
-* idle-aware execution
-* client-token authentication
-* token rotation
-* administrative authentication
-* role-based access control
-* user management
-* audit logging
-* container hardening
-* HTTPS transport
-* automated testing
-* continuous integration
-
-The project is currently in the final documentation and release-readiness phase.
-LUMS är en Linux-plattform för uppdateringshantering under aktiv utveckling.
-
-Den nuvarande implementationen omfattar:
+Den nuvarande implementationen inkluderar:
 
 * centraliserad klienthantering
 * programvaruinventering
@@ -2141,106 +2170,101 @@ Den nuvarande implementationen omfattar:
 * jobbåterställning
 * omstartsdetektering
 * inaktivitetsmedveten körning
-* klienttokenautentisering och tokenrotation
+* klienttokenautentisering
+* tokenrotation
 * administrativ autentisering
-* roll- och behörighetsbaserad åtkomstkontroll
+* rollbaserad åtkomstkontroll
 * användarhantering
 * granskningsloggning
-* containerhärdning och HTTPS-transport
-* automatiserad testning och kontinuerlig integration
-* valfri CPU-, minnes-, disk-, nätverks-, värd- och händelsetelemetri
-* infrastrukturstopologi från registrerade klienter och manuellt underhållet inventarium
-* beständiga larmuppgifter och gränssnitt för regelhantering, med de begränsningar som dokumenteras för implementationen
+* containerhärdning
+* HTTPS-transport
+* automatiserad testning
+* kontinuerlig integration
 
-Listan är en översikt, inte ett påstående om fullständiga funktioner eller utgivningsberedskap. Valfria komponenter kan behöva installeras och konfigureras separat, och enskilda funktioner har dokumenterade begränsningar. Kontrollera källrevisionen och dess tester för beteendet i en viss utgåva.
-
-Larmregler och deras villkor och tröskelvärden lagras, men servern utvärderar dem inte automatiskt mot telemetri. Larm utlöses manuellt. Leverantörer som anges i eskaleringsvägen kan anropas vid manuell utlösning, men webbappen skapar hanteraren med en tom leverantörskarta och integrationsgränssnitten kan inte konfigurera leverantörer. Gruppering och deduplicering lagras men tillämpas inte. Se de implementerade gränserna i `docs/LUMS_REALTIME_ALERTING_IMPLEMENTATION.md`.
+Projektet är för närvarande i den slutliga dokumentations- och frigivningsberedelsesfasen.
 
 ---
 
-## Security Status
+## Säkerhetsstatus
 
-The major security-review areas have been implemented and reviewed.
+De stora granskningsområdena för säkerhet har implementerats och granskats.
 
-The current security baseline includes:
+Den aktuella säkerhetsbasyline inkluderar:
 
 ```text
-Authentication
-    ├── Argon2 password hashing
-    ├── session handling
-    ├── session revocation
-    └── login rate limiting
+Autentisering
+    ├── Argon2-lösenordshashing
+    ├── sessionshantering
+    ├── sessionsåterkallelse
+    └── hastighetsbegränsning vid inloggning
 
-Authorization
+Auktorisering
     ├── Administrator
-    ├── Operator
-    └── Viewer
+    ├── Operatör
+    └── Visare
 
-Client Security
-    ├── per-client tokens
-    ├── SHA-256 token digests
-    └── token rotation
+Klientsäkerhet
+    ├── per-klienttoken
+    ├── SHA-256 tokendigest
+    └── tokenrotation
 
-API Security
-    ├── input validation
-    ├── CSRF protection
-    ├── RBAC enforcement
-    └── parameterized SQL
+API-säkerhet
+    ├── indatavalidering
+    ├── CSRF-skydd
+    ├── RBAC-forcering
+    └── parameteriserad SQL
 
-Runtime Security
-    ├── non-root container
-    ├── read-only root filesystem
-    ├── dropped capabilities
+Körningssäkerhet
+    ├── icke-root-container
+    ├── skrivskyddat rotfilsystem
+    ├── borttagna funktioner
     ├── no-new-privileges
-    ├── restricted temporary filesystems
-    └── protected secret mount
+    ├── begränsade temporära filsystem
+    └── skyddat hemlig montering
 
-Network Security
+Nätverkssäkerhet
     ├── HTTPS
-    ├── reverse proxy
-    ├── loopback application binding
-    └── firewall restrictions
+    ├── omvänd proxy
+    ├── loopback applikationsbindning
+    └── brandväggsbegränsningar
 ```
 
-Security is treated as an ongoing engineering responsibility rather than a one-time checklist.
+Säkerhet behandlas som ett pågående ingenjörsansvar snarare än en engångs-checklista.
 
 ---
 
-## Release Status
+## Utgivningsstatus
 
-LUMS does not currently claim a stable production release version.
+LUMS hävdar för närvarande inte en stabil produktionsutgivningsversion.
 
-There is currently:
+Det finns för närvarande:
 
-* no final semantic version
-* no stable release tag
-* no GitHub Release
+* ingen slutlig semantisk version
+* ingen stabil utgivningsetikett
+* ingen GitHub-utgåva
 
-The project deliberately follows the release sequence:
-Projektet följer avsiktligt utgivningssekvensen:
+Projektet följer avsiktligt denna utgivningssekvens:
 
 ```text id="f3c4y9"
-Implementation
+Implementering
       ↓
-Security Review
+Säkerhetsgranskning
       ↓
-Documentation Review
+Dokumentationsgranskning
       ↓
-Full Test Suite
+Fullständig testsvit
       ↓
 CI
       ↓
-Version Assignment
+Versionstilldelning
       ↓
-Git Tag
+Git-etikett
       ↓
-GitHub Release
+GitHub-utgåva
 ```
 
-The first official release should only be created after the current implementation, security review, documentation, and regression testing are considered complete.
-Tillgängligheten för utgåvor och taggar kan ändras oberoende av dokumentationen. Kontrollera den aktuella statusen på repositoryts [utgivningssida](https://github.com/NovaForgeCtrl/LUMS/releases) och bland [taggarna](https://github.com/NovaForgeCtrl/LUMS/tags). En utgåva bör publiceras först när implementationen, säkerhetsgranskningen, dokumentationen och regressionstesterna för den revisionen är färdiga.
-
----
+Den första officiella utgåvan bör endast skapas efter att den nuvarande implementationen,
+säkerhetsgranskningen, dokumentationen och regressionstestningen anses vara slutförda.
 
 ## Roadmap
 
@@ -2263,116 +2287,120 @@ The roadmap is intentionally focused on stability and maintainability rather tha
 Potential future work may include:
 
 * additional Linux distributions
-* additional package-manager backends
-* further UI improvements
-* additional reporting capabilities
-* expanded operational automation
-* additional security controls
-* further test coverage
+Potentiellt framtida arbete kan omfatta:
 
-Future features should preserve the existing architectural boundaries.
+* ytterligare Linux-distributioner
+* ytterligare pakethanteringsbackend
+* ytterligare förbättringar av gränssnittet
+* ytterligare rapporteringsmöjligheter
+* utökat driftautomation
+* ytterligare säkerhetskontroller
+* ytterligare testtäckning
 
----
-
-## What LUMS Is Not
-
-LUMS is intentionally not designed as:
-
-* a general-purpose remote shell
-* a replacement for APT, dpkg, or pacman
-* a full configuration-management platform
-* an endpoint-management suite for every operating system
-* a cloud-only service
-* an uncontrolled command-execution framework
-
-LUMS focuses on a narrower problem:
-
-> **Controlled Linux software and update management with persistent state and auditability.**
+Framtida funktioner bör bevara befintliga arkitektoniska gränser.
 
 ---
 
-## Development Philosophy
+## Vad LUMS inte är
 
-LUMS follows a simple development cycle:
+LUMS är avsiktligt inte utformad som:
+
+* ett universellt fjärrska
+* en ersättning för APT, dpkg eller pacman
+* en full konfigurationshanteringplattform
+* en slutpunktshanteringsserie för alla operativsystem
+* en enbart molnbaserad tjänst
+* ett okontrollerat körringsramverk
+
+LUMS fokuserar på ett smalare problem:
+
+> **Kontrollerad Linux-programvara och uppdateringshantering med beständigt tillstånd och revisionsbarhet.**
+
+---
+
+## Utvecklingsfilosofi
+
+LUMS följer en enkel utvecklingscykel:
 
 ```text id="8a0mve"
-Build
+Bygg
   ↓
-Test
+Testa
   ↓
-Secure
+Säkra
   ↓
-Document
+Dokumentera
 ```
 
-A feature is not considered complete simply because it works in the developer environment.
+En funktion anses inte vara slutförd bara för att den fungerar i utvecklarmiljön.
 
-It should also be:
+Den bör också vara:
 
-* tested
-* security-reviewed
-* documented
-* reproducible
-* understandable
-* recoverable where appropriate
-
----
-
-## Change Philosophy
-
-Changes should be made deliberately.
-
-A typical change should answer:
-
-1. What problem does this solve?
-2. Which component should own the change?
-3. Does the change affect security?
-4. Does it affect persistent state?
-5. Does it affect clients?
-6. Does it require documentation changes?
-7. Which tests prove that existing functionality still works?
-
-This reduces the risk of fixing one part of the system while silently breaking another.
+* testad
+* säkerhetsgranskat
+* dokumenterad
+* repeterbar
+* förständlig
+* återställbar där tillämpligt
 
 ---
 
-## Development Workflow
+## Ändringsfilosofi
 
-The preferred development workflow is:
+Ändringar bör göras med avsikt.
+
+En typisk ändring bör besvara:
+
+1. Vilket problem löser detta?
+2. Vilken komponent bör äga ändringen?
+3. Påverkar ändringen säkerhet?
+4. Påverkar det beständigt tillstånd?
+5. Påverkar det klienter?
+6. Kräver det dokumentationsändringar?
+7. Vilka tester bevisar att befintlig funktionalitet fortfarande fungerar?
+
+Detta minskar risken för att fixa en del av systemet medan en annan del bryts tyst.
+
+---
+
+## Utvecklingsarbetsflöde
+
+Det föredragna utvecklingsarbetsflödet är:
 
 ```text id="r8u6o1"
-Understand
+Förstå
    ↓
-Implement
+Implementera
    ↓
-Test
+Testa
    ↓
-Inspect
+Inspektera
    ↓
-Harden
+Härd
    ↓
-Document
+Dokumentera
    ↓
-Regression Test
+Regressionstesta
 ```
 
-Security-sensitive changes receive additional verification before being considered complete.
+Säkerhetskänsliga ändringar får ytterligare verifiering innan de anses vara slutförda.
 
 ---
 
-## Repository
+## Databas
 
-The project repository is hosted on GitHub:
+Projektdatabasen är värd på GitHub:
 
 **NovaForgeCtrl/LUMS**
 
-The repository contains the application source code, client components, tests, container configuration, and project documentation.
+Databasen innehåller applikationskällkoden, klientkomponenter, tester, containerkonfiguration
+och projektdokumentation.
 
 ---
 
-## Documentation Set
+## Dokumentationssamling
 
-The current documentation set consists of:
+Den aktuella dokumentationssamlingen består av:
 
 ```text id="0xw7cy"
 README.md
@@ -2384,140 +2412,141 @@ telemetry.md
 LUMS_Optional_Theme_System.md
 ```
 
-Each document has a defined purpose.
+Varje dokument har ett definierat syfte.
 
-The README provides the project-level overview.
+README ger projektöverblicken.
 
-The installation guide explains deployment.
+Installationsguiden förklarar distribution.
 
-The administration guide explains ongoing operation.
+Administrationsguiden förklarar pågående drift.
 
-The security guide documents the security architecture and audit state.
+Säkerhetsgguiden dokumenterar säkerhetarkitekturen och granskningsstatus.
 
-The troubleshooting guide provides diagnostic procedures.
+Felsökningsguiden ger diagnostiska procedurer.
 
-The optional theme document covers frontend theme architecture.
-
----
-
-## License
-
-LUMS is released under the MIT License.
-
-The license is intended to keep the project open and accessible while allowing use, modification, and redistribution under the terms of the license.
-
-See the repository license file for the complete legal text.
+Valfritt temadokumentet täcker gränssnittstemaaritektur.
 
 ---
 
-## Community and Contributions
+## Licens
 
-LUMS is an open-source project and contributions are welcome.
+LUMS är utgiven under MIT-licensen.
 
-Useful contributions can include:
+Licensen är avsedd att hålla projektet öppet och tillgängligt samtidigt som den tillåter
+användning, modifiering och omfördelning enligt licensen.
 
-* bug reports
-* security reports
-* documentation improvements
-* tests
-* package-manager support
-* frontend improvements
-* backend improvements
-* deployment improvements
-
-Contributions should preserve the project's architectural and security principles.
+Se databasens licensfil för den kompletta juridiska texten.
 
 ---
 
-## Security Reports
+## Gemenskap och bidrag
 
-Security issues should not be treated like ordinary feature requests.
+LUMS är ett öppet källkodsprojekt och bidrag är välkomna.
 
-When reporting a security problem, provide enough information to reproduce and understand the issue without unnecessarily exposing sensitive information.
+Användbara bidrag kan inkludera:
 
-Security-related changes should be reviewed carefully before being merged.
+* felrapporter
+* säkerhetrapporter
+* dokumentationsförbättringar
+* tester
+* stöd för pakethanterare
+* förbättringar av gränssnittet
+* förbättringar av backend
+* distributionsförbättringar
+
+Bidrag bör bevara projektets arkitektoniska och säkerhetsprinciper.
 
 ---
 
-## Project Identity
+## Säkerhetrapporter
 
-LUMS is built around a simple idea:
+Säkerhetsproblem bör inte behandlas som vanliga funktionsbegäranden.
 
-> **Linux update management without the noise.**
+Vid rapportering av ett säkerhetsproblem, ge tillräcklig information för att återskapa
+och förstå problemet utan att onödigt avslöja känslig information.
 
-The project does not attempt to hide complexity by pretending that Linux package management is simple.
+Säkerhetskänsliga ändringar bör granskas noga innan de sammanfogas.
 
-Instead, it makes the relevant state visible:
+---
+
+## Projektidentitet
+
+LUMS är byggt kring en enkel idé:
+
+> **Linux-uppdateringshantering utan brus.**
+
+Projektet försöker inte dölja komplexitet genom att låtsas att Linux-pakethantering är enkel.
+
+I stället gör det relevant tillståndet synligt:
 
 ```text id="q2j5r0"
-What is installed?
+Vad är installerat?
         ↓
-What can be updated?
+Vad kan uppdateras?
         ↓
-What should change?
+Vad bör förändras?
         ↓
-Who requested it?
+Vem begärde det?
         ↓
-What actually happened?
+Vad hände egentligen?
         ↓
-What state remains?
+Vilket tillstånd återstår?
 ```
 
-That information is the foundation of controlled update management.
+Den informationen är grunden för kontrollerad uppdateringshantering.
 
 ---
 
-## Final Architecture
+## Slutlig arkitektur
 
-At its highest level, LUMS can be understood as five layers:
+På högsta nivå kan LUMS förstås som fem lager:
 
 ```text id="7b4p6n"
 ┌───────────────────────────────────────────────┐
-│                    UI                         │
-│       Human interaction and visibility        │
+│                   Gränssnitt                  │
+│       Mänsklig interaktion och synlighet      │
 └───────────────────────┬───────────────────────┘
                         │
 ┌───────────────────────▼───────────────────────┐
 │                    API                        │
-│    Authentication, authorization, validation  │
+│  Autentisering, auktorisering, validering    │
 └───────────────────────┬───────────────────────┘
                         │
 ┌───────────────────────▼───────────────────────┐
-│                  Persistence                   │
-│       Jobs, clients, users, results, audit   │
+│                 Beständighet                   │
+│    Jobb, klienter, användare, resultat, granskning  │
 └───────────────────────┬───────────────────────┘
                         │
 ┌───────────────────────▼───────────────────────┐
 │                    Agent                      │
-│      Local execution and system reporting     │
+│     Lokal körning och systemrapportering      │
 └───────────────────────┬───────────────────────┘
                         │
 ┌───────────────────────▼───────────────────────┐
-│              Native Linux Tools               │
-│              APT / dpkg / pacman             │
+│            Ursprungliga Linux-verktyg         │
+│            APT / dpkg / pacman                │
 └───────────────────────────────────────────────┘
 ```
 
-Each layer has a specific responsibility.
+Varje lager har ett specifikt ansvar.
 
-The UI provides interaction.
+Gränssnittet tillhandahåller interaktion.
 
-The API enforces policy.
+API:t framtvingar policy.
 
-SQLite provides persistent state.
+SQLite tillhandahåller beständigt tillstånd.
 
-The agent performs controlled client-side execution.
+Agenten utför kontrollerad körning på klientsidan.
 
-The native package manager performs the actual system change.
+Den ursprungliga pakethanteraren utför den faktiska systemförändringen.
 
 ---
 
-## Final Principle
+## Slutlig princip
 
-LUMS is built around one central principle:
+LUMS är byggt kring en central princip:
 
-> **Observe the system. Control the change. Record the result.**
+> **Observera systemet. Kontrollera förändringen. Registrera resultatet.**
 
-That principle applies to the software architecture, update execution, security model, recovery mechanisms, and documentation.
-
-**Linux-uppdateringshantering utan brus.**
+Den principen gäller för programvaruarkitekturen, uppdateringskörning, säkerhetsmål,
+återhämtningsmekanismer och dokumentation.
