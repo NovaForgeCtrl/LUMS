@@ -4,8 +4,8 @@
 
 The authenticated `/infrastructure` page brings registered LUMS clients and
 manually maintained infrastructure into one dependency view. It is an
-inventory and relationship map, not an automatic network-discovery or
-configuration-management system.
+inventory and relationship map, not an automatic network discovery or
+configuration management system.
 
 ## Data sources and ownership
 
@@ -43,7 +43,7 @@ directional edge. A **shared dependency** is a node that at least two other
 nodes point to using `depends on`. This is a useful review signal for a
 potential central failure point, not a complete availability or impact
 analysis. The map does not account for redundancy, failover, capacity,
-network segmentation or unrecorded dependencies.
+network segmentation, or unrecorded dependencies.
 
 Use the inventory and relationship tables for the exact hostname, IP address,
 role, location and relationship details. The topology uses the currently

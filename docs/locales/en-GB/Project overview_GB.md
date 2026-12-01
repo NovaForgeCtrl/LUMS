@@ -1411,7 +1411,7 @@ Sensitive runtime credentials are kept outside the application source tree.
 
 The production secret is mounted into the container as a read-only secret file.
 
-Repository and Docker build context rules prevent common backup, secret, database, and certificate artifacts from unintentionally entering the image build context.
+Repository and Docker build context rules prevent common backup, secret, database, and certificate artefacts from unintentionally entering the image build context.
 
 ### Dependency and Build Security
 
@@ -1454,13 +1454,11 @@ The LUMS security review has covered the following areas:
 * HTTP/transport security
 * filesystem/runtime permissions
 * network exposure
-* repository artifact hygiene
+* repository artefact hygiene
 
 The remaining documentation review is handled separately as part of the final release-readiness process.
 
 ---
-
-* repository artefact hygiene
 
 Keeping documentation aligned with the implementation is ongoing maintenance, not a separate release gate.
 
@@ -1626,7 +1624,7 @@ The client performs local package operations and reports the results to the serv
 
 ## Project Structure
 
-The repository is organized into separate server, client, frontend, and test components.
+The repository is organised into separate server, client, frontend, and test components.
 
 A simplified structure is:
 

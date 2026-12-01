@@ -4,61 +4,37 @@
 
 ## Introducción
 
-LUMS gestiona centralmente las actualizaciones de Linux. A server displays clients, installed
-software, and available updates. An agent on each managed Linux system performs
-approved package actions using that system's package manager. LUMS does not
-replace APT on Debian/Ubuntu or pacman on Arch Linux.
+LUMS gestiona centralmente las actualizaciones de Linux. Un servidor muestra clientes, software instalado y actualizaciones disponibles. Un agente en cada sistema Linux gestionado realiza acciones de paquetes aprobadas utilizando el gestor de paquetes de ese sistema. LUMS no reemplaza APT en Debian/Ubuntu ni pacman en Arch Linux.
 
-**Only using an existing LUMS installation?** Open the address provided by
-your administrator and sign in with your own account. If a feature is missing,
-your account may not have permission to use it. Ask your administrator for
-help; do not share accounts or use a client token as a web password.
+**¿Solo usa una instalación existente de LUMS?** Abra la dirección proporcionada por su administrador e inicie sesión con su propia cuenta. Si falta una función, su cuenta puede no tener permiso para usarla. Pida ayuda a su administrador; no comparta cuentas ni use un token de cliente como contraseña web.
 
-**Installing or operating LUMS?** Start with the
-[installation guide](install.md), then read the
-[administration guide](administration.md). If something goes wrong, use the
-[troubleshooting guide](troubleshooting.md). These detailed technical guides
-are maintained in English; translated guides are listed in
-[`docs/README.md`](docs/README.md). Translation coverage can vary, so use the
-English source when a localized procedure is incomplete or differs.
-**¿Instala u opera LUMS?** Comience con la [guía de instalación](<Instalación y actualizaciones.md>), luego lea la [guía de administración](<Administración y copias de seguridad.md>). Si algo sale mal, use la [guía de solución de problemas](<Solución de problemas.md>). También hay guías traducidas; su cobertura puede diferir de los originales técnicos en inglés. El [índice de documentación](../../README.md) muestra las versiones disponibles.
+**¿Instala u opera LUMS?** Comience con la [guía de instalación](Instalación%20y%20actualizaciones.md), luego lea la [guía de administración](Administración%20y%20copias%20de%20seguridad.md). Si algo sale mal, use la [guía de solución de problemas](Solución%20de%20problemas.md). Estas guías técnicas detalladas se mantienen en inglés; las guías traducidas se encuentran en [`docs/README.md`](../../README.md). La cobertura de traducción puede variar, así que use la fuente en inglés cuando un procedimiento localizado esté incompleto o sea diferente.
 
-A test run or a successfully built Docker image is **not** a production
-installation. A production deployment also needs HTTPS, a protected application
-secret, persistent data, verified backups, and a hardened container. Do not
-copy production commands until you have checked their placeholders and storage
-paths against your own installation.
+Una ejecución de prueba o una imagen Docker construida correctamente **no** es una instalación de producción. Un despliegue de producción también necesita HTTPS, un secreto de aplicación protegido, datos persistentes, copias de seguridad verificadas y un contenedor endurecido. No copie comandos de producción hasta que haya verificado sus marcadores de posición y rutas de almacenamiento contra su propia instalación.
 
-### Web interface languages
+### Idiomas de la interfaz web
 
-The web interface offers German, English (US and UK), French, Spanish,
-Simplified Chinese, Japanese, Polish, Swedish, Norwegian Bokmål, and Finnish.
-Choose a language from the upper-right corner of the login page. If you do not
-choose one, LUMS tries to use the browser language; after sign-in, a language
-saved to your account takes precedence. Some technical or dynamic text may
-remain in its original language when a translation is not available. Markdown
-guides are separate from the web interface and are not translated
-automatically.
+La interfaz web ofrece alemán, inglés (estadounidense y británico), francés, español, chino simplificado, japonés, polaco, sueco, noruego bokmål y finlandés. Elija un idioma en la esquina superior derecha de la página de inicio de sesión. Si no elige uno, LUMS intenta usar el idioma del navegador; después de iniciar sesión, se prioriza un idioma guardado en su cuenta. Es posible que algunos textos técnicos o dinámicos permanezcan en su idioma original cuando no haya traducción disponible. Las guías Markdown están separadas de la interfaz web y no se traducen automáticamente.
 
 ---
 
-LUMS is a Linux update management server designed to provide controlled, auditable, and secure software and update management for Linux clients.
+LUMS es una plataforma centralizada de gestión de actualizaciones de Linux diseñada para proporcionar una gestión de software y actualizaciones controlada, auditable y segura para clientes Linux.
 
-Instead of relying on uncontrolled client-side update activity, LUMS provides a central management layer for software inventory, update detection, package operations, update jobs, execution monitoring, and result reporting.
+En lugar de depender de la actividad de actualización incontrolada del lado del cliente, LUMS proporciona una capa de gestión centralizada para el inventario de software, la detección de actualizaciones, las operaciones de paquetes, los trabajos de actualización, la supervisión de la ejecución y el informe de resultados.
 
-LUMS is designed for environments where updates should be **visible, controlled, traceable, and recoverable**.
+LUMS está diseñado para entornos donde las actualizaciones deben ser **visibles, controladas, rastreables y recuperables**.
 
 ---
 
 ¿Qué es LUMS?
 
-LUMS (**Linux Update Management Server**) consists of a central server and lightweight Linux clients.
+LUMS (**Linux Update Management Server** - Servidor de Gestión de Actualizaciones de Linux) consta de un servidor central y clientes Linux ligeros.
 
-The server provides the management interface, API, authentication, authorization, job management, audit logging, and persistent state.
+El servidor proporciona la interfaz de gestión, API, autenticación, autorización, gestión de trabajos, registro de auditoría y estado persistente.
 
-The client-side agent performs local package-manager operations and reports the results back to the server.
+El agente del lado del cliente realiza operaciones locales del gestor de paquetes e informa los resultados al servidor.
 
-The basic architecture is:
+La arquitectura básica es:
 
 ```text
                     ┌──────────────────────┐
@@ -95,26 +71,26 @@ The basic architecture is:
 
 ¿Por qué LUMS?
 
-Linux systems already provide excellent package-management tools.
+Los sistemas Linux ya proporcionan excelentes herramientas de gestión de paquetes.
 
-LUMS does not attempt to replace them.
+LUMS no intenta reemplazarlas.
 
-Instead, LUMS provides a management layer around those tools so that administrators can centrally answer questions such as:
+En su lugar, LUMS proporciona una capa de gestión alrededor de esas herramientas para que los administradores puedan responder centralmente a preguntas como:
 
-* Which clients exist?
-* Which software is installed?
-* Which updates are available?
-* Which packages should be installed or removed?
-* Which update jobs are running?
-* What happened during an update?
-* Did the client successfully report the result?
-* Was a reboot required?
-* Can an interrupted job recover safely?
-* Who initiated an administrative action?
+* ¿Qué clientes existen?
+* ¿Qué software está instalado?
+* ¿Qué actualizaciones están disponibles?
+* ¿Qué paquetes deben instalarse o eliminarse?
+* ¿Qué trabajos de actualización se están ejecutando?
+* ¿Qué pasó durante una actualización?
+* ¿El cliente informó correctamente del resultado?
+* ¿Se requería un reinicio?
+* ¿Puede un trabajo interrumpido recuperarse de forma segura?
+* ¿Quién inició una acción administrativa?
 
-The goal is not to hide the underlying Linux package manager.
+El objetivo no es ocultar el gestor de paquetes Linux subyacente.
 
-The goal is to make its operation **manageable and auditable**.
+El objetivo es hacer que su operación sea **manejable y auditable**.
 
 ---
 
@@ -122,202 +98,202 @@ The goal is to make its operation **manageable and auditable**.
 
 ### Gestión de clientes
 
-LUMS maintains registered Linux clients and their authentication state.
+LUMS mantiene clientes Linux registrados y su estado de autenticación.
 
-Each client receives an individual authentication token.
+Cada cliente recibe un token de autenticación individual.
 
-Client tokens are not stored as plaintext credentials. The server stores a SHA-256 digest and validates incoming client authentication against that digest.
+Los tokens de cliente no se almacenan como credenciales de texto plano. El servidor almacena un hash SHA-256 y valida la autenticación del cliente entrante en comparación con ese hash.
 
-Administrators can:
+Los administradores pueden:
 
-* register clients
-* disable clients
-* rotate client tokens
-* inspect client status
-* monitor client reporting
-* view client telemetry (CPU, memory, network when telemetry is enabled)
-
----
-
-### Software Inventory
-
-Clients report their installed software to the LUMS server.
-
-The server stores the inventory and exposes it through the management interface.
-
-The installed-software view is intentionally separate from package-management search.
-
-This allows administrators and read-only users to inspect installed software without automatically exposing package-management operations.
+* registrar clientes
+* deshabilitar clientes
+* rotar tokens de cliente
+* inspeccionar el estado del cliente
+* supervisar los informes de clientes
+* ver la telemetría del cliente (CPU, memoria, red cuando la telemetría está habilitada)
 
 ---
 
-### Fleet Telemetry and Health Dashboard
+### Inventario de software
 
-The optional telemetry system monitors CPU utilization, memory utilization, and network traffic across the fleet.
+Los clientes informan su software instalado al servidor LUMS.
 
-The `/health` dashboard provides:
+El servidor almacena el inventario y lo expone a través de la interfaz de gestión.
 
-* Real-time client status (online, unknown, offline)
-* CPU and memory utilization charts (line, area, or current-value gauges)
-* Network traffic monitoring (receive/transmit bytes per second)
-* 1-hour, 24-hour, and 7-day historical views
-* Client filtering (by status, stale telemetry, high load)
-* Searchable client list with sortable columns
-* Automatic data refresh every 5 seconds
-* Latest backup status
+La vista de software instalado está deliberadamente separada de la búsqueda de gestión de paquetes.
 
-Telemetry data is retained for 7 days. Telemetry submission occurs approximately every 5 seconds when the agent's systemd timer is enabled and the client can reach the server.
+Esto permite a los administradores y usuarios de solo lectura inspeccionar el software instalado sin exponer automáticamente las operaciones de gestión de paquetes.
 
 ---
 
-### Theme System
+### Telemetría de flota y panel de estado
 
-LUMS includes an optional theme system providing six visual themes:
+El sistema de telemetría opcional supervisa la utilización de CPU, memoria y tráfico de red en toda la flota.
 
-* **standard** - default LUMS interface
-* **LUMSStadium** - alternative corporate theme
-* **golf** - calming aesthetic
-* **nerd** - developer-focused theme
-* **geek** - technical theme
-* **admin** - administrator-specific theme
+El panel `/health` proporciona:
 
-Themes are visual presentation only and do not modify authentication, authorization, update execution, or security controls. Theme preference is stored in browser local storage and persists across sessions.
+* Estado de cliente en tiempo real (en línea, desconocido, sin conexión)
+* Gráficos de utilización de CPU y memoria (línea, área o indicadores de valor actual)
+* Supervisión de tráfico de red (bytes recibidos/transmitidos por segundo)
+* Vistas históricas de 1 hora, 24 horas y 7 días
+* Filtrado de clientes (por estado, telemetría obsoleta, carga alta)
+* Lista de clientes con búsqueda y columnas ordenables
+* Actualización automática de datos cada 5 segundos
+* Estado de la copia de seguridad más reciente
 
----
-
-### Update Inventory
-
-Clients periodically determine whether package updates are available.
-
-The server stores the reported update information and makes it available to authorized users.
-
-Update information can be used as the basis for controlled update jobs.
+Los datos de telemetría se conservan durante 7 días. El envío de telemetría ocurre aproximadamente cada 5 segundos cuando el temporizador systemd del agente está habilitado y el cliente puede alcanzar el servidor.
 
 ---
 
-### Package Management
+### Sistema de temas
 
-LUMS provides package-management operations through the client agent.
+LUMS incluye un sistema de temas opcional que proporciona seis temas visuales:
 
-Supported package operations include:
+* **standard** - interfaz LUMS predeterminada
+* **LUMSStadium** - tema corporativo alternativo
+* **golf** - estética tranquilizadora
+* **nerd** - tema enfocado a desarrolladores
+* **geek** - tema técnico
+* **admin** - tema específico para administradores
+
+Los temas son solo presentación visual y no modifican la autenticación, autorización, ejecución de actualizaciones ni controles de seguridad. Las preferencias de tema se almacenan en el almacenamiento local del navegador y persisten entre sesiones.
+
+---
+
+### Inventario de actualizaciones
+
+Los clientes determinen periódicamente si están disponibles actualizaciones de paquetes.
+
+El servidor almacena la información de actualización reportada y la pone a disposición de los usuarios autorizados.
+
+La información de actualización se puede utilizar como base para trabajos de actualización controlados.
+
+---
+
+### Gestión de paquetes
+
+LUMS proporciona operaciones de gestión de paquetes a través del agente del cliente.
+
+Las operaciones de gestión de paquetes admitidas incluyen:
 
 * `INSTALL_PACKAGE`
 * `REMOVE_PACKAGE`
 * `UPDATE_PACKAGE`
 * `UPDATE_SYSTEM`
 
-The package-management layer abstracts the underlying package manager.
+La capa de gestión de paquetes abstrae el gestor de paquetes subyacente.
 
-Current supported package-manager families are:
+Las familias de gestores de paquetes actualmente admitidas son:
 
 * **Debian / Ubuntu:** APT / dpkg
 * **Arch Linux:** pacman
 
-Package search is also available through LUMS.
+La búsqueda de paquetes también está disponible a través de LUMS.
 
-Search requests are sent to the target client, executed using the local package manager, and returned to the server for display.
+Las solicitudes de búsqueda se envían al cliente de destino, se ejecutan utilizando el gestor de paquetes local y se devuelven al servidor para mostrarlas.
 
 ---
 
-### Update Jobs
+### Trabajos de actualización
 
-Update operations are represented as persistent jobs.
+Las operaciones de actualización se representan como trabajos persistentes.
 
-A job can contain one or more package operations and maintains a server-side execution state.
+Un trabajo puede contener una o más operaciones de paquetes y mantiene un estado de ejecución del lado del servidor.
 
-The general lifecycle is:
+El ciclo de vida general es:
 
 ```text
-PENDING
+PENDIENTE
    │
    ▼
-RUNNING
+EJECUTANDO
    │
-   ├──────────────► SUCCESS
+   ├──────────────► ÉXITO
    │
-   └──────────────► FAILED
+   └──────────────► FALLIDO
 ```
 
-Package-level results are tracked independently so that interrupted jobs can be recovered without unnecessarily repeating operations that already completed successfully.
+Los resultados a nivel de paquete se rastrean de forma independiente para que los trabajos interrumpidos puedan recuperarse sin repetir innecesariamente las operaciones que ya se completaron correctamente.
 
 ---
 
-### Controlled Execution
+### Ejecución controlada
 
-LUMS does not execute arbitrary shell commands supplied by the web interface.
+LUMS no ejecuta comandos shell arbitrarios suministrados por la interfaz web.
 
-The server creates structured jobs using validated actions and package names.
+El servidor crea trabajos estructurados usando acciones validadas y nombres de paquetes.
 
-The client agent maps those actions to the appropriate local package-manager operation.
+El agente del cliente asigna esas acciones a la operación del gestor de paquetes local apropiada.
 
-This creates a deliberate boundary between:
+Esto crea un límite deliberado entre:
 
 ```text
-Web UI
+Interfaz web
    ↓
 API
    ↓
-Validated Job
+Trabajo validado
    ↓
-Agent
+Agente
    ↓
-Package Manager
+Gestor de paquetes
 ```
 
 ---
 
-### Idle-Aware Execution
+### Ejecución consciente de inactividad
 
-LUMS can defer update execution while a client is considered active.
+LUMS puede diferir la ejecución de actualización mientras un cliente se considera activo.
 
-The current idle threshold is **300 seconds**.
+El umbral de inactividad actual es **300 segundos**.
 
-Where supported, the agent uses the local system's session/idle information through `loginctl`.
+Cuando se admite, el agente utiliza la información de sesión/inactividad del sistema local a través de `loginctl`.
 
-If idle detection is unavailable, LUMS does not pretend that the client is idle.
+Si la detección de inactividad no está disponible, LUMS no simula que el cliente esté inactivo.
 
-This distinction is important because **unknown idle state is not the same as confirmed idle state**.
-
----
-
-### Job Recovery
-
-Update jobs are designed to survive interruptions.
-
-The server maintains persistent job and package-item state.
-
-During recovery, already successful package items are not unnecessarily executed again.
-
-This provides a checkpoint-like execution model for multi-package operations.
-
-The goal is:
-
-> **Recover the job, not blindly restart the entire job.**
+Esta distinción es importante porque **el estado de inactividad desconocido no es lo mismo que el estado de inactividad confirmado**.
 
 ---
 
-### Reboot Detection
+### Recuperación de trabajos
 
-Some package operations can require a system reboot.
+Los trabajos de actualización están diseñados para sobrevivir a interrupciones.
 
-LUMS therefore treats reboot detection as part of update-result handling rather than assuming that a successful package-manager exit always means that the system is fully operational.
+El servidor mantiene un estado de trabajo y artículos de paquete persistente.
 
-The client reports the detected reboot requirement back to the server.
+Durante la recuperación, los artículos de paquete ya exitosos no se ejecutan innecesariamente de nuevo.
+
+Esto proporciona un modelo de ejecución similar a un punto de control para operaciones de múltiples paquetes.
+
+El objetivo es:
+
+> **Recuperar el trabajo, no reiniciar ciegamente todo el trabajo.**
 
 ---
 
-### Client Authentication
+### Detección de reinicio
 
-Client communication is authenticated using per-client tokens.
+Algunas operaciones de paquetes pueden requerir un reinicio del sistema.
 
-Tokens are:
+LUMS, por lo tanto, trata la detección de reinicio como parte del manejo de resultados de actualización en lugar de asumir que una salida exitosa del gestor de paquetes siempre significa que el sistema está completamente operativo.
 
-* individually assigned
-* rotatable
-* stored server-side only as SHA-256 digests
-* validated before accepting client reports
+El cliente informa del requisito de reinicio detectado de nuevo al servidor.
 
-Token rotation allows an administrator to invalidate a previously issued client credential without recreating the client.
+---
+
+### Autenticación del cliente
+
+La comunicación del cliente se autentica usando tokens por cliente.
+
+Los tokens son:
+
+* asignados individualmente
+* rotables
+* almacenados solo del lado del servidor como digests SHA-256
+* validados antes de aceptar informes de clientes
+
+La rotación de tokens permite a un administrador invalidar una credencial de cliente emitida anteriormente sin recrear el cliente.
 
 ---
 

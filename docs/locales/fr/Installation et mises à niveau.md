@@ -254,29 +254,29 @@ L'agent communique avec le serveur LUMS via HTTPS et un token Bearer spécifique
 
 ---
 
-## 3.4 Execution Watcher
+## 3.4 Moniteur d'exécution
 
-Le watcher d'exécution est responsable de l'exécution contrôlée des jobs de mise à jour.
+Le moniteur d'exécution est responsable de l'exécution contrôlée des jobs de mise à jour.
 
-La version actuelle du Watcher est :
+La version actuelle du Moniteur est :
 
 ```text
 1.2.1
 ```
 
-Le Watcher gère :
+Le Moniteur gère :
 
 ```text
-Pending-job detection
-Idle-state checks
-Atomic job claiming
-Update execution
-Checkpoint handling
-Interrupted-job recovery
-Result processing
+Détection de jobs en attente
+Vérifications de l'état d'inactivité
+Revendication atomique de job
+Exécution des mises à jour
+Gestion des points de contrôle
+Récupération des jobs interrompus
+Traitement des résultats
 ```
 
-Le Watcher est intentionnellement séparé des rapports ordinaires des clients.
+Le Moniteur est intentionnellement séparé des rapports ordinaires des clients.
 
 ---
 

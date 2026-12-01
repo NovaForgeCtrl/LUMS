@@ -57,8 +57,8 @@ jakamista.
 
 ## Yksityiskohtaiset ohjeet
 
-* [Projektin yleiskuvaus](Projektin%20yleiskuvaus.md)
-* [Asennus ja päivitykset](Asennus%20ja%20päivitykset.md)
-* [Ylläpito ja varmuuskopiot](Ylläpito%20ja%20varmuuskopiot.md)
+* [Projektin yleiskuvaus](Projektin yleiskuvaus.md)
+* [Asennus ja päivitykset](Asennus ja päivitykset.md)
+* [Ylläpito ja varmuuskopiot](Ylläpito ja varmuuskopiot.md)
 * [Vianmääritys](Vianmääritys.md)
 * [Tietoturvamalli](Tietoturvamalli.md)

@@ -1,5 +1,4 @@
 ﻿# LUMS Installation Guide
-# LUMS Installation Guide
 
 <!-- LUMS-POSTGRES-STATUS-2026-11-15 -->
 ## PostgreSQL successor: installation status
@@ -82,11 +81,6 @@ separate from the rest of the system. A successful test run exits with code
 environment fails, check that `python3-venv` is installed. If a test fails,
 save the complete error and read the
 [troubleshooting guide](troubleshooting.md); do not delete production data.
-
-For a real installation, continue with the numbered sections and read the
-security and backup instructions first. If LUMS is already running, use the
-upgrade procedure in [`administration.md`](administration.md), not the
-[troubleshooting guide](../../../troubleshooting.md); do not delete production data.
 
 For a real installation, continue with the numbered sections and read the
 security and backup instructions first. If LUMS is already running, use the
@@ -6651,7 +6645,6 @@ A LUMS installation should always remain reproducible, auditable and recoverable
 
 ## Optional CPU and memory telemetry agent
 
-For an overview of telemetry measurements, security, data retention, and troubleshooting, see [telemetry.md](telemetry.md).
 For an overview of telemetry measurements, security, data retention, and troubleshooting, see [telemetry.md](../../../telemetry.md).
 
 The telemetry agent is separate from the existing reporting Agent and Watcher.

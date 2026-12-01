@@ -24,7 +24,7 @@ De primære sikkerhetsmålene er:
 * gjenopprettbare oppdatateringsjobber
 * beskyttede hemmeligheter
 * kontrollert beholderkjøring
-* reviderbäre sikkerhetsfølsomme operasjoner
+* revidérbare sikkerhetsfølsomme operasjoner
 * forutsigbar feilhåndtering
 * sikkerhet regresjonsprøving
 
@@ -84,18 +84,18 @@ for beskyttede operasjoner.
 
 # Rollebasert Tilgangskontroll
 
-LUMS currently supports three web-user roles:
+LUMS støtter for tiden tre webbrukerroller:
 
 * `administrator`
-* `operatør`
-* `seer`
+* `operator`
+* `viewer`
 
-Role templates are stored in `users.role`; individual permissions are stored
-server-side in `user_permissions`.
+Rollemalene lagres i `users.role`; individuelle tillatelser lagres serverside
+i `user_permissions`.
 
-The server loads the effective permissions for each authenticated account.
-Client-side permission information controls presentation only and never
-replaces server-side authorization.
+Serveren laster de effektive tillatelsene for hver autentisert konto.
+Tillatelsesopplysninger på klientsiden styrer bare presentasjonen og erstatter
+aldri serversideautilisasjonen.
 
 ## Administrator
 

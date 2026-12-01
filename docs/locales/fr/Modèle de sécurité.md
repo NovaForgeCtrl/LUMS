@@ -93,168 +93,168 @@ LUMS currently supports three web-user roles:
 Role templates are stored in `users.role`; individual permissions are stored
 server-side in `user_permissions`.
 
-The server loads the effective permissions for each authenticated account.
-Client-side permission information controls presentation only and never
-replaces server-side authorization.
+Le serveur charge les permissions effectives pour chaque compte authentifié.
+Les informations de permissions côté client ne contrôlent que la présentation et ne
+remplacent jamais l'autorisation côté serveur.
 
-## Administrator
+## Administrateur
 
-Administrators have full administrative and operational access.
+Les administrateurs ont un accès administratif et opérationnel complet.
 
-They can:
+Ils peuvent :
 
-* view clients
-* create clients
-* disable clients
-* rotate client tokens
-* view installed packages and available updates
+* afficher les clients
+* créer des clients
+* désactiver les clients
+* effectuer la rotation des jetons client
+* afficher les paquets installés et les mises à jour disponibles
 * create update jobs
 * execute supported update operations
 * view update-job history
 * use package management
-* use system-maintenance functions
-* manage users
-* manage user roles
-* access administrative functions
+* utiliser les fonctions de maintenance du système
+* gérer les utilisateurs
+* gérer les rôles des utilisateurs
+* accéder aux fonctions administratives
 
-## Operator
+## Opérateur
 
-Operators can perform operational update-management tasks.
+Les opérateurs peuvent effectuer des tâches de gestion des mises à jour opérationnelles.
 
-They can:
+Ils peuvent :
 
-* view clients
-* view installed packages and available updates
-* create update jobs
-* execute supported update operations
-* view update-job history
-* use package management
-* use system-maintenance functions
+* afficher les clients
+* afficher les paquets installés et les mises à jour disponibles
+* créer des jobs de mise à jour
+* exécuter les opérations de mise à jour supportées
+* afficher l'historique des jobs de mise à jour
+* utiliser la gestion des paquets
+* utiliser les fonctions de maintenance du système
 
-Operators cannot:
+Les opérateurs ne peuvent pas :
 
-* manage users
-* change user roles
-* create clients
-* disable clients
-* rotate client tokens
+* gérer les utilisateurs
+* modifier les rôles des utilisateurs
+* créer des clients
+* désactiver des clients
+* faire pivoter les jetons des clients
 
-## Viewer
+## Spectateur
 
-Viewers have restricted read-only access.
+Les spectateurs ont un accès restreint en lecture seule.
 
-They can:
+Ils peuvent :
 
-* view clients
-* view installed software
+* afficher les clients
+* afficher les logiciels installés
 
-The following management areas are hidden from Viewer accounts:
+Les domaines de gestion suivants sont cachés pour les comptes de spectateurs :
 
-* Updates
-* Update Jobs
-* Update History
-* Package Management
-* System Maintenance
+* Mises à jour
+* Jobs de mise à jour
+* Historique des mises à jour
+* Gestion des paquets
+* Maintenance du système
 
-Viewer accounts cannot perform state-changing update-management operations.
+Les comptes de spectateurs ne peuvent pas effectuer les opérations de gestion des mises à jour qui modifient l'état.
 
-The server independently enforces these restrictions through authentication
-and per-user permission checks.
+Le serveur applique indépendamment ces restrictions via l'authentification
+et les vérifications des permissions par utilisateur.
 
 ---
 
-# Authentification du Client
+# Authentification du client
 
-Every managed LUMS client uses an individual Bearer token.
+Chaque client LUMS géré utilise un jeton Bearer individuel.
 
-The authentication mechanism follows the model:
+Le mécanisme d'authentification suit le modèle :
 
 `Authorization: Bearer <CLIENT_TOKEN>`
 
-The server does not store client tokens as plaintext values.
+Le serveur ne stocke pas les jetons des clients en tant que valeurs en clair.
 
-Instead, LUMS stores a SHA-256 hexadecimal digest of the client token.
+Au lieu de cela, LUMS stocke un digest hexadécimal SHA-256 du jeton client.
 
-The authentication flow is:
+Le flux d'authentification est :
 
-Client Token → SHA-256 → Token Digest → SQLite
+Jeton client → SHA-256 → Digest du jeton → SQLite
 
-Client authentication verifies the authenticated token against the registered client and additionally checks the relevant client state.
+L'authentification du client vérifie le jeton authentifié par rapport au client enregistré et vérifie également l'état du client approprié.
 
-The security model does not use a source IP address as the sole proof of client identity.
+Le modèle de sécurité n'utilise pas une adresse IP source comme seule preuve d'identité du client.
 
-This allows LUMS to operate in:
+Cela permet à LUMS de fonctionner dans :
 
-* private laboratory networks
-* isolated infrastructure
-* NAT-based networks
-* offline environments
-* networks where client addresses may change
+* des réseaux de laboratoires privés
+* une infrastructure isolée
+* des réseaux basés sur NAT
+* des environnements hors ligne
+* des réseaux où les adresses des clients peuvent changer
 
-Client tokens can be rotated by authorized administrateurs.
+Les jetons des clients peuvent être renouvelés par les administrateurs autorisés.
 
-A token rotation generates a replacement token, stores only its digest, invalidates the previous token, records the administrative action in the audit log, and presents the replacement token once.
+Une rotation de jeton génère un jeton de remplacement, ne stocke que son digest, invalide le jeton précédent, enregistre l'action administrative dans le journal d'audit et présente le jeton de remplacement une seule fois.
 
-Plaintext client-token values are not written to audit records.
+Les valeurs de jeton client en clair ne sont pas écrites dans les enregistrements d'audit.
 
 ---
 
 # Sécurité de la Télémétrie
 
-Telemetry data (CPU, memory, network metrics) is subject to the same authentication and authorization model as other client-side components.
+Les données de télémétrie (CPU, mémoire, métriques réseau) sont soumises au même modèle d'authentification et d'autorisation que d'autres composants côté client.
 
-## Telemetry Submission
+## Soumission de télémétrie
 
-Telemetry samples are submitted via `POST /api/telemetry` and require:
+Les échantillons de télémétrie sont soumis via `POST /api/telemetry` et nécessitent :
 
-* Client authentication using the same client token as update reporting
-* HTTPS for remote connections (plain HTTP only for `127.0.0.1`, `localhost`, `::1`)
-* Optional CA certificate verification for custom certificate authorities
+* Authentification du client en utilisant le même jeton client que les rapports de mise à jour
+* HTTPS pour les connexions distantes (HTTP simple uniquement pour `127.0.0.1`, `localhost`, `::1`)
+* Vérification optionnelle du certificat CA pour les autorités de certificats personnalisées
 
-The telemetry endpoint validates:
+Le point de terminaison de télémétrie valide :
 
-* Client token authentication against the stored SHA-256 digest
-* Payload structure and field types
-* Numeric ranges (CPU and memory 0-100%, bytes non-negative)
-* Sample freshness (rejects samples with excessively old or future timestamps)
+* Authentification du jeton client par rapport au condensé SHA-256 stocké
+* Structure de la charge utile et types de champs
+* Plages numériques (CPU et mémoire 0-100%, octets non négatifs)
+* Fraîcheur des échantillons (rejette les échantillons avec des horodatages excessivement anciens ou futurs)
 
-Invalid payloads are rejected with appropriate HTTP status codes.
+Les charges utiles invalides sont rejetées avec les codes de statut HTTP appropriés.
 
-The client token is not included in the JSON payload and is not logged in agent output.
+Le jeton client n'est pas inclus dans la charge utile JSON et n'est pas enregistré dans la sortie de l'agent.
 
-## Telemetry Access Control
+## Contrôle d'accès à la télémétrie
 
-Telemetry history and fleet overview queries require the `clients.view` permission.
+Les requêtes d'historique de télémétrie et d'aperçu de flotte nécessitent la permission `clients.view`.
 
-The following endpoints require authentication:
+Les points de terminaison suivants nécessitent une authentification :
 
-* `GET /api/telemetry/history/<client_id>?hours=1-168` - client history
-* `GET /api/telemetry/overview` - fleet summary
+* `GET /api/telemetry/history/<client_id>?hours=1-168` - historique du client
+* `GET /api/telemetry/overview` - résumé de la flotte
 
-Unauthenticated or unauthorized requests are rejected.
+Les demandes non authentifiées ou non autorisées sont rejetées.
 
-## Telemetry Data Classification
+## Classification des données de télémétrie
 
-Telemetry contains system resource metrics only:
+La télémétrie contient uniquement les métriques de ressources système :
 
-* CPU utilization percentage
-* Memory utilization percentage and bytes
-* Network byte counters (cumulative, no payload data)
+* Pourcentage d'utilisation du CPU
+* Pourcentage d'utilisation de la mémoire et octets
+* Compteurs d'octets réseau (cumulatif, pas de données de charge utile)
 
-Telemetry does **not** contain:
+La télémétrie ne contient **pas** :
 
-* Package-management operations
-* Command output or logs
-* User activity
-* File contents
-* Network packet data
-* Private configuration values
+* Opérations de gestion des paquets
+* Résultat de commande ou journaux
+* Activité utilisateur
+* Contenu des fichiers
+* Données de paquets réseau
+* Valeurs de configuration privées
 
-This data classification limits telemetry to resource-utilization metrics appropriate for operational monitoring.
+Cette classification des données limite la télémétrie aux métriques d'utilisation des ressources appropriées pour la surveillance opérationnelle.
 
-## Data Storage and Retention
+## Stockage et conservation des données
 
-Telemetry samples are stored in the `telemetry_samples` table with the following schema:
+Les échantillons de télémétrie sont stockés dans la table `telemetry_samples` avec le schéma suivant :
 
 ```sql
 CREATE TABLE telemetry_samples (
@@ -271,11 +271,11 @@ CREATE TABLE telemetry_samples (
 )
 ```
 
-Data older than 7 days is automatically removed during the processing of new telemetry submissions.
+Les données antérieures à 7 jours sont automatiquement supprimées lors du traitement des nouvelles soumissions de télémétrie.
 
-Telemetry data is subject to the same backup and encryption considerations as the rest of the LUMS database.
+Les données de télémétrie sont soumises aux mêmes considérations de sauvegarde et de chiffrement que le reste de la base de données LUMS.
 
-Backups are not encrypted by LUMS; use host-level encryption or separate backup encryption where required.
+Les sauvegardes ne sont pas chiffrées par LUMS ; utilisez le chiffrement au niveau de l'hôte ou le chiffrement de sauvegarde séparé le cas échéant.
 
 ---
 
@@ -287,157 +287,136 @@ Chaque domaine d'audit est examiné par rapport à l'implémentation réelle, su
 
 Domaines d'audit actuels :
 
-| Audit | Area                                   | Status                    |
+| Audit | Domaine                                   | Statut                    |
 | ----- | -------------------------------------- | ------------------------- |
-| #01   | SQLite Foreign Keys                    | PASS                      |
-| #02   | SQLite Runtime Configuration           | PASS                      |
-| #03   | Update Timeout Handling                | PASS                      |
-| #04   | Login Rate Limiting                    | PASS                      |
-| #05   | API Input Validation                   | PASS                      |
-| #06   | Session Revocation                     | PASS                      |
-| #07   | Client Token Rotation                  | PASS                      |
-| #08   | IP Address Handling / Offline Networks | PASS                      |
-| #09   | Job Recovery / Checkpointing           | PASS                      |
-| #10   | APT Robustness                         | PASS                      |
-| #11   | Arch Reboot Detection                  | PASS                      |
-| #12   | Unit Tests / API Result Validation     | PASS                      |
-| #13   | Simulation Tests                       | PASS                      |
-| #14   | Continuous Integration                 | PASS                      |
-| #15   | Application / Audit Logging            | PASS                      |
-| #16   | Versioning / Releases                  | REVIEWED — OPEN BY DESIGN |
-| #17   | Contrôle d'Accès Basé sur les Rôles              | PASS                      |
-| #18   | Documentation Review                   | IN PROGRESS               |
+| #01   | Clés étrangères SQLite                    | RÉUSSI                      |
+| #02   | Configuration d'exécution SQLite           | RÉUSSI                      |
+| #03   | Gestion des délais de mise à jour                | RÉUSSI                      |
+| #04   | Limitation du taux de connexion                    | RÉUSSI                      |
+| #05   | Validation des entrées de l'API                   | RÉUSSI                      |
+| #06   | Révocation de session                     | RÉUSSI                      |
+| #07   | Rotation des jetons clients                  | RÉUSSI                      |
+| #08   | Gestion des adresses IP / Réseaux hors ligne | RÉUSSI                      |
+| #09   | Récupération de job / Checkpointing           | RÉUSSI                      |
+| #10   | Robustesse APT                         | RÉUSSI                      |
+| #11   | Détection de redémarrage Arch                  | RÉUSSI                      |
+| #12   | Tests unitaires / Validation des résultats de l'API     | RÉUSSI                    |
+| #13   | Tests de simulation                       | RÉUSSI                      |
+| #14   | Intégration continue                 | RÉUSSI                      |
+| #15   | Journalisation applicative / d'audit            | RÉUSSI                      |
+| #16   | Versioning / Releases                  | EXAMINÉ — OUVERT PAR CONCEPTION |
+| #17   | Contrôle d'accès basé sur les rôles              | RÉUSSI                      |
+| #18   | Révision de la documentation                   | EN COURS               |
 
 L'audit #16 est intentionnellement différent des contrôles de sécurité techniques ci-dessus.
 
 LUMS n'a actuellement pas de version stable officielle, pas d'étiquette de version et pas de version GitHub. C'est intentionnel car le projet reste en développement actif.
 
 L'audit #18 reste ouvert jusqu'à ce que l'ensemble complet de la documentation ait été examiné et synchronisé avec l'implémentation actuelle.
-| #01   | Clés étrangères SQLite                 | RÉUSSI                    |
-| #02   | Configuration d'exécution SQLite       | RÉUSSI                    |
-| #03   | Gestion des délais de mise à jour      | RÉUSSI                    |
-| #04   | Limitation du taux de connexion        | RÉUSSI                    |
-| #05   | Validation des entrées de l'API        | RÉUSSI                    |
-| #06   | Révocation de session                  | RÉUSSI                    |
-| #07   | Rotation des tokens clients            | RÉUSSI                    |
-| #08   | Gestion des adresses IP / Réseaux hors ligne | RÉUSSI              |
-| #09   | Récupération de job / Checkpointing    | RÉUSSI                    |
-| #10   | Robustesse APT                         | RÉUSSI                    |
-| #11   | Détection de redémarrage Arch          | RÉUSSI                    |
-| #12   | Tests unitaires / Validation des résultats de l'API | RÉUSSI    |
-| #13   | Tests de simulation                    | RÉUSSI                    |
-| #14   | Intégration continue                   | RÉUSSI                    |
-| #15   | Journalisation applicative / d'audit   | RÉUSSI                    |
-| #16   | Versionnement / Releases               | Vérifier les releases et tags actuels du dépôt |
-| #17   | Contrôle d'accès basé sur les rôles    | RÉUSSI                    |
-
-Ce tableau récapitule le périmètre et les résultats des vérifications antérieures ; il ne constitue ni une certification ni une garantie pour les révisions ultérieures. Relancez les contrôles pertinents sur le code exact à déployer. La disponibilité des releases évolue ; ne déduisez donc pas leur état de ce document, mais consultez la [page Releases](https://github.com/NovaForgeCtrl/LUMS/releases) et les [tags](https://github.com/NovaForgeCtrl/LUMS/tags) du dépôt.
 
 # Audit de Sécurité #01
 
 ## Clés étrangères SQLite
 
-SQLite foreign-key enforcement is enabled for application database connections.
+L'application des clés étrangères SQLite est activée pour les connexions de base de données d'application.
 
-The application explicitly enables:
+L'application active explicitement :
 
 `PRAGMA foreign_keys = ON`
 
-This ensures that referential integrity is enforced for relationships between related database records.
+Cela garantit que l'intégrité référentielle est appliquée pour les relations entre les enregistrements de base de données connexes.
 
-The audit verified:
+L'audit a vérifié :
+* intégrité des clés étrangères
+* comportement du cycle de vie du client
+* comportement de désactivation du client
+* préservation des informations historiques des jobs
+* préservation des informations d'audit
 
-* runtime foreign-key enforcement
-* foreign-key integrity
-* client lifecycle behavior
-* client disable behavior
-* preservation of historical job information
-* preservation of audit information
+L'état du client est géré de manière conservatrice.
 
-Client state is handled conservatively.
+Le cas échéant, les clients sont désactivés plutôt que supprimés d'une manière qui détruirait les informations opérationnelles historiques.
 
-Where appropriate, clients are disabled rather than removed in a way that would destroy historical operational information.
-
-**Status: PASS**
+**Statut : RÉUSSI**
 
 ---
 
 # Audit de Sécurité #02
 
-## SQLite Runtime Configuration
+## Configuration d'exécution SQLite
 
-The production SQLite database was reviewed for its runtime configuration.
+La base de données SQLite de production a été examinée pour sa configuration d'exécution.
 
-The verified production configuration is:
+La configuration de production vérifiée est :
 
-* `journal_mode`: `wal`
-* `busy_timeout`: `5000`
-* `synchronous`: `2`
+* `journal_mode` : `wal`
+* `busy_timeout` : `5000`
+* `synchronous` : `2`
 
-The application explicitly enables:
+L'application active explicitement :
 
 `PRAGMA foreign_keys = ON`
 
-The production database currently uses WAL mode.
+La base de données de production utilise actuellement le mode WAL.
 
-The database configuration was documented based on the actual verified production state rather than the historical development configuration.
+La configuration de la base de données a été documentée en fonction de l'état de production réellement vérifié plutôt que de la configuration de développement historique.
 
-The configured busy timeout reduces immediate database failures when another transaction temporarily holds the database.
+Le délai d'attente configuré réduit les défaillances immédiates de la base de données lorsqu'une autre transaction détient temporairement la base de données.
 
-The application-level foreign-key setting ensures referential integrity for each database connection.
+Le paramètre de clé étrangère au niveau de l'application garantit l'intégrité référentielle pour chaque connexion à la base de données.
 
-The audit included production verification of the active SQLite configuration.
+L'audit comprenait la vérification en production de la configuration SQLite active.
 
-**Status: PASS**
+**Statut : RÉUSSI**
 
 ---
 
 # Audit de Sécurité #03
 
-## Update Timeout and Process Handling
+## Délai d'expiration de la mise à jour et gestion des processus
 
-Update execution is protected against indefinitely blocking package-manager processes.
+L'exécution de la mise à jour est protégée contre les processus du gestionnaire de paquets qui se bloqueraient indéfiniment.
 
-The execution flow is:
+Le flux d'exécution est :
 
-Start process
+Démarrer le processus
 ↓
-Read process output
+Lire la sortie du processus
 ↓
-Monitor timeout
+Surveiller le délai d'expiration
 ↓
-Timeout reached?
+Délai atteint ?
 ↓
-Terminate process
+Terminer le processus
 ↓
-Grace period
+Période de grâce
 ↓
-Process still running?
+Processus toujours en cours d'exécution ?
 ↓
-Kill process if required
+Tuer le processus si nécessaire
 ↓
-Complete job
+Terminer le job
 
-The implementation uses controlled subprocess handling so that silent processes cannot block indefinitely while waiting for output.
+L'implémentation utilise la gestion contrôlée des sous-processus afin que les processus silencieux ne puissent pas se bloquer indéfiniment en attente de sortie.
 
-Timeout handling was tested against:
+La gestion des délais d'expiration a été testée contre :
 
-* silent processes
-* normal process completion
-* timeout conditions
-* processes resistant to normal termination
-* kill fallback
-* integration-level timeout behavior
+* les processus silencieux
+* la terminaison normale du processus
+* les conditions d'expiration du délai
+* les processus résistants à la terminaison normale
+* repli sur la suppression
+* le comportement du délai d'expiration au niveau de l'intégration
 
-The timeout mechanism prevents a package-management operation from remaining indefinitely in an active state.
+Le mécanisme de délai d'expiration empêche une opération de gestion des paquets de rester indéfiniment dans un état actif.
 
-Errors and timeout conditions are returned as controlled job results and are recorded in the job state.
+Les erreurs et les conditions d'expiration du délai sont renvoyées en tant que résultats de job contrôlés et enregistrées dans l'état du job.
 
-The current documented LUMS Agent version is:
+La version actuelle documentée de l'agent LUMS est :
 
 `1.7.0`
 
-**Status: PASS**
+**Statut : RÉUSSI**
 
 ---
 
@@ -445,188 +424,189 @@ The current documented LUMS Agent version is:
 
 ## Login Rate Limiting
 
-Administrative login attempts are rate limited.
+Les tentatives de connexion administrative sont limitées en taux.
 
-The current escalation policy is:
+La politique d'escalade actuelle est :
 
 * 5 failed attempts → 30 seconds
 * 6 failed attempts → 60 seconds
 * 7 failed attempts → 120 seconds
-* 8 or more failed attempts → 300 seconds
+* 8 tentatives ou plus échouées → 300 secondes
 
-The rate-limit state is persisted in SQLite.
+L'état de limitation du taux est persisté dans SQLite.
 
-Concurrent login failures use transactional database locking with:
+Les défaillances de connexion simultanées utilisent le verrouillage transactionnel de la base de données avec :
 
 `BEGIN IMMEDIATE`
 
-This prevents concurrent authentication failures from bypassing the intended rate-limit state through race conditions.
+Cela empêche les défaillances d'authentification simultanées de contourner l'état de limitation du taux prévu par des conditions de course.
 
-A successful authentication clears the applicable failure state.
+Une authentification réussie efface l'état de défaillance applicable.
 
-The audit covered:
+L'audit a couvert :
 
-* isolated rate-limit behavior
-* concurrent authentication failures
-* transaction rollback
-* database-lock handling
-* successful-login reset behavior
-* rate-limit audit events
-* production login behavior
+* comportement de limitation du taux isolé
+* défaillances d'authentification simultanées
+* annulation de la transaction
+* gestion du verrouillage de la base de données
+* comportement de réinitialisation de connexion réussie
+* événements d'audit de limitation du taux
+* comportement de connexion en production
 
-The rate limiter therefore provides a server-side control against repeated authentication attempts rather than relying on client-side behavior.
+Le limitateur de taux fournit donc un contrôle côté serveur contre les tentatives d'authentification répétées plutôt que de dépendre du comportement côté client.
 
-**Status: PASS**
+**Statut : RÉUSSI**
 
 ---
 
-# Audit Status After Part 2
+# État d'audit après la partie 2
 
-The first four security audit areas are complete:
+Les quatre premiers domaines d'audit de sécurité sont complets :
 
-| Audit | Area                              | Status |
+| Audit | Domaine                            | Statut |
 | ----- | --------------------------------- | ------ |
-| #01   | SQLite Foreign Keys               | PASS   |
-| #02   | SQLite Runtime Configuration      | PASS   |
-| #03   | Update Timeout / Process Handling | PASS   |
-| #04   | Login Rate Limiting               | PASS   |
+| #01   | Clés étrangères SQLite             | PASS   |
+| #02   | Configuration d'exécution SQLite   | PASS   |
+| #03   | Délai d'expiration / Gestion des processus | PASS   |
+| #04   | Limitation du taux de connexion    | PASS   |
 
-The following audit areas are documented in the subsequent sections:
+Les domaines d'audit suivants sont documentés dans les sections suivantes :
 
-* #05 API Input Validation
-* #06 Session Revocation
-* #07 Client Token Rotation
-* #08 IP Address Handling / Offline Networks
-* #09 Job Recovery / Checkpointing
-* #10 APT Robustness
-* #11 Arch Reboot Detection
-* #12 Unit Tests / API Result Validation
-* #13 Simulation Tests
-* #14 Continuous Integration
-* #15 Application / Audit Logging
+* #05 Validation des entrées API
+* #06 Révocation de session
+* #07 Rotation du jeton client
+* #08 Gestion des adresses IP / Réseaux hors ligne
+* #09 Récupération des jobs / Points de contrôle
+* #10 Robustesse APT
+* #11 Détection du redémarrage Arch
+* #12 Tests unitaires / Validation des résultats de l'API
+* #13 Tests de simulation
+* #14 Intégration continue
+* #15 Journalisation applicative / d'audit
 * #16 Versioning / Releases
-* #17 Contrôle d'Accès Basé sur les Rôles
+* #17 Contrôle d'accès basé sur les rôles
 
-Audit #18 — Documentation Review — remains open until the complete documentation set has been reviewed and synchronized with the current implementation.
+L'audit #18 — Révision de la documentation — reste ouvert jusqu'à ce que l'ensemble complet de la documentation ait été examiné et synchronisé avec l'implémentation actuelle.
+
 Examinez la documentation au regard de l'implémentation lorsque le code ou le comportement du déploiement change. Elle doit décrire le système réel, et non un état de développement antérieur. Traitez cette revue comme une tâche de maintenance continue, et non comme un état d'audit ponctuel.
 
 # Audit de Sécurité #05
 
-## API Input Validation
+## Validation des entrées API
 
-LUMS validates security-sensitive API input on the server side.
+LUMS valide les entrées API sensibles à la sécurité du côté serveur.
 
-Client-supplied values are not trusted simply because they originate from the authenticated web interface or a registered client.
+Les valeurs fournies par le client ne sont pas automatiquement dignes de confiance simplement parce qu'elles proviennent de l'interface web authentifiée ou d'un client enregistré.
 
-Validation is applied to relevant API parameters, including:
+La validation est appliquée aux paramètres API pertinents, notamment :
 
-* client identifiers
-* package names
-* update-job actions
-* package lists
-* search parameters
-* user-management parameters
-* client-token operations
-* job-result data
+* les identifiants des clients
+* les noms de paquets
+* les actions de jobs de mise à jour
+* les listes de paquets
+* les paramètres de recherche
+* les paramètres de gestion des utilisateurs
+* les opérations de jeton client
+* les données de résultat de jobs
 
-Package names are validated before they are passed to package-management operations.
+Les noms de paquets sont validés avant d'être transmis aux opérations de gestion des paquets.
 
-The update-job API accepts only explicitly supported actions.
+L'API de job de mise à jour n'accepte que des actions explicitement prises en charge.
 
-The currently supported package-related actions are:
+Les actions actuellement supportées liées aux paquets sont :
 
 * `INSTALL_PACKAGE`
 * `REMOVE_PACKAGE`
 * `UPDATE_PACKAGE`
 * `UPDATE_SYSTEM`
 
-Unexpected actions are rejected.
+Les actions inattendues sont rejetées.
 
-Package lists are validated before job creation.
+Les listes de paquets sont validées avant la création du job.
 
-For `UPDATE_PACKAGE`, the requested package must also be present in the client's available-update information.
+Pour `UPDATE_PACKAGE`, le paquet demandé doit également être présent dans les informations de mise à jour disponibles du client.
 
-Database queries use parameterized SQL rather than constructing SQL statements from untrusted input.
+Les requêtes de base de données utilisent du SQL paramétré plutôt que de construire des déclarations SQL à partir d'entrées non fiables.
 
-This prevents user-controlled values from being interpreted as SQL syntax.
+Cela empêche les valeurs contrôlées par l'utilisateur d'être interprétées comme de la syntaxe SQL.
 
-The audit included negative input testing and SQL-injection-oriented test cases.
+L'audit incluait des tests d'entrée négative et des cas de test orientés vers l'injection SQL.
 
-The validation controls were also verified through the automated test suite.
+Les contrôles de validation ont également été vérifiés via la suite de tests automatisés.
 
-**Status: PASS**
+**Statut : RÉUSSI**
 
 ---
 
 # Audit de Sécurité #06
 
-## Session Revocation
+## Révocation de session
 
-LUMS protects authenticated administrative sessions against continued use after logout.
+LUMS protège les sessions administratives authentifiées contre une utilisation continue après la déconnexion.
 
-Session handling includes:
+La gestion des sessions inclut :
 
-* authenticated server-side sessions
-* session expiration
-* session regeneration
-* logout invalidation
-* server-side authentication checks
-* server-side role validation
+* les sessions côté serveur authentifiées
+* l'expiration de la session
+* la régénération de la session
+* l'invalidation de la déconnexion
+* les vérifications d'authentification côté serveur
+* la validation des rôles côté serveur
 
-Logging out invalidates the active authenticated session.
+La déconnexion invalide la session authentifiée active.
 
-Protected API endpoints require an authenticated session and do not rely on client-side state to determine whether the user remains authenticated.
+Les points de terminaison d'API protégés nécessitent une session authentifiée et ne reposent pas sur l'état côté client pour déterminer si l'utilisateur reste authentifié.
 
-Session state is therefore evaluated by the server for protected operations.
+L'état de la session est donc évalué par le serveur pour les opérations protégées.
 
-State-changing browser requests additionally require CSRF protection.
+Les requêtes de navigateur changeant d'état nécessitent également une protection CSRF.
 
-The audit verified that:
+L'audit a vérifié que :
 
-* authenticated access works normally
-* protected endpoints reject unauthenticated requests
-* logout invalidates the active session
-* a previously authenticated session cannot continue using protected functionality after revocation
-* role information is evaluated server-side
+* l'accès authentifié fonctionne normalement
+* les points de terminaison protégés rejettent les requêtes non authentifiées
+* la déconnexion invalide la session active
+* une session précédemment authentifiée ne peut pas continuer à utiliser les fonctionnalités protégées après la révocation
+* les informations de rôle sont évaluées côté serveur
 
-**Status: PASS**
+**Statut : RÉUSSI**
 
 ---
 
 # Audit de Sécurité #07
 
-## Client Token Rotation
+## Rotation du jeton client
 
-Each managed LUMS client uses an individual authentication token.
+Chaque client LUMS géré utilise un jeton d'authentification individuel.
 
-Client tokens are not stored as plaintext values.
+Les jetons des clients ne sont pas stockés en tant que valeurs en clair.
 
-Instead, LUMS stores the SHA-256 hexadecimal digest of the client token.
+Au lieu de cela, LUMS stocke le digest hexadécimal SHA-256 du jeton client.
 
-The authentication model is:
+Le modèle d'authentification est :
 
 `Authorization: Bearer <CLIENT_TOKEN>`
 
-The server hashes the supplied token and compares the resulting digest with the registered client token digest.
+Le serveur hache le jeton fourni et compare le digest résultant avec le digest du jeton client enregistré.
 
-Authorized administrateurs can rotate a client's token.
+Les administrateurs autorisés peuvent faire tourner le jeton d'un client.
 
-Token rotation performs the following operations:
+La rotation du jeton effectue les opérations suivantes :
 
-1. Generate a replacement token.
-2. Calculate its SHA-256 digest.
-3. Replace the stored client-token digest.
-4. Invalidate the previous token.
-5. Record the administrative action in the audit log.
-6. Present the replacement token to the administrateur.
+1. Générer un jeton de remplacement.
+2. Calculer son digest SHA-256.
+3. Remplacer le digest du jeton client stocké.
+4. Invalider le jeton précédent.
+5. Enregistrer l'action administrative dans le journal d'audit.
+6. Présenter le jeton de remplacement à l'administrateur.
 
-The previous token cannot authenticate after rotation.
+Le jeton précédent ne peut pas s'authentifier après la rotation.
 
-Plaintext token values are not written to audit logs.
+Les valeurs de jeton en clair ne sont pas écrites dans les journaux d'audit.
 
-The audit verified:
+L'audit a vérifié :
 
-* successful token authentication
+* l'authentification réussie du jeton
 * token digest storage
 * token rotation
 * invalidation of the previous token
@@ -635,9 +615,9 @@ The audit verified:
 * audit logging
 * protection against unauthorized rotation
 
-Client token rotation is restricted to administrateurs.
+La rotation du jeton client est réservée aux administrateurs.
 
-Operators and visionneuses cannot rotate client tokens.
+Les opérateurs et visionneuses ne peuvent pas effectuer la rotation des jetons client.
 
 **Status: PASS**
 
@@ -645,193 +625,193 @@ Operators and visionneuses cannot rotate client tokens.
 
 # Audit de Sécurité #08
 
-## IP Address Handling and Offline Networks
+## Gestion des adresses IP et réseaux hors ligne
 
-LUMS does not use a client's source IP address as the sole proof of client identity.
+LUMS n'utilise pas l'adresse IP source d'un client comme seule preuve d'identité du client.
 
-Client authentication is based on the registered client token.
+L'authentification du client est basée sur le jeton client enregistré.
 
-This design is intentional because managed clients may operate in environments where their network address changes.
+Cette conception est intentionnelle car les clients gérés peuvent fonctionner dans des environnements où leur adresse réseau change.
 
-Supported deployment scenarios include:
+Les scénarios de déploiement supportés incluent :
 
-* private laboratory networks
-* NAT-based networks
-* isolated infrastructure
-* dynamically addressed clients
-* offline environments
-* controlled internal networks
+* réseaux de laboratoires privés
+* réseaux basés sur NAT
+* infrastructure isolée
+* clients adressés dynamiquement
+* environnements hors ligne
+* réseaux internes contrôlés
 
-The server therefore separates:
+Le serveur sépare donc :
 
-**Network location**
+**Localisation réseau**
 
-from:
+de :
 
-**Client identity**
+**Identité du client**
 
-A valid client token identifies the registered client.
+Un jeton client valide identifie le client enregistré.
 
-The client's network address may still be recorded for operational and audit purposes, but it is not treated as an authentication credential.
+L'adresse réseau du client peut toujours être enregistrée à des fins opérationnelles et d'audit, mais elle n'est pas traitée comme une credential d'authentification.
 
-The implementation also avoids assumptions that a client must be reachable from a fixed address.
+L'implémentation évite également les hypothèses selon lesquelles un client doit être accessible à partir d'une adresse fixe.
 
-This is particularly important for laboratory environments and infrastructure where network topology may change without changing the logical identity of the managed system.
+Ceci est particulièrement important pour les environnements de laboratoires et l'infrastructure où la topologie réseau peut changer sans changer l'identité logique du système géré.
 
-The audit verified client authentication without relying on a fixed source IP address.
+L'audit a vérifié l'authentification du client sans s'appuyer sur une adresse IP source fixe.
 
-**Status: PASS**
+**Statut : PASS**
 
 ---
 
-# Audit Status After Part 3
+# État d'audit après la partie 3
 
-The following security audit areas are complete:
+Les domaines d'audit de sécurité suivants sont complets :
 
-| Audit | Area                                   | Status |
+| Audit | Domaine                            | Statut |
 | ----- | -------------------------------------- | ------ |
-| #01   | SQLite Foreign Keys                    | PASS   |
-| #02   | SQLite Runtime Configuration           | PASS   |
-| #03   | Update Timeout / Process Handling      | PASS   |
-| #04   | Login Rate Limiting                    | PASS   |
-| #05   | API Input Validation                   | PASS   |
-| #06   | Session Revocation                     | PASS   |
-| #07   | Client Token Rotation                  | PASS   |
-| #08   | IP Address Handling / Offline Networks | PASS   |
+| #01   | Clés étrangères SQLite             | PASS   |
+| #02   | Configuration d'exécution SQLite   | PASS   |
+| #03   | Délai d'expiration / Gestion des processus | PASS   |
+| #04   | Limitation du taux de connexion    | PASS   |
+| #05   | Validation des entrées API         | PASS   |
+| #06   | Révocation de session              | PASS   |
+| #07   | Rotation du jeton client           | PASS   |
+| #08   | Gestion des adresses IP / Réseaux hors ligne | PASS   |
 
-The next section covers:
+La section suivante couvre :
 
-* #09 Job Recovery / Checkpointing
-* #10 APT Robustness
-* #11 Arch Reboot Detection
-* #12 Unit Tests / API Result Validation
+* #09 Récupération des jobs / Points de contrôle
+* #10 Robustesse APT
+* #11 Détection du redémarrage Arch
+* #12 Tests unitaires / Validation des résultats de l'API
 
 # Audit de Sécurité #09
 
-## Job Recovery and Checkpointing
+## Récupération des jobs et points de contrôle
 
-LUMS update jobs are designed to recover safely from interrupted execution.
+Les jobs de mise à jour LUMS sont conçus pour se rétablir en toute sécurité après une exécution interrompue.
 
-Update jobs maintain persistent state in the SQLite database.
+Les jobs de mise à jour conservent l'état persistant dans la base de données SQLite.
 
-Individual package operations are tracked separately from the overall job state.
+Les opérations de paquets individuels sont suivies séparément de l'état du job global.
 
-This allows the Agent to determine which package operations have already completed successfully before an interrupted job is resumed.
+Cela permet à l'agent de déterminer quelles opérations de paquets ont déjà été complétées avec succès avant qu'un job interrompu ne soit repris.
 
-During recovery, successfully completed package operations are not executed again.
+Lors de la récupération, les opérations de paquets complétées avec succès ne sont pas exécutées à nouveau.
 
-The recovery logic therefore follows the principle:
+La logique de récupération suit donc le principe :
 
-`Persistent Job State → Determine Completed Work → Skip Completed Items → Continue Remaining Work`
+`État persistant du job → Déterminer le travail complété → Ignorer les éléments complétés → Continuer le travail restant`
 
-This reduces the risk of unnecessary repeated package operations after:
+Cela réduit le risque d'opérations de paquets répétées inutilement après :
 
-* agent interruption
-* process termination
-* system restart
-* temporary communication failure
-* container restart
-* other execution interruptions
+* interruption de l'agent
+* arrêt du processus
+* redémarrage du système
+* défaillance temporaire de la communication
+* redémarrage du conteneur
+* autres interruptions d'exécution
 
-The audit verified interrupted-job recovery and checkpoint behavior.
+L'audit a vérifié le comportement de récupération et de point de contrôle des jobs interrompus.
 
-Recovery was tested with jobs containing multiple package operations and with previously successful package items.
+La récupération a été testée avec des jobs contenant plusieurs opérations de paquets et avec des articles de paquets précédemment réussis.
 
-The audit confirmed that completed work is preserved and remaining work can continue without unnecessarily repeating successful operations.
+L'audit a confirmé que le travail complété est préservé et que le travail restant peut continuer sans répéter inutilement les opérations réussies.
 
-**Status: PASS**
+**Statut : PASS**
 
 ---
 
 # Audit de Sécurité #10
 
-## APT Robustness
+## Robustesse APT
 
-Debian-based package operations are executed through the LUMS package-management layer.
+Les opérations de paquets basées sur Debian sont exécutées via la couche de gestion de paquets LUMS.
 
-APT-related update operations were reviewed for reliable detection of package-manager state and update results.
+Les opérations de mise à jour liées à APT ont été examinées pour détecter de manière fiable l'état du gestionnaire de paquets et les résultats des mises à jour.
 
-The implementation accounts for cases where package-management commands may return successfully while requiring additional interpretation of their output or resulting system state.
+L'implémentation tient compte des cas où les commandes de gestion de paquets peuvent revenir avec succès tout en nécessitant une interprétation supplémentaire de leur sortie ou de l'état du système résultant.
 
-APT update detection was hardened to avoid relying on a single simplistic command-output condition.
+La détection des mises à jour APT a été durcie pour éviter de dépendre d'une condition de sortie simpliste unique.
 
-The audit included testing of:
+L'audit incluait des tests de :
 
-* normal APT operations
-* available package updates
-* package installation
-* package removal
-* update-job execution
-* APT result handling
-* update detection behavior
+* les opérations normales d'APT
+* les mises à jour de paquets disponibles
+* l'installation de paquets
+* la suppression de paquets
+* l'exécution du job de mise à jour
+* la gestion des résultats d'APT
+* le comportement de détection des mises à jour
 
-The corresponding hardening was committed as:
+Le durcissement correspondant a été committé en tant que :
 
 `c76f331 security: harden apt update detection`
 
-The objective is to ensure that LUMS does not incorrectly report package-management state based solely on incomplete or ambiguous command output.
+L'objectif est de s'assurer que LUMS ne signale pas incorrectement l'état de la gestion des paquets en se basant uniquement sur une sortie de commande incomplète ou ambiguë.
 
-**Status: PASS**
+**Statut : RÉUSSI**
 
 ---
 
 # Audit de Sécurité #11
 
-## Arch Linux Reboot Detection
+## Détection du redémarrage Arch Linux
 
-Arch Linux package operations can result in a system state where a reboot is required or recommended.
+Les opérations de paquets Arch Linux peuvent entraîner un état système où un redémarrage est requis ou recommandé.
 
-LUMS therefore evaluates the resulting system state after relevant package-management operations.
+LUMS évalue donc l'état système résultant après les opérations de gestion de paquets pertinentes.
 
-The Agent distinguishes normal package-operation completion from situations where a reboot is required.
+L'agent distingue la terminaison normale de l'opération de paquets des situations où un redémarrage est requis.
 
-The reboot state is reported back to the LUMS server as part of the job result.
+L'état de redémarrage est rapporté au serveur LUMS dans les résultats du job.
 
-This allows the management interface to distinguish between:
+Cela permet à l'interface de gestion de distinguer entre :
 
-* successful package operation
-* successful operation with reboot requirement
-* failed operation
+* opération de paquets réussie
+* opération réussie avec exigence de redémarrage
+* opération échouée
 
-The audit verified Arch Linux reboot detection using the actual package-management execution path.
+L'audit a vérifié la détection du redémarrage Arch Linux en utilisant le chemin d'exécution réel de la gestion des paquets.
 
-The implementation was tested against reboot-required conditions and normal completion conditions.
+L'implémentation a été testée contre les conditions de redémarrage requis et les conditions de terminaison normale.
 
-**Status: PASS**
+**Statut : RÉUSSI**
 
 ---
 
 # Audit de Sécurité #12
 
-## Unit Tests and API Result Validation
+## Tests unitaires et validation des résultats de l'API
 
-Security-sensitive behavior is covered by automated tests.
+Le comportement sensible à la sécurité est couvert par des tests automatisés.
 
-The test suite includes coverage for authentication, authorization, API validation, update jobs, package management, client authentication, and result handling.
+La suite de tests couvre l'authentification, l'autorisation, la validation de l'API, les jobs de mise à jour, la gestion des paquets, l'authentification des clients et la gestion des résultats.
 
-The Agent-to-server result path was specifically reviewed to ensure that job results cannot arbitrarily alter unrelated server-side state.
+Le chemin des résultats agent-à-serveur a été spécifiquement examiné pour s'assurer que les résultats des jobs ne peuvent pas modifier arbitrairement l'état non lié côté serveur.
 
-Result processing validates the submitted information before applying state changes to the corresponding update job.
+Le traitement des résultats valide les informations soumises avant d'appliquer les changements d'état au job de mise à jour correspondant.
 
-The validation covers relevant result fields and expected job relationships.
+La validation couvre les champs de résultats pertinents et les relations de jobs attendues.
 
-This prevents an authenticated client from freely selecting unrelated jobs or injecting arbitrary state into the update-job database.
+Cela empêche un client authentifié de sélectionner librement des jobs non liés ou d'injecter un état arbitraire dans la base de données des jobs de mise à jour.
 
-The security test suite also covers negative and unauthorized cases.
+La suite de tests de sécurité couvre également les cas négatifs et non autorisés.
 
-Run the complete automated test suite from the repository root with
-`./.venv-test/bin/pytest -q`. The number of tests changes over time; use the
-result of the current run rather than a fixed count in this document.
+Exécutez la suite de tests automatisée complète à partir de la racine du dépôt avec
+`./.venv-test/bin/pytest -q`. Le nombre de tests change au fil du temps ; utilisez le
+résultat de l'exécution actuelle plutôt qu'un nombre fixe dans ce document.
 
-The relevant security controls were additionally verified through focused test runs during the audit.
+Les contrôles de sécurité pertinents ont été en outre vérifiés via des exécutions de tests ciblées lors de l'audit.
 
-**Status: PASS**
+**Statut : RÉUSSI**
 
 ---
 
-# Audit Status After Part 4
+# Statut d'audit après la partie 4
 
-The following security audit areas are complete:
+Les domaines d'audit de sécurité suivants sont terminés :
 
 | Audit | Area                                   | Status |
 | ----- | -------------------------------------- | ------ |
@@ -846,458 +826,433 @@ The following security audit areas are complete:
 | #09   | Job Recovery / Checkpointing           | PASS   |
 | #10   | APT Robustness                         | PASS   |
 | #11   | Arch Reboot Detection                  | PASS   |
-| #12   | Unit Tests / API Result Validation     | PASS   |
+| #12   | Tests unitaires / Validation des résultats de l'API     | RÉUSSI   |
 
-The next section covers:
+La section suivante couvre :
 
-* #13 Simulation Tests
-* #14 Continuous Integration
-* #15 Application / Audit Logging
+* #13 Tests de simulation
+* #14 Intégration continue
+* #15 Enregistrement applicatif / d'audit
 * #16 Versioning / Releases
 
 # Audit de Sécurité #13
 
 ## Simulation Tests
 
-LUMS provides a simulation mechanism for testing update-management workflows without performing the corresponding package-management operation on the managed system.
+LUMS fournit un mécanisme de simulation pour tester les flux de gestion des mises à jour sans effectuer l'opération de gestion des paquets correspondante sur le système géré.
 
-Simulation is implemented at the Agent execution layer.
+La simulation est implémentée au niveau de la couche Agent.
 
-When simulation is enabled, package-management operations are represented and processed without applying the requested package change to the operating system.
+Lorsque la simulation est activée, les opérations de gestion des paquets sont représentées et traitées sans appliquer le changement de paquets demandé au système d'exploitation.
 
-This allows update-job behavior to be tested without intentionally modifying the managed system.
+Cela permet de tester le comportement des jobs de mise à jour sans modifier intentionnellement le système géré.
 
-The simulation tests cover relevant update-management paths, including:
+Les tests de simulation couvrent les chemins de gestion des mises à jour pertinents, notamment :
 
-* package installation
-* package removal
-* package updates
-* system updates
-* job execution
-* result reporting
-* successful completion
-* failure handling
+* installation de paquets
+* suppression de paquets
+* mises à jour de paquets
+* mises à jour système
+* exécution de jobs
+* signalisation des résultats
+* réussite complète
+* gestion des défaillances
 
-The simulation mechanism was used during the security audit to verify job creation, Agent execution, result handling, and server-side state transitions independently from real package modifications.
+Le mécanisme de simulation a été utilisé lors de l'audit de sécurité pour vérifier la création de jobs, l'exécution de l'agent, le traitement des résultats et les transitions d'état côté serveur indépendamment des modifications réelles de paquets.
 
-Simulation mode is a testing mechanism and does not replace the authorization controls of normal update operations.
+Le mode simulation est un mécanisme de test et ne remplace pas les contrôles d'autorisation des opérations de mise à jour normales.
 
-**Status: PASS**
+**Statut : RÉUSSI**
 
 ---
 
 # Audit de Sécurité #14
 
-## Continuous Integration
+## Intégration continue
 
-LUMS uses automated testing to detect security and functional regressions before changes are considered complete.
+LUMS utilise des tests automatisés pour détecter les régressions de sécurité et fonctionnelles avant que les changements ne soient considérés comme complets.
 
-The CI process executes the automated test suite against the project.
+Le processus IC exécute la suite de tests automatisés sur le projet.
 
-The test environment verifies the application and security-sensitive functionality independently from the production container.
+L'environnement de test vérifie l'application et les fonctionnalités sensibles à la sécurité indépendamment du conteneur de production.
 
-The CI process includes validation of:
+Le processus IC inclut la validation de :
 
-* authentication
-* authorization
-* RBAC
-* API behavior
-* update-job handling
-* package-management behavior
-* client authentication
-* job-result validation
-* security-sensitive error handling
+* l'authentification
+* l'autorisation
+* le RBAC
+* le comportement de l'API
+* la gestion des jobs de mise à jour
+* le comportement de la gestion des paquets
+* l'authentification du client
+* la validation des résultats des jobs
+* la gestion des erreurs sensibles à la sécurité
 
-The CI audit was reviewed after the security hardening changes.
+L'audit IC a été examiné après les changements de durcissement de sécurité.
 
-The final verified test suite completed successfully.
+La suite de tests finale vérifiée s'est déroulée avec succès.
 
-The test count changes as the project evolves. CI provides an automated
-regression barrier for security-relevant application changes.
+Le nombre de tests change à mesure que le projet évolue. L'IC fournit une barrière de régression automatisée pour les changements d'application sensibles à la sécurité.
 
-**Status: PASS**
+**Statut : RÉUSSI**
 
 ---
 
 # Audit de Sécurité #15
 
-## Application and Audit Logging
+## Enregistrement d'application et d'audit
 
-LUMS records security-sensitive administrative and operational events through application-level audit logging.
+LUMS enregistre les événements administratifs et opérationnels sensibles à la sécurité via l'enregistrement d'audit au niveau de l'application.
 
-Audit logging is designed to provide an operational history without storing sensitive credentials.
+L'enregistrement d'audit est conçu pour fournir un historique opérationnel sans stocker les credentials sensibles.
 
-Relevant security-sensitive actions include events such as:
+Les actions sensibles à la sécurité pertinentes incluent des événements tels que :
 
-* authentication-related security events
-* administrative actions
-* client management
-* client-token operations
-* update-job creation
-* update-job execution
-* security-relevant failures
+* les événements de sécurité liés à l'authentification
+* les actions administratives
+* la gestion des clients
+* les opérations de jetons clients
+* la création de jobs de mise à jour
+* l'exécution de jobs de mise à jour
+* les défaillances liées à la sécurité
 
-Sensitive credential material is excluded from audit records.
+Le matériel credential sensible est exclu des enregistrements d'audit.
 
-In particular:
+En particulier :
 
-* passwords are not logged
-* plaintext client tokens are not logged
-* secret values are not intentionally written to audit records
+* les mots de passe ne sont pas enregistrés
+* les jetons clients en texte brut ne sont pas enregistrés
+* les valeurs secrètes ne sont pas intentionnellement écrites dans les enregistrements d'audit
 
-Audit records are associated with the relevant administrative or operational context where applicable.
+Les enregistrements d'audit sont associés au contexte administratif ou opérationnel pertinent le cas échéant.
 
-The audit logging implementation was reviewed for:
+L'implémentation de l'enregistrement d'audit a été examinée pour :
 
-* security-sensitive event coverage
-* credential exclusion
-* administrative traceability
-* failure handling
-* persistence of relevant audit information
+* la couverture des événements sensibles à la sécurité
+* l'exclusion des credentials
+* la traçabilité administrative
+* la gestion des défaillances
+* la persistance des informations d'audit pertinentes
 
-The logging system is intended to support both operational troubleshooting and security investigation.
+Le système d'enregistrement est destiné à soutenir à la fois le dépannage opérationnel et l'investigation de sécurité.
 
-**Status: PASS**
+**Statut : RÉUSSI**
 
 ---
 
 # Audit de Sécurité #16
 
-## Versioning and Releases
+## Versioning et gestion des versions
 
-Versioning and release management were reviewed as part of the security audit.
+Le versioning et la gestion des versions ont été examinés dans le cadre de l'audit de sécurité.
 
-LUMS is currently under active development and does not yet have an official stable release.
+LUMS est actuellement en développement actif et n'a pas encore de version stable officielle.
 
-The current repository state therefore intentionally has:
+L'état du dépôt actuel a donc intentionnellement :
 
-* no official stable release version
-* no release tag
-* no GitHub Release
+* pas de version stable officielle
+* pas d'étiquette de version
+* pas de Release GitHub
+
 Le versionnement et la gestion des releases font partie de la revue de sécurité, car les opérateurs doivent pouvoir identifier précisément le code et les artefacts qu'ils déploient. La disponibilité des releases et les versions des composants évoluent indépendamment de ce guide. Consultez les tags actuels et la [page Releases](https://github.com/NovaForgeCtrl/LUMS/releases) du dépôt, ainsi que les métadonnées de version de la révision exacte du code source à déployer. Ce document n'est pas un catalogue des releases en temps réel.
 
-The current component versions include:
+Les versions actuelles des composants incluent :
 
-* LUMS Agent: `1.7.0`
-* LUMS Watcher: `1.2.1`
+* Agent LUMS : `1.7.0`
+* Moniteur LUMS : `1.2.1`
 
-There is currently no single formal version number representing the complete LUMS application.
+Il n'y a actuellement pas de numéro de version formelle unique représentant l'application LUMS complète.
 
-This is an intentional project-state decision rather than an accidental omission.
+Ceci est une décision d'état du projet intentionnelle plutôt qu'une omission accidentelle.
 
-The planned release process is:
 Le processus de release prévu est :
 
-1. Complete implementation work.
-2. Complete the security review.
-3. Review and synchronize the documentation.
-4. Complete the full automated test suite.
-5. Verify CI.
-6. Define the release version.
-7. Create the corresponding Git tag.
-8. Publish the GitHub Release.
-9. Preserve the release as the documented baseline.
+1. Terminer le travail d'implémentation.
+2. Terminer l'examen de sécurité.
+3. Examiner et synchroniser la documentation.
+4. Terminer la suite de tests automatisés complète.
+5. Vérifier l'IC.
+6. Définir la version de release.
+7. Créer l'étiquette Git correspondante.
+8. Publier la Release GitHub.
+9. Préserver la release comme ligne de base documentée.
 
-No official release is created solely because the security audit reaches a particular audit number.
+Aucune release officielle n'est créée simplement parce que l'audit de sécurité atteint un numéro d'audit particulier.
 
-Release creation will take place only after the remaining implementation and documentation work has been completed.
+La création de la release n'aura lieu qu'après l'achèvement de tous les travaux d'implémentation et de documentation restants.
 
-**Status: REVIEWED — OPEN BY DESIGN**
+**Statut : EXAMINÉ — OUVERT PAR CONCEPTION**
 
 ---
 
-# Audit Status After Part 5
+# État d'audit après la partie 5
 
-The following security audit areas are complete:
+Les domaines d'audit de sécurité suivants sont complets :
 
-| Audit | Area                                   | Status                    |
+| Audit | Domaine                            | Statut                        |
 | ----- | -------------------------------------- | ------------------------- |
-| #01   | SQLite Foreign Keys                    | PASS                      |
-| #02   | SQLite Runtime Configuration           | PASS                      |
-| #03   | Update Timeout / Process Handling      | PASS                      |
-| #04   | Login Rate Limiting                    | PASS                      |
-| #05   | API Input Validation                   | PASS                      |
-| #06   | Session Revocation                     | PASS                      |
-| #07   | Client Token Rotation                  | PASS                      |
-| #08   | IP Address Handling / Offline Networks | PASS                      |
-| #09   | Job Recovery / Checkpointing           | PASS                      |
-| #10   | APT Robustness                         | PASS                      |
-| #11   | Arch Reboot Detection                  | PASS                      |
-| #12   | Unit Tests / API Result Validation     | PASS                      |
-| #13   | Simulation Tests                       | PASS                      |
-| #14   | Continuous Integration                 | PASS                      |
-| #15   | Application / Audit Logging            | PASS                      |
-| #16   | Versioning / Releases                  | REVIEWED — OPEN BY DESIGN |
-| #01   | Clés étrangères SQLite                 | RÉUSSI                    |
-| #02   | Configuration d'exécution SQLite       | RÉUSSI                    |
-| #03   | Délai de mise à jour / Gestion des processus | RÉUSSI              |
-| #04   | Limitation du taux de connexion        | RÉUSSI                    |
-| #05   | Validation des entrées de l'API        | RÉUSSI                    |
-| #06   | Révocation de session                  | RÉUSSI                    |
-| #07   | Rotation des tokens clients            | RÉUSSI                    |
+| #01   | Clés étrangères SQLite             | RÉUSSI                    |
+| #02   | Configuration d'exécution SQLite   | RÉUSSI                    |
+| #03   | Délai d'expiration / Gestion des processus | RÉUSSI              |
+| #04   | Limitation du taux de connexion    | RÉUSSI                    |
+| #05   | Validation des entrées API         | RÉUSSI                    |
+| #06   | Révocation de session              | RÉUSSI                    |
+| #07   | Rotation du jeton client           | RÉUSSI                    |
 | #08   | Gestion des adresses IP / Réseaux hors ligne | RÉUSSI              |
-| #09   | Récupération de job / Checkpointing    | RÉUSSI                    |
-| #10   | Robustesse APT                         | RÉUSSI                    |
-| #11   | Détection de redémarrage Arch          | RÉUSSI                    |
+| #09   | Récupération des jobs / Points de contrôle | RÉUSSI                    |
+| #10   | Robustesse APT                     | RÉUSSI                    |
+| #11   | Détection du redémarrage Arch      | RÉUSSI                    |
 | #12   | Tests unitaires / Validation des résultats de l'API | RÉUSSI    |
-| #13   | Tests de simulation                    | RÉUSSI                    |
-| #14   | Intégration continue                   | RÉUSSI                    |
-| #15   | Journalisation applicative / d'audit   | RÉUSSI                    |
-| #16   | Versionnement / Releases               | Vérifier les releases et tags actuels du dépôt |
+| #13   | Tests de simulation                | RÉUSSI                    |
+| #14   | Intégration continue               | RÉUSSI                    |
+| #15   | Journalisation applicative / d'audit | RÉUSSI                    |
+| #16   | Versioning / Releases              | EXAMINÉ — OUVERT PAR CONCEPTION |
 
-The remaining numbered technical audit area is:
+Le domaine technique numéroté d'audit restant est :
 
-* #17 Contrôle d'Accès Basé sur les Rôles
+* #17 Contrôle d'accès basé sur les rôles
 
-The documentation review is tracked separately as:
+La revue de la documentation est suivie séparément en tant que :
 
-* #18 Documentation Review — IN PROGRESS
+* #18 Révision de la documentation — EN COURS
+
 La revue de la documentation est un processus continu, mené indépendamment de tout état d'audit numéroté.
 
 # Audit de Sécurité #17
 
-## Contrôle d'Accès Basé sur les Rôles
+## Contrôle d'accès basé sur les rôles
 
-LUMS combines role templates with individually assigned permissions. The
-supported templates are `administrateur`, `opérateur`, and `visionneuse`; choosing a
-template selects its default permissions, which an administrateur can customize
-for each account.
+LUMS combine des modèles de rôles avec les permissions attribuées individuellement. Les modèles supportés sont `administrateur`, `opérateur`, et `spectateur`; choisir un modèle sélectionne ses permissions par défaut, qu'un administrateur peut personnaliser pour chaque compte.
 
-The role remains account metadata. Protected routes authorize against the
-account's server-stored permission set, not the role label. The interface hides
-unavailable functions for usability, while the server remains the security
-boundary.
+Le rôle reste métadonnées du compte. Les routes protégées autorisent contre l'ensemble des permissions stockées côté serveur du compte, et non l'étiquette de rôle. L'interface masque les fonctions indisponibles pour l'utilisabilité, tandis que le serveur reste la limite de sécurité.
 
 ---
 
-## RBAC Permission Model
+## Modèle de permission RBAC
 
-| Permission        | Access granted |
+| Permission        | Accès accordé |
 | ----------------- | -------------- |
-| `clients.view`    | View clients and system information |
-| `software.view`   | View installed software |
-| `updates.view`    | View available updates, jobs, and history |
-| `packages.search` | Search package repositories |
-| `jobs.manage`     | Create package operations and update jobs |
-| `clients.manage`  | Register/remove clients and rotate client tokens |
-| `users.manage`    | Create users and manage roles and permissions |
+| `clients.view`    | Voir les clients et les informations système |
+| `software.view`   | Voir les logiciels installés |
+| `updates.view`    | Voir les mises à jour disponibles, les jobs et l'historique |
+| `packages.search` | Rechercher dans les dépôts de paquets |
+| `jobs.manage`     | Créer des opérations de paquets et des jobs de mise à jour |
+| `clients.manage`  | Enregistrer/supprimer les clients et rotation des jetons clients |
+| `users.manage`    | Créer des utilisateurs et gérer les rôles et les permissions |
 
-The default role templates are:
+Les modèles de rôles par défaut sont :
 
-| Template        | Default permissions |
+| Modèle        | Permissions par défaut |
 | --------------- | ------------------- |
-| `administrateur` | All permissions |
-| `opérateur`      | Client/software/update visibility, package search, and job management |
-| `visionneuse`        | Client visibility and installed-software visibility |
+| `administrateur` | Toutes les permissions |
+| `opérateur`      | Visibilité du client/logiciel/mise à jour, recherche de paquets et gestion des jobs |
+| `visionneuse`    | Visibilité du client et visibilité des logiciels installés |
 
-Client-related permissions require `clients.view`. `jobs.manage` also requires
-`updates.view`. The UI loads permissions for the authenticated account and
-omits controls the user cannot use; server-side checks independently enforce
-the same grants.
-
----
-
-## Authorization Enforcement
-
-Protected operations use server-side authentication and permission checks.
-
-The authorization model follows the principle:
-
-`Authenticate → Load User Permissions → Authorize Operation → Execute`
-
-Authentication alone is not sufficient to access privileged operations.
-
-State-changing operations additionally require CSRF protection where applicable.
-
-Examples of protected administrative operations include:
-
-* update-job creation
-* package installation
-* package removal
-* package updates
-* system updates
-* package-management operations
-* client creation
-* client disabling
-* client-token rotation
-* user creation
-* user-management functions
-
-Protected endpoints explicitly define the permission required for the
-corresponding operation.
-
-A missing permission is rejected by the server even if the user manually
-constructs the corresponding HTTP request.
-
-This prevents bypassing the RBAC model by directly calling an API endpoint that is hidden in the web interface.
+Les permissions liées aux clients nécessitent `clients.view`. `jobs.manage` nécessite également
+`updates.view`. L'interface utilisateur charge les permissions du compte authentifié et
+omet les contrôles que l'utilisateur ne peut pas utiliser ; les vérifications côté serveur appliquent indépendamment
+les mêmes allocations.
 
 ---
 
-## Viewer Restrictions
+## Application de l'autorisation
 
-The Viewer template is intentionally restricted by its default permission set.
+Les opérations protégées utilisent l'authentification côté serveur et les vérifications des permissions.
 
-For accounts without the corresponding grants, the client interface does not expose:
+Le modèle d'autorisation suit le principe :
 
-* Updates
-* Update Jobs
-* Update History
-* Package Management
-* System Maintenance
+`Authentifier → Charger les permissions de l'utilisateur → Autoriser l'opération → Exécuter`
 
-The server additionally prevents accounts without the corresponding grants
-from performing protected operations.
+L'authentification seule ne suffit pas pour accéder aux opérations privilégiées.
 
-The JavaScript interface does not load update-management data without
+Les opérations qui modifient l'état nécessitent en outre la protection CSRF le cas échéant.
+
+Les exemples d'opérations administratives protégées incluent :
+
+* création de job de mise à jour
+* installation de paquets
+* suppression de paquets
+* mises à jour de paquets
+* mises à jour du système
+* opérations de gestion des paquets
+* création de clients
+* désactivation de clients
+* rotation des jetons clients
+* création d'utilisateurs
+* fonctions de gestion des utilisateurs
+
+Les points de terminaison protégés définissent explicitement la permission requise pour
+l'opération correspondante.
+
+Une permission manquante est rejetée par le serveur même si l'utilisateur construit manuellement
+la demande HTTP correspondante.
+
+Cela empêche de contourner le modèle RBAC en appelant directement un point de terminaison API qui est masqué dans l'interface web.
+
+---
+
+## Restrictions du spectateur
+
+Le modèle Spectateur est intentionnellement restreint par son ensemble de permissions par défaut.
+
+Pour les comptes sans les allocations correspondantes, l'interface client n'expose pas :
+
+* Mises à jour
+* Jobs de mise à jour
+* Historique des mises à jour
+* Gestion des paquets
+* Maintenance du système
+
+Le serveur empêche en outre les comptes sans les allocations correspondantes
+d'effectuer des opérations protégées.
+
+L'interface JavaScript ne charge pas les données de gestion des mises à jour sans
 `updates.view`.
 
-This reduces unnecessary exposure of operational information while maintaining server-side authorization as the actual security control.
+Cela réduit l'exposition inutile des informations opérationnelles tout en maintenant l'autorisation côté serveur comme contrôle de sécurité réel.
 
-Installed software remains available to Viewer accounts as a read-only information function.
-
----
-
-## Administrative User Management
-
-User management requires the `users.manage` permission.
-
-Users with that permission can create accounts without permissions and then
-assign individual grants or apply a role template in the permission editor.
-Role templates have descriptions explaining their default grants.
-
-Authorized user managers can save an internal note per account. Notes are
-limited to 2,000 characters, are not included in audit-log details, and are
-not visible to the account owner.
-
-User creation includes:
-
-* username validation
-* role validation
-* password validation
-* Argon2 password hashing
-* duplicate-user detection
-* audit logging
-* CSRF protection
-* server-side authorization
-
-User-management endpoints are not accessible without `users.manage`.
-
-The server rejects unknown permissions and invalid dependency combinations.
-At least one active account must retain `users.manage`; changes that would
-remove the last user manager are rejected.
-
-Passwords are never stored in plaintext.
+Les logiciels installés restent disponibles pour les comptes de spectateur en tant que fonction d'information en lecture seule.
 
 ---
 
-## RBAC Database Migration
+## Gestion des utilisateurs administratifs
 
-Role-template information remains in the user database record. Individual
-grants are stored in the `user_permissions` table with a foreign key to the
-user account. Migration `003-user-permissions` creates that table and seeds
-existing accounts from their current role template, preserving their access
-during the transition. Migration `004-user-admin-notes` adds the private
-`users.admin_note` field; existing accounts receive an empty note. Migration
-`005-backup-permission` grants `backups.manage` to existing Administrator
-accounts.
+La gestion des utilisateurs nécessite la permission `users.manage`.
 
-Database backup creation requires `backups.manage`; the Administrator
-template includes this permission by default. The server writes SQLite online
-backups only to the server-configured `LUMS_BACKUP_DIR`; it does not accept
-filesystem paths from the browser. Backup files are created with owner-only
-permissions and are integrity-checked before publication.
+Les utilisateurs avec cette permission peuvent créer des comptes sans permissions, puis
+attribuer des allocations individuelles ou appliquer un modèle de rôle dans l'éditeur de permissions.
+Les modèles de rôles ont des descriptions expliquant leurs allocations par défaut.
 
----
+Les gestionnaires d'utilisateurs autorisés peuvent enregistrer une note interne par compte. Les notes sont
+limitées à 2 000 caractères, ne sont pas incluses dans les détails du journal d'audit et
+ne sont pas visibles au propriétaire du compte.
 
-## RBAC Security Testing
+La création d'utilisateur inclut :
 
-RBAC behavior is covered by automated tests.
+* validation du nom d'utilisateur
+* validation du rôle
+* validation du mot de passe
+* Hachage du mot de passe Argon2
+* détection d'utilisateur en doublon
+* enregistrement d'audit
+* protection CSRF
+* autorisation côté serveur
 
-The tests include:
+Les points de terminaison de gestion des utilisateurs ne sont pas accessibles sans `users.manage`.
 
-* Administrator authorization
-* Operator authorization
-* Viewer restrictions
-* protected API access
-* unauthorized operations
-* client-management restrictions
-* update-job restrictions
-* user-management restrictions
-* client-page visibility
-* permission-specific interface behavior
+Le serveur rejette les permissions inconnues et les combinaisons de dépendances invalides.
 
-RBAC tests cover role-template defaults, custom permissions, permission
-dependencies, and server-side authorization. Production verification should
-include accounts with customized permissions as well as the default
-Administrator, Operator, and Viewer templates.
+Au moins un compte actif doit conserver `users.manage` ; les changements qui supprimeraient le dernier gestionnaire d'utilisateurs sont rejetés.
+
+Les mots de passe ne sont jamais stockés en texte clair.
 
 ---
 
-## RBAC Security Result
+## Migration de base de données RBAC
 
-The RBAC implementation provides layered authorization:
+Les informations du modèle de rôle restent dans l'enregistrement de la base de données utilisateur. Les
+allocations individuelles sont stockées dans la table `user_permissions` avec une clé étrangère vers le
+compte utilisateur. La migration `003-user-permissions` crée cette table et remplit
+les comptes existants à partir de leur modèle de rôle actuel, préservant leur accès
+lors de la transition. La migration `004-user-admin-notes` ajoute le champ privé
+`users.admin_note` ; les comptes existants reçoivent une note vide. La migration
+`005-backup-permission` accorde `backups.manage` aux comptes Administrator existants.
 
-1. Authentication establishes the user identity.
-2. The server loads the user's permissions.
-3. Protected routes enforce the required permission.
-4. CSRF protection applies to relevant browser state changes.
-5. The web interface hides unavailable functionality.
-6. Automated tests verify authorization boundaries.
+La création de sauvegarde de base de données nécessite `backups.manage` ; le modèle
+Administrator inclut cette permission par défaut. Le serveur écrit les sauvegardes
+SQLite en ligne uniquement dans le `LUMS_BACKUP_DIR` configuré par le serveur ;
+il n'accepte pas les chemins du système de fichiers du navigateur. Les fichiers de
+sauvegarde sont créés avec des permissions réservées au propriétaire et sont
+vérifiés pour l'intégrité avant publication.
 
-The interface therefore does not provide the authorization mechanism by itself.
+---
 
-The server remains the authoritative security boundary.
+## Test de sécurité RBAC
 
-**Status: PASS**
+Le comportement RBAC est couvert par des tests automatisés.
+
+Les tests incluent :
+
+* autorisation de l'administrateur
+* autorisation de l'opérateur
+* restrictions du spectateur
+* accès API protégé
+* opérations non autorisées
+* restrictions de gestion des clients
+* restrictions des jobs de mise à jour
+* restrictions de gestion des utilisateurs
+* visibilité de la page client
+* comportement de l'interface spécifique aux permissions
+
+Les tests RBAC couvrent les paramètres par défaut des modèles de rôles, les permissions personnalisées, les
+dépendances des permissions et l'autorisation côté serveur. La vérification en production devrait
+inclure les comptes avec des permissions personnalisées ainsi que les modèles par défaut
+Administrateur, Opérateur et Spectateur.
+
+---
+
+## Résultat de sécurité RBAC
+
+L'implémentation RBAC fournit une autorisation en couches :
+
+1. L'authentification établit l'identité de l'utilisateur.
+2. Le serveur charge les permissions de l'utilisateur.
+3. Les routes protégées appliquent la permission requise.
+4. La protection CSRF s'applique aux changements d'état du navigateur pertinents.
+5. L'interface web masque les fonctionnalités non disponibles.
+6. Les tests automatisés vérifient les limites d'autorisation.
+
+L'interface ne fournit donc pas elle-même le mécanisme d'autorisation.
+
+Le serveur reste la limite de sécurité faisant autorité.
+
+**Statut : RÉUSSI**
 
 # Audit de Sécurité #18
 
-## Documentation Review
+## Révision de la documentation
 
-The security documentation is reviewed against the currently implemented LUMS system.
-## Revue de documentation
+La documentation de sécurité est examinée par rapport au système LUMS actuellement implémenté.
 
-La documentation de sécurité doit être maintenue en fonction du système LUMS actuellement implémenté.
+L'objectif de cet examen est de s'assurer que la documentation de sécurité décrit l'implémentation réelle plutôt qu'un état de développement antérieur.
 
-The purpose of this review is to ensure that security documentation describes the actual implementation rather than an earlier development state.
+L'examen couvre :
 
-The review covers:
+* l'authentification
+* l'autorisation
+* le RBAC
+* l'authentification des clients
+* la gestion des jetons
+* la gestion des sessions
+* la protection CSRF
+* la limitation du taux
+* la configuration SQLite
+* l'exécution des mises à jour
+* la récupération des jobs
+* la gestion des paquets
+* le durcissement du conteneur
+* l'exposition réseau
+* la gestion des secrets
+* la sécurité des dépendances et de la construction
+* les permissions du système de fichiers
+* la journalisation applicative et d'audit
+* le versioning et la gestion des versions
+* les tests de sécurité automatisés
 
-* authentication
-* authorization
-* RBAC
-* client authentication
-* token handling
-* session handling
-* CSRF protection
-* rate limiting
-* SQLite configuration
-* update execution
-* job recovery
-* package management
-* container hardening
-* network exposure
-* secrets handling
-* dependency and build security
-* filesystem permissions
-* application and audit logging
-* versioning and release handling
-* automated security testing
+La documentation doit distinguer entre :
 
-Documentation must distinguish between:
+* les contrôles implémentés
+* le comportement de production vérifié
+* les améliorations prévues
+* les décisions de projet intentionnellement ouvertes
 
-* implemented controls
-* verified production behavior
-* planned improvements
-* intentionally open project decisions
+Les détails d'implémentation historiques ne doivent pas être présentés comme la configuration de production actuelle.
 
-Historical implementation details must not be presented as current production configuration.
+En particulier, la documentation reflète la configuration de production SQLite actuelle plutôt que la configuration WAL actuelle.
 
-In particular, the documentation reflects the current SQLite production configuration rather than the current WAL configuration.
-
-The current production runtime is documented as:
+Le runtime de production actuel est documenté comme :
 * authentification des clients
-* gestion des tokens
+* gestion des jetons
 * gestion des sessions
 * protection CSRF
 * limitation du taux
@@ -1330,311 +1285,268 @@ L'exécution de production actuelle est documentée comme :
 * `journal_mode = wal`
 * `busy_timeout = 5000`
 * `synchronous = 2`
-* application-level `PRAGMA foreign_keys = ON`
+* `PRAGMA foreign_keys = ON` au niveau de l'application
 
-The current Viewer-RBAC behavior is also documented according to the implemented production interface.
+Le comportement actuel de Viewer RBAC est également documenté selon l'interface de production implémentée.
 
-Viewer users have access to:
+Les utilisateurs Viewer ont accès à :
 
-* client information
-* installed software
+* informations sur les clients
+* logiciels installés
 
-Viewer users do not have access to:
+Les utilisateurs Viewer n'ont pas accès à :
 
-* Updates
-* Update Jobs
-* Update History
-* Package Management
-* System Maintenance
+* Mises à jour
+* Jobs de mise à jour
+* Historique des mises à jour
+* Gestion des paquets
+* Maintenance du système
 
-The documentation review also removes or replaces outdated references to earlier test counts, migration states, deployment configurations, and development-only behavior.
+La révision de la documentation supprime également ou remplace les références obsolètes aux nombres de tests antérieurs, aux états de migration, aux configurations de déploiement et au comportement réservé au développement.
 
-**Status: IN PROGRESS**
+**Statut : EN COURS**
+
 Réexaminez la documentation lorsque le code ou le comportement du déploiement change. Supprimez ou remplacez alors les références obsolètes aux nombres de tests antérieurs, aux états de migration, aux configurations de déploiement et au comportement réservé au développement.
 
 ---
 
-# Additional Security Hardening
+# Durcissement de sécurité supplémentaire
 
-The numbered security audit covers the primary application security controls.
+L'audit de sécurité numéroté couvre les contrôles de sécurité applicatifs principaux.
 
-Additional hardening was performed after the original audit sequence and is part of the current security baseline.
+Un durcissement supplémentaire a été effectué après la séquence d'audit originale et fait partie de la ligne de base de sécurité actuelle.
 
-These controls are documented here because they represent important security properties of the current deployment.
-
----
-
-## Container Hardening
-
-The production LUMS container runs with a hardened Docker configuration.
-
-The production container uses:
-
-* non-root application user
-* read-only root filesystem
-* dropped Linux capabilities
-* `no-new-privileges`
-* restricted temporary filesystems
-* read-only secret mount
-* dedicated persistent application-data volume
-* restart policy
-* loopback-only host publication of the application port
-
-The application root filesystem is therefore not writable during normal operation.
-
-Writable locations are explicitly limited to the locations required by the application.
-
-The production container was independently inspected to verify the effective runtime configuration.
-
-The hardened runtime was also tested by verifying that:
-
-* application filesystem writes fail
-* `/tmp` remains available where required
-* `/var/lib/lums` remains writable
-* the secret file remains read-only
-* the application remains operational
+Ces contrôles sont documentés ici car ils représentent des propriétés de sécurité importantes du déploiement actuel.
 
 ---
 
-## Network Exposure
+## Durcissement du conteneur
 
-The LUMS application port is not directly exposed to the LAN.
+Le conteneur LUMS de production s'exécute avec une configuration Docker durcie.
 
-The Docker application port is bound to the loopback interface:
+Le conteneur de production utilise :
+
+* utilisateur d'application non-root
+* système de fichiers racine en lecture seule
+* capacités Linux réduites
+* `pas-de-nouveaux-privileges`
+* systèmes de fichiers temporaires restreints
+* montage des secrets en lecture seule
+* volume de données d'application persistantes dédié
+* politique de redémarrage
+* publication du port d'application en loopback uniquement
+
+Le système de fichiers racine de l'application n'est donc pas accessible en écriture pendant l'exploitation normale.
+
+Les emplacements accessibles en écriture sont explicitement limités aux emplacements requis par l'application.
+
+Le conteneur de production a été inspecté indépendamment pour vérifier la configuration d'exécution effective.
+
+Le runtime durci a également été testé en vérifiant que :
+
+* les écritures du système de fichiers d'application échouent
+* `/tmp` reste disponible où nécessaire
+* `/var/lib/lums` reste accessible en écriture
+* le fichier de secret reste en lecture seule
+* l'application reste opérationnelle
+
+---
+
+## Exposition réseau
+
+Le port d'application LUMS n'est pas directement exposé au LAN.
+
+Le port d'application Docker est lié à l'interface loopback :
 
 `127.0.0.1:5050`
 
-External access is provided through Nginx.
+L'accès externe est fourni via Nginx.
 
-The production host exposes the intended network services through the firewall and reverse proxy.
+L'hôte de production expose les services réseau prévus via le pare-feu et le proxy inverse.
 
-The deployment was verified to prevent direct remote access to the internal Docker application port.
+Le déploiement a été vérifié pour empêcher l'accès à distance direct au port d'application Docker interne.
 
-The firewall uses a default-deny model for incoming and routed traffic.
+Le pare-feu utilise un modèle par défaut-refuser pour le trafic entrant et routé.
 
-The intended externally reachable services are:
+Les services externes prévus et accessibles sont :
 
 * SSH
 * HTTP
 * HTTPS
 
-HTTP requests are redirected to HTTPS by the web server.
+Les demandes HTTP sont redirigées vers HTTPS par le serveur web.
 
-The default Nginx site was removed so that unrelated default content is not exposed.
-
----
-
-## Transport Security
-
-Administrative web access is provided through HTTPS.
-
-HTTP is redirected to HTTPS.
-
-The TLS endpoint is handled by Nginx rather than the Flask/Gunicorn application directly.
-
-This keeps transport security and application serving separated.
-
-The internal Gunicorn application port is therefore not intended to be a public HTTP endpoint.
-
-The current deployment is intended for controlled internal infrastructure.
-
-A future deployment with direct public-Internet exposure would require an additional security review.
+Le site Nginx par défaut a été supprimé afin que le contenu par défaut non lié ne soit pas exposé.
 
 ---
 
-## Secrets and Configuration
+## Sécurité du transport
 
-Production secrets are not stored in the application source tree.
+L'accès web administratif est fourni via HTTPS.
 
-The LUMS secret key is supplied through a protected secret file.
+HTTP est redirigé vers HTTPS.
 
-The production container receives the secret through:
+Le point de terminaison TLS est géré par Nginx plutôt que directement par l'application Flask/Gunicorn.
+
+Cela sépare la sécurité du transport et la prestation d'application.
+
+Le port d'application Gunicorn interne n'est donc pas destiné à être un point de terminaison HTTP public.
+
+Le déploiement actuel est destiné à une infrastructure interne contrôlée.
+
+Un déploiement futur avec exposition directe à l'Internet public nécessiterait un examen de sécurité supplémentaire.
+
+---
+
+## Secrets et configuration
+
+Les secrets de production ne sont pas stockés dans l'arborescence source de l'application.
+
+La clé secrète LUMS est fournie via un fichier secret protégé.
+
+Le conteneur de production reçoit le secret via :
 
 `/run/secrets/lums_secret`
 
-The secret file is mounted read-only.
+Le fichier secret est monté en lecture seule.
 
-The application reads the secret through the configured secret-file mechanism.
+L'application lit le secret via le mécanisme du fichier secret configuré.
 
-Repository and Docker build-context handling was reviewed to prevent accidental inclusion of:
+La gestion du dépôt et du contexte de construction Docker a été examinée pour prévenir l'inclusion accidentelle de :
 
-* database files
-* backup files
-* secret files
-* private keys
-* certificates
-* runtime logs
-* local backup artifacts
+* fichiers de base de données
+* fichiers de sauvegarde
+* fichiers secrets
+* clés privées
+* certificats
+* journaux de runtime
+* artefacts de sauvegarde locaux
 
-The repository also ignores common temporary backup patterns used during development.
+Le dépôt ignore également les modèles de sauvegarde temporaire courants utilisés pendant le développement.
 
 ---
 
-## Dependency and Build Security
+## Sécurité des dépendances et de la construction
 
-The production Docker image uses a pinned Python base-image digest.
+L'image Docker de production utilise un condensé de l'image de base Python épinglé.
 
-The production runtime dependencies are explicitly version-pinned.
+Les dépendances de runtime de production sont explicitement épinglées en version.
 
-The current production dependency set includes:
+L'ensemble de dépendances actuel de production incluant :
 
 * Flask `3.1.3`
 * argon2-cffi `25.1.0`
 * Gunicorn `23.0.0`
 
-The Docker build context is restricted through `.dockerignore`.
+Le contexte de construction Docker est restreint via `.dockerignore`.
 
-Repeated production builds were compared during the audit.
+Les constructions de production répétées ont été comparées lors de l'audit.
 
-The relevant dependency and package metadata remained consistent between repeated builds, apart from expected generated Python bytecode differences.
+Les métadonnées de dépendance et de paquets pertinentes sont restées cohérentes entre les constructions répétées, à l'exception des différences de bytecode Python générées attendues.
 
-This provides a reproducible baseline for the production image while keeping the build context limited.
-
----
-
-## Filesystem and Runtime Permissions
-
-The production application runs as the dedicated `lums` user rather than root.
-
-Persistent application data is stored in the dedicated LUMS data volume.
-
-The application root filesystem is read-only.
-
-Runtime write access is restricted to explicitly required locations.
-
-The production runtime was verified to reject unauthorized writes to the application filesystem.
-
-This reduces the impact of accidental or malicious file modification inside the application container.
+Cela fournit une base reproductible pour l'image de production tout en gardant le contexte de construction limité.
 
 ---
 
-# Audit de Sécurité Conclusion
+## Permissions du système de fichiers et du runtime
 
-The current LUMS implementation has undergone a broad security review covering:
+L'application de production s'exécute en tant qu'utilisateur dédié `lums` plutôt que root.
 
-* authentication
-* authorization
-* RBAC
-* session security
-* CSRF protection
-* login rate limiting
-* client-token security
-* API validation
-* SQL injection resistance
-* SQLite integrity
-* update execution
-* timeout handling
-* job recovery
-* package-management robustness
-* result validation
-* simulation
-* continuous integration
-* audit logging
-* container hardening
-* network exposure
-* transport security
-* secrets handling
-* filesystem permissions
-* dependency and build security
+Les données persistantes de l'application sont stockées dans le volume de données LUMS dédié.
 
-The numbered audit results are:
+Le système de fichiers racine de l'application est en lecture seule.
 
-| Audit | Area                                   | Status                    |
+L'accès en écriture au runtime est restreint aux emplacements explicitement requis.
+
+Le runtime de production a été vérifié pour rejeter les écritures non autorisées au système de fichiers de l'application.
+
+Cela réduit l'impact de la modification de fichier accidentelle ou malveillante à l'intérieur du conteneur d'application.
+
+---
+
+# Conclusion de l'audit de sécurité
+
+L'implémentation actuelle de LUMS a fait l'objet d'un examen de sécurité approfondie couvrant :
+
+* l'authentification
+* l'autorisation
+* le RBAC
+* la sécurité des sessions
+* la protection CSRF
+* la limitation du taux de connexion
+* la sécurité des jetons clients
+* la validation des API
+* la résistance à l'injection SQL
+* l'intégrité de SQLite
+* l'exécution des mises à jour
+* la gestion des timeouts
+* la récupération des jobs
+* la robustesse de la gestion des paquets
+* la validation des résultats
+* la simulation
+* l'intégration continue
+* la journalisation d'audit
+* le durcissement des conteneurs
+* l'exposition réseau
+* la sécurité du transport
+* la gestion des secrets
+* les permissions du système de fichiers
+* la sécurité des dépendances et de la construction
+
+Les résultats d'audit numérotés sont :
+
+| Audit | Domaine                                   | Statut                    |
 | ----- | -------------------------------------- | ------------------------- |
-| #01   | SQLite Foreign Keys                    | PASS                      |
-| #02   | SQLite Runtime Configuration           | PASS                      |
-| #03   | Update Timeout / Process Handling      | PASS                      |
-| #04   | Login Rate Limiting                    | PASS                      |
-| #05   | API Input Validation                   | PASS                      |
-| #06   | Session Revocation                     | PASS                      |
-| #07   | Client Token Rotation                  | PASS                      |
-| #08   | IP Address Handling / Offline Networks | PASS                      |
-| #09   | Job Recovery / Checkpointing           | PASS                      |
-| #10   | APT Robustness                         | PASS                      |
-| #11   | Arch Reboot Detection                  | PASS                      |
-| #12   | Unit Tests / API Result Validation     | PASS                      |
-| #13   | Simulation Tests                       | PASS                      |
-| #14   | Continuous Integration                 | PASS                      |
-| #15   | Application / Audit Logging            | PASS                      |
-| #16   | Versioning / Releases                  | REVIEWED — OPEN BY DESIGN |
-| #17   | Contrôle d'Accès Basé sur les Rôles              | PASS                      |
-| #18   | Documentation Review                   | IN PROGRESS               |
-| #01   | Clés étrangères SQLite                 | RÉUSSI                    |
-| #02   | Configuration d'exécution SQLite       | RÉUSSI                    |
-| #03   | Délai de mise à jour / Gestion des processus | RÉUSSI              |
-| #04   | Limitation du taux de connexion        | RÉUSSI                    |
-| #05   | Validation des entrées de l'API        | RÉUSSI                    |
-| #06   | Révocation de session                  | RÉUSSI                    |
-| #07   | Rotation des tokens clients            | RÉUSSI                    |
-| #08   | Gestion des adresses IP / Réseaux hors ligne | RÉUSSI              |
-| #09   | Récupération de job / Checkpointing    | RÉUSSI                    |
-| #10   | Robustesse APT                         | RÉUSSI                    |
-| #11   | Détection de redémarrage Arch          | RÉUSSI                    |
-| #12   | Tests unitaires / Validation des résultats de l'API | RÉUSSI    |
-| #13   | Tests de simulation                    | RÉUSSI                    |
-| #14   | Intégration continue                   | RÉUSSI                    |
-| #15   | Journalisation applicative / d'audit   | RÉUSSI                    |
-| #16   | Versionnement / Releases               | Vérifier les releases et tags actuels du dépôt |
-| #17   | Contrôle d'accès basé sur les rôles    | RÉUSSI                    |
+| #01   | Clés étrangères SQLite                    | RÉUSSI                      |
+| #02   | Configuration d'exécution SQLite           | RÉUSSI                      |
+| #03   | Délai de mise à jour / Gestion des processus      | RÉUSSI                      |
+| #04   | Limitation du taux de connexion                    | RÉUSSI                      |
+| #05   | Validation des entrées de l'API                   | RÉUSSI                      |
+| #06   | Révocation de session                     | RÉUSSI                      |
+| #07   | Rotation des jetons clients                  | RÉUSSI                      |
+| #08   | Gestion des adresses IP / Réseaux hors ligne | RÉUSSI                      |
+| #09   | Récupération de job / Checkpointing           | RÉUSSI                      |
+| #10   | Robustesse APT                         | RÉUSSI                      |
+| #11   | Détection de redémarrage Arch                  | RÉUSSI                      |
+| #12   | Tests unitaires / Validation des résultats de l'API     | RÉUSSI                    |
+| #13   | Tests de simulation                       | RÉUSSI                      |
+| #14   | Intégration continue                 | RÉUSSI                      |
+| #15   | Journalisation applicative / d'audit            | RÉUSSI                      |
+| #16   | Versioning / Releases                  | EXAMINÉ — OUVERT PAR CONCEPTION |
+| #17   | Contrôle d'accès basé sur les rôles              | RÉUSSI                      |
+| #18   | Révision de la documentation                   | EN COURS               |
 
-The technical security controls reviewed in audits #01–#15 and #17 have passed.
+Les contrôles de sécurité technique examinés dans les audits #01–#15 et #17 ont réussi.
 
-Audit #16 remains intentionally open because LUMS has not yet reached its first official stable release.
+L'audit #16 reste intentionnellement ouvert car LUMS n'a pas encore atteint sa première release officielle stable.
 
-Audit #18 remains open until the complete project documentation has been reviewed and synchronized with the final implementation state.
+L'audit #18 reste ouvert jusqu'à ce que l'ensemble complet de la documentation du projet ait été examiné et synchronisé avec l'état final d'implémentation.
 La disponibilité des releases et des tags peut évoluer ; consultez les [releases](https://github.com/NovaForgeCtrl/LUMS/releases) et les [tags](https://github.com/NovaForgeCtrl/LUMS/tags) actuels du dépôt.
 
-No security audit result should be interpreted as a guarantee that LUMS is free from vulnerabilities.
+Aucun résultat d'audit de sécurité ne doit être interprété comme une garantie que LUMS est exempt de vulnérabilités.
 
-Security is an ongoing process.
+La sécurité est un processus continu.
 
-Changes to the application, Agent, dependencies, container configuration, network exposure, authentication model, or deployment architecture should trigger another security review of the affected controls.
+Les modifications apportées à l'application, à l'agent, aux dépendances, à la configuration du conteneur, à l'exposition réseau, au modèle d'authentification ou à l'architecture de déploiement doivent déclencher un autre examen de sécurité des contrôles affectés.
 
 ---
 
-# Ligne de Base de Sécurité
+# Ligne de base de sécurité
 
-The current security baseline is based on the verified implementation and production deployment state.
+La ligne de base de sécurité actuelle est basée sur l'implémentation vérifiée et l'état de déploiement de production.
 
-The baseline includes:
-
-* server-side authentication
-* server-side RBAC
-* Argon2 password hashing
-* SHA-256 client-token digests
-* CSRF protection
-* login rate limiting
-* parameterized SQL
-* validated API input
-* controlled package-manager execution
-* update-job recovery
-* audit logging
-* hardened Docker runtime
-* HTTPS through Nginx
-* loopback-only application-port exposure
-* firewall restrictions
-* protected production secrets
-* pinned production dependencies
-* restricted filesystem permissions
-* automated security testing
-
-Future changes should preserve these properties unless a deliberate architectural change replaces them with an equivalent or stronger control.
-# Base de sécurité
-
-Cette base décrit les contrôles configurés dans le code source et les consignes de déploiement. Elle ne prouve pas qu'une installation particulière les applique ; vérifiez les paramètres effectifs dans l'environnement cible.
-
-La base comprend :
+La ligne de base comprend :
 
 * authentification côté serveur
 * RBAC côté serveur
 * hachage de mot de passe Argon2
-* condensés SHA-256 des tokens clients
+* condensés SHA-256 des jetons clients
 * protection CSRF
 * limitation du taux de connexion
 * SQL paramétré
 * entrée API validée
 * exécution contrôlée du gestionnaire de paquets
-* récupération de job de mise à jour
+* récupération des jobs de mise à jour
 * journalisation d'audit
 * exécution Docker durcie
 * HTTPS via Nginx
@@ -1649,60 +1561,60 @@ Les modifications futures devraient préserver ces propriétés, sauf si un chan
 
 ---
 
-# Maintenance de Sécurité
+# Maintenance de sécurité
 
-Security controls should be revalidated when significant changes are introduced.
+Les contrôles de sécurité doivent être revalidés lorsque des changements importants sont introduits.
 
-Examples include:
+Les exemples incluent :
 
-* authentication changes
-* new user roles
-* new API endpoints
-* package-management changes
-* Agent execution changes
-* database migrations
-* dependency updates
-* Dockerfile changes
-* container-runtime changes
-* reverse-proxy changes
-* firewall changes
-* secret-management changes
-* release preparation
+* changements d'authentification
+* nouveaux rôles utilisateur
+* nouveaux points de terminaison API
+* changements de gestion des paquets
+* changements d'exécution de l'agent
+* migrations de base de données
+* mises à jour des dépendances
+* changements de Dockerfile
+* changements du runtime du conteneur
+* changements du proxy inverse
+* changements du pare-feu
+* changements de gestion des secrets
+* préparation de la release
 
-Security testing should be performed before publishing an official release.
+Les tests de sécurité doivent être effectués avant de publier une release officielle.
 
-The security documentation should be updated whenever the verified security baseline changes.
-
----
-
-# Préparation de la Mise en Œuvre
-
-The first official LUMS release will be created only after:
-
-1. implementation work is complete
-2. security review is complete
-3. documentation review is complete
-4. the full automated test suite passes
-5. CI passes
-6. the final version is defined
-7. the Git tag is created
-8. the GitHub Release is published
-
-Until then, LUMS remains an actively developed project.
+La documentation de sécurité doit être mise à jour chaque fois que la ligne de base de sécurité vérifiée change.
 
 ---
 
-# Déclaration Finale
+# Préparation de la mise en œuvre
 
-LUMS is designed as a controlled Linux update-management platform with security as a core architectural concern.
+La première release officielle LUMS ne sera créée qu'après :
 
-The security model does not rely on a single protective mechanism.
+1. la fin du travail d'implémentation
+2. la fin de l'examen de sécurité
+3. la fin de l'examen de la documentation
+4. la réussite complète de la suite de tests automatisés
+5. la réussite de l'IC
+6. la définition de la version finale
+7. la création de l'étiquette Git
+8. la publication de la Release GitHub
 
-Instead, authentication, authorization, validation, controlled execution, persistence, recovery, logging, container isolation, network restrictions, and automated testing work together as layered controls.
+Jusqu'à présent, LUMS reste un projet en développement actif.
 
-The project deliberately favors explicit server-side enforcement over security-by-interface.
+---
 
-The current security baseline is documented according to the verified implementation state rather than historical development behavior.
+# Déclaration finale
+
+LUMS est conçu comme une plateforme de gestion des mises à jour Linux contrôlée avec la sécurité comme préoccupation architecturale fondamentale.
+
+Le modèle de sécurité ne repose pas sur un seul mécanisme de protection.
+
+Au lieu de cela, l'authentification, l'autorisation, la validation, l'exécution contrôlée, la persistance, la récupération, la journalisation, l'isolation des conteneurs, les restrictions réseau et les tests automatisés fonctionnent ensemble en tant que contrôles en couches.
+
+Le projet favorise délibérément l'application explicite côté serveur plutôt que la sécurité par interface.
+
+La ligne de base de sécurité actuelle est documentée selon l'état d'implémentation vérifiée plutôt que le comportement de développement historique.
 
 ---
 

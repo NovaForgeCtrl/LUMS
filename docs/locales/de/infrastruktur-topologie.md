@@ -40,13 +40,7 @@ Client entfernt, werden Beziehungen gelöscht, die auf diesen Client verweisen.
 
 ## Karte lesen
 
-Die Karte ordnet Knoten nach Kategorien an und zeichnet für jede erfasste
-Beziehung eine gerichtete Kante. Eine **gemeinsam genutzte Abhängigkeit** ist
-ein Knoten, auf den mindestens zwei andere Knoten mit `depends on` verweisen.
-Dies ist ein nützlicher Hinweis auf einen möglichen zentralen Ausfallpunkt,
-aber keine vollständige Verfügbarkeits- oder Auswirkungsanalyse. Die Karte
-berücksichtigt weder Redundanz, Failover und Kapazität noch
-Netzwerksegmentierung oder nicht erfasste Abhängigkeiten.
+Die Karte ordnet Knoten nach Kategorien an und zeichnet für jede erfasste Beziehung eine gerichtete Kante. Eine **gemeinsam genutzte Abhängigkeit** ist ein Knoten, auf den mindestens zwei andere Knoten mit `depends on` verweisen. Dies ist ein nützlicher Hinweis auf einen möglichen zentralen Ausfallpunkt, aber keine vollständige Verfügbarkeits- oder Auswirkungsanalyse. Die Karte berücksichtigt weder Redundanz, Failover und Kapazität noch Netzwerksegmentierung oder nicht erfasste Abhängigkeiten.
 
 Verwende die Inventar- und Beziehungstabellen für genaue Angaben zu Hostname,
 IP-Adresse, Rolle, Standort und Beziehungen. Die Topologie verwendet das

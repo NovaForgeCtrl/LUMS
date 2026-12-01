@@ -2,8 +2,8 @@
 
 After the `Tests` workflow passes on `main`, the `Updater package` workflow
 creates a `lums-update-tools-<commit>.tar.gz` artefact and a SHA-256 checksum.
-Download it from that successful workflow run's **Artifacts** section; build
-artifacts are retained for 90 days.
+Download it from that successful workflow run's **Artefacts** section; build
+artefacts are retained for 90 days.
 
 When a GitHub Release is published, the workflow runs the test suite against
 the released tag before attaching the updater archive and a deterministic

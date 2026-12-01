@@ -101,8 +101,9 @@ The telemetry endpoint requires client authentication using the configured
 LUMS client token.
 
 The agent sends requests over HTTPS when connecting to a remote server.
-Plain HTTP is permitted only for `localhost`, `127.0.0.1` and `::1`. Remote server connections require HTTPS. An optional CA file
-can be configured for certificate verification.
+Plain HTTP is permitted only for `localhost`, `127.0.0.1` and `::1`. Remote
+server connections require HTTPS. An optional CA file can be configured for
+certificate verification.
 
 The agent does not include the client token in the JSON payload or log it.
 The systemd service uses a restricted execution environment and does not
@@ -182,5 +183,5 @@ The `/monitoring` page distinguishes between no samples, basic telemetry without
 - **Missing history:** Check client-view permissions and the requested time range (1–168 hours).
 
 For the dashboard's status thresholds and the limits of its backup-storage
-indicator, see [LUMS_Health_Dashboard.md](../../../LUMS_Health_Dashboard.md). For general guidance,
+indicator, see [LUMS Health Dashboard](LUMS%20Health%20Dashboard.md). For general guidance,
 see [install.md](../../../install.md) and [troubleshooting.md](../../../troubleshooting.md).

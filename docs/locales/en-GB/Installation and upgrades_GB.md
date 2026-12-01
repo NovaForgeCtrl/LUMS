@@ -597,7 +597,7 @@ Runtime logs
 Temporary backup files
 ```
 
-The project uses repository ignore rules to prevent common backup artifacts from being accidentally tracked.
+The project uses repository ignore rules to prevent common backup artefacts from being accidentally tracked.
 
 Before committing changes, inspect the staged file list carefully.
 
@@ -833,7 +833,7 @@ sed -n '1,240p' Dockerfile
 
 Do not add secrets, certificates or production databases to the Docker build context.
 
-The repository contains a `.dockerignore` file to reduce the risk of accidentally including runtime artifacts in the image.
+The repository contains a `.dockerignore` file to reduce the risk of accidentally including runtime artefacts in the image.
 
 ---
 

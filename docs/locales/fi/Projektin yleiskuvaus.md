@@ -1,43 +1,5 @@
 # LUMS
 
-**Linux-päivitysten hallinta ilman hälyä.**
-
-## Alkuun pääsy
-
-LUMS hallitsee Linux-päivityksiä keskitetysti. A server displays clients, installed
-software, and available updates. An agent on each managed Linux system performs
-approved package actions using that system's package manager. LUMS does not
-replace APT on Debian/Ubuntu or pacman on Arch Linux.
-
-**Only using an existing LUMS installation?** Open the address provided by
-your administrator and sign in with your own account. If a feature is missing,
-your account may not have permission to use it. Ask your administrator for
-help; do not share accounts or use a client token as a web password.
-
-**Installing or operating LUMS?** Start with the
-[installation guide](install.md), then read the
-[administration guide](administration.md). If something goes wrong, use the
-[troubleshooting guide](troubleshooting.md). These detailed technical guides
-are maintained in English; translated guides are listed in
-[`docs/README.md`](docs/README.md). Translation coverage can vary, so use the
-English source when a localized procedure is incomplete or differs.
-
-A test run or a successfully built Docker image is **not** a production
-installation. A production deployment also needs HTTPS, a protected application
-secret, persistent data, verified backups, and a hardened container. Do not
-copy production commands until you have checked their placeholders and storage
-paths against your own installation.
-
-### Web interface languages
-
-The web interface offers German, English (US and UK), French, Spanish,
-Simplified Chinese, Japanese, Polish, Swedish, Norwegian Bokmål, and Finnish.
-Choose a language from the upper-right corner of the login page. If you do not
-choose one, LUMS tries to use the browser language; after sign-in, a language
-saved to your account takes precedence. Some technical or dynamic text may
-remain in its original language when a translation is not available. Markdown
-guides are separate from the web interface and are not translated
-automatically.
 **Linux-päivitysten hallinta ilman turhaa kohinaa.**
 
 ## Aloittaminen
@@ -361,7 +323,7 @@ Kirjautumisen takana oleva `/health`-koontinäyttö kokoaa yhteen tietokannan ti
 
 ### Hälytykset
 
-LUMS tarjoaa tallennettujen hälytystietueiden hallintaan rajapinnan ja peruskoontinäytön. Ylläpitäjä voi hallita sääntöjä, käynnistää hälytyksen manuaalisesti sekä kuitata, ratkaista tai eskaloida aktiivisen hälytyksen. Sääntöjen ehtoja ja kynnysarvoja tallennetaan asetuksina, mutta palvelin ei arvioi niitä automaattisesti telemetrian perusteella. Ilmoitusintegraatiot (sähköposti, Slack, PagerDuty ja yleiset webhookit) eivät ole käytettävissä API:n kautta, ja historiatiedot säilytetään poistamalla massatyhjennys käytöstä. Katso [hälytysten hallinnan toteutusrajat](<Hälytyksen hallinta.md>).
+LUMS tarjoaa tallennettujen hälytystietueiden hallintaan rajapinnan ja peruskoontinäytön. Ylläpitäjä voi hallita sääntöjä, käynnistää hälytyksen manuaalisesti sekä kuitata, ratkaista tai eskaloida aktiivisen hälytyksen. Sääntöjen ehtoja ja kynnysarvoja tallennetaan asetuksina, mutta palvelin ei arvioi niitä automaattisesti telemetrian perusteella. Ilmoitusintegraatiot (sähköposti, Slack, PagerDuty ja yleiset webhookit) eivät ole käytettävissä API:n kautta, ja historiatiedot säilytetään poistamalla massatyhjennys käytöstä. Katso [hälytysten hallinnan toteutusrajat](<Hälytysten hallinta.md>).
 Valvottavuus
 
 ```text

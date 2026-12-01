@@ -1,9 +1,6 @@
 # Herunterladbares Paket mit Aktualisierungswerkzeugen
 
-Nachdem der Workflow `Tests` auf `main` erfolgreich war, erstellt der Workflow
-`Updater package` ein Artefakt `lums-update-tools-<commit>.tar.gz` und eine
-SHA-256-Prüfsumme. Lade es im Abschnitt **Artifacts** des erfolgreichen
-Workflow-Laufs herunter; Build-Artefakte werden 90 Tage aufbewahrt.
+Nachdem der Workflow `Tests` auf `main` erfolgreich war, erstellt der Workflow `Updater package` ein Artefakt `lums-update-tools-<commit>.tar.gz` und eine SHA-256-Prüfsumme. Lade es im Abschnitt **Artifacts** des erfolgreichen Workflow-Laufs herunter; Build-Artefakte werden 90 Tage aufbewahrt.
 
 Bei Veröffentlichung eines GitHub-Releases führt der Workflow die Testsuite
 für den veröffentlichten Tag aus, bevor er das Updater-Archiv und ein

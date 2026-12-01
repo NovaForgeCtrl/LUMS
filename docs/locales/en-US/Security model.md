@@ -1,7 +1,7 @@
 # LUMS Security Documentation
 
 <!-- LUMS-POSTGRES-STATUS-2026-11-15 -->
-# PostgreSQL successor security status
+## PostgreSQL successor security status
 
 **Status date: 15 November 2026**
 

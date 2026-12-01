@@ -55,8 +55,7 @@ Authentication and authorisation are deliberately separated.
 
 A valid authenticated session does not automatically grant access to every administrative operation.
 
-Authorization is enforced server-side. The web interface additionally hides functions that are not available to the current role, but UI visibility is never treated as a security boundary.
-authorisation is enforced server-side. The web interface additionally hides functions that are not available to the current role, but UI visibility is never treated as a security boundary.
+Authorisation is enforced server-side. The web interface additionally hides functions that are not available to the current role, but UI visibility is never treated as a security boundary.
 
 ---
 
@@ -1683,7 +1682,7 @@ The security model does not rely on a single protective mechanism.
 
 Instead, authentication, authorisation, validation, controlled execution, persistence, recovery, logging, container isolation, network restrictions, and automated testing work together as layered controls.
 
-The project deliberately favors explicit server-side enforcement over security-by-interface.
+The project deliberately favours explicit server-side enforcement over security-by-interface.
 
 The current security baseline is documented according to the verified implementation state rather than historical development behavior.
 

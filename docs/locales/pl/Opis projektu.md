@@ -21,7 +21,7 @@ help; do not share accounts or use a client token as a web password.
 are maintained in English; translated guides are listed in
 [`docs/README.md`](docs/README.md). Translation coverage can vary, so use the
 English source when a localized procedure is incomplete or differs.
-**Instalujesz LUMS lub nim zarządzasz?** Zacznij od [przewodnika instalacji](<Instalacja i aktualizacje.md>), następnie przeczytaj [przewodnik administracji](<Administracja i kopie zapasowe.md>). Jeśli coś pójdzie nie tak, skorzystaj z [przewodnika rozwiązywania problemów](<Rozwiązywanie problemów.md>). Dostępne są również tłumaczenia, ale ich zakres może różnić się od angielskich oryginałów technicznych. [Indeks dokumentacji](../../README.md) wymienia dostępne wersje językowe.
+**Instalujesz LUMS lub nim zarządzasz?** Zacznij od [przewodnika instalacji](Instalacja%20i%20aktualizacje.md), następnie przeczytaj [przewodnik administracji](Administracja%20i%20kopie%20zapasowe.md). Jeśli coś pójdzie nie tak, skorzystaj z [przewodnika rozwiązywania problemów](Rozwiązywanie%20problemów.md). Dostępne są również tłumaczenia, ale ich zakres może różnić się od angielskich oryginałów technicznych. [Indeks dokumentacji](../../README.md) wymienia dostępne wersje językowe.
 
 A test run or a successfully built Docker image is **not** a production
 installation. A production deployment also needs HTTPS, a protected application
@@ -32,48 +32,48 @@ paths against your own installation.
 ### Web interface languages
 
 The web interface offers German, English (US and UK), French, Spanish,
-Simplified Chinese, Japanese, Polish, Swedish, Norwegian Bokmål, and Finnish.
-Choose a language from the upper-right corner of the login page. If you do not
-choose one, LUMS tries to use the browser language; after sign-in, a language
-saved to your account takes precedence. Some technical or dynamic text may
-remain in its original language when a translation is not available. Markdown
-guides are separate from the web interface and are not translated
-automatically.
+Uproszczony chiński, japoński, polski, szwedzki, norweski Bokmål i fiński.
+Wybierz język z prawego górnego rogu strony logowania. Jeśli nie wybierzesz,
+LUMS spróbuje użyć języka przeglądarki; po zalogowaniu język zapisany na koncie
+ma pierwszeństwo. Niektóre teksty techniczne lub dynamiczne mogą pozostać w
+oryginalnym języku, gdy tłumaczenie nie jest dostępne. Przewodniki Markdown
+są oddzielne od interfejsu sieciowego i nie są tłumaczone automatycznie.
 
 ---
 
-LUMS is a Linux update management server designed to provide controlled, auditable, and secure software and update management for Linux clients.
+LUMS to serwer do zarządzania aktualizacjami Linuksa zaprojektowany w celu zapewnienia kontrolowanego, podlegającego audytowi i bezpiecznego zarządzania oprogramowaniem i aktualizacjami dla klientów Linuksa.
 
-Instead of relying on uncontrolled client-side update activity, LUMS provides a central management layer for software inventory, update detection, package operations, update jobs, execution monitoring, and result reporting.
+Zamiast polegać na niekontrolowanej aktywności aktualizacji po stronie klienta, LUMS zapewnia centralną warstwę zarządzania dla inwentarza oprogramowania, wykrywania aktualizacji, operacji na pakietach, zadań aktualizacji, monitorowania wykonania i raportowania wyników.
 
-LUMS is designed for environments where updates should be **visible, controlled, traceable, and recoverable**.
+LUMS jest przeznaczony dla środowisk, gdzie aktualizacje powinny być **widoczne, kontrolowane, śledzone i możliwe do odzyskania**.
 
 ---
 
-Co to jest LUMS?
+## Co to jest LUMS?
 
-LUMS (**Linux Update Management Server**) consists of a central server and lightweight Linux clients.
+LUMS (**Linux Update Management Server** - Serwer Zarządzania Aktualizacjami Linux) składa się z serwera centralnego i lekkich klientów Linuksa.
 
-The server provides the management interface, API, authentication, authorization, job management, audit logging, and persistent state.
+Serwer zapewnia interfejs zarządzania, API, uwierzytelnianie, autoryzację, zarządzanie zadaniami, rejestrowanie audytu i stan trwały.
 
-The client-side agent performs local package-manager operations and reports the results back to the server.
+Agent po stronie klienta wykonuje operacje menedżera pakietów lokalnych i raportuje wyniki z powrotem do serwera.
 
-The basic architecture is:
+Podstawowa architektura to:
 
 ```text
                     ┌──────────────────────┐
-                    │      Web Browser      │
+                    │   Przeglądarka sieciowa│
                     └──────────┬───────────┘
                                │
                                ▼
                     ┌──────────────────────┐
-                    │     LUMS Server      │
+                    │     Serwer LUMS      │
                     │                      │
-                    │ Web UI / API         │
-                    │ Authentication       │
+                    │ Interfejs sieciowy   │
+                    │ API                  │
+                    │ Uwierzytelnianie     │
                     │ RBAC                 │
-                    │ Job Management       │
-                    │ Audit Logging        │
+                    │ Zarządzanie zadaniami│
+                    │ Rejestrowanie audytu │
                     │ SQLite               │
                     └──────────┬───────────┘
                                │
@@ -83,38 +83,38 @@ The basic architecture is:
               │                                 │
               ▼                                 ▼
       ┌─────────────────┐             ┌─────────────────┐
-      │   Linux Client  │             │   Linux Client  │
+      │  Klient Linux   │             │  Klient Linux   │
       │                 │             │                 │
-      │ LUMS Agent      │             │ LUMS Agent      │
-      │ Package Manager │             │ Package Manager │
+      │ Agent LUMS      │             │ Agent LUMS      │
+      │ Menedżer pakietów│             │ Menedżer pakietów│
       │ Watcher         │             │ Watcher         │
       └─────────────────┘             └─────────────────┘
 ```
 
 ---
 
-Dlaczego LUMS?
+## Dlaczego LUMS?
 
-Linux systems already provide excellent package-management tools.
+Systemy Linux już oferują doskonałe narzędzia do zarządzania pakietami.
 
-LUMS does not attempt to replace them.
+LUMS nie próbuje ich zastępować.
 
-Instead, LUMS provides a management layer around those tools so that administrators can centrally answer questions such as:
+Zamiast tego LUMS zapewnia warstwę zarządzania wokół tych narzędzi, dzięki czemu administratorzy mogą centralnie odpowiedzieć na pytania takie jak:
 
-* Which clients exist?
-* Which software is installed?
-* Which updates are available?
-* Which packages should be installed or removed?
-* Which update jobs are running?
-* What happened during an update?
-* Did the client successfully report the result?
-* Was a reboot required?
-* Can an interrupted job recover safely?
-* Who initiated an administrative action?
+* Którzy klienci istnieją?
+* Jakie oprogramowanie jest zainstalowane?
+* Jakie aktualizacje są dostępne?
+* Które pakiety powinny być zainstalowane lub usunięte?
+* Które zadania aktualizacji są uruchomione?
+* Co się stało podczas aktualizacji?
+* Czy klient pomyślnie zgłosił wynik?
+* Czy był wymagany restart?
+* Czy przerwane zadanie może bezpiecznie się odzyskać?
+* Kto zainicjował działanie administracyjne?
 
-The goal is not to hide the underlying Linux package manager.
+Celem nie jest ukrycie podstawowego menedżera pakietów Linuksa.
 
-The goal is to make its operation **manageable and auditable**.
+Celem jest sprawienie, aby jego operacja była **zarządzalna i podlegająca audytowi**.
 
 ---
 
@@ -1081,7 +1081,7 @@ Administrators with `backups.manage` can create validated `.db` or `.db.gz`
 database backups in a server-configured directory and choose a safe subfolder
 within that mounted location. See [`administration.md`](administration.md) and
 the in-app Markdown restore guide for Docker storage setup and recovery.
-Administratorzy z `backups.manage` mogą tworzyć zwalidowane kopie zapasowe bazy danych `.db` lub `.db.gz` w katalogu skonfigurowanym na serwerze i wybierać bezpieczny podfolder w tej zamontowanej lokalizacji. Zobacz [`administration.md`](<Administracja i kopie zapasowe.md>) oraz wbudowany w aplikację przewodnik przywracania w formacie Markdown dla konfiguracji przechowywania w Dockerze i odzyskiwania.
+Administratorzy z `backups.manage` mogą tworzyć zwalidowane kopie zapasowe bazy danych `.db` lub `.db.gz` w katalogu skonfigurowanym na serwerze i wybierać bezpieczny podfolder w tej zamontowanej lokalizacji. Zobacz [`Administracja i kopie zapasowe.md`](Administracja%20i%20kopie%20zapasowe.md) oraz wbudowany w aplikację przewodnik przywracania w formacie Markdown dla konfiguracji przechowywania w Dockerze i odzyskiwania.
 
 User passwords are stored using Argon2 password hashing rather than plaintext or reversible encryption.
 
