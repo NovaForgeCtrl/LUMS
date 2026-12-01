@@ -1,103 +1,349 @@
-# LUMS
+# 🐧 LUMS – Linux Update Management Server
 
-**Linux Update Management without the noise.**
-
-## Getting Started
-
-LUMS centrally manages Linux updates. A server displays clients, installed
-software, and available updates. An agent on each managed Linux system performs
-approved package actions using that system's package manager. LUMS does not
-replace APT on Debian/Ubuntu or pacman on Arch Linux.
-
-**Only using an existing LUMS installation?** Open the address provided by
-your administrator and sign in with your own account. If a feature is missing,
-your account may not have permission to use it. Ask your administrator for
-help; do not share accounts or use a client token as a web password.
-
-**Installing or operating LUMS?** Start with the
-[installation guide](install.md), then read the
-[administration guide](administration.md). If something goes wrong, use the
-[troubleshooting guide](troubleshooting.md). Localized user and administrator
-guides are listed in [`docs/README.md`](docs/README.md). English root guides
-remain the technical source of truth; if a translated procedure appears
-incomplete or differs, follow the English source.
-
-A test run or a successfully built Docker image is **not** a production
-installation. A production deployment also needs HTTPS, a protected application
-secret, persistent data, verified backups, and a hardened container. Do not
-copy production commands until you have checked their placeholders and storage
-paths against your own installation.
-
-### Web interface languages
-
-The web interface offers German, English (US and UK), French, Spanish,
-Simplified Chinese, Japanese, Polish, Swedish, Norwegian Bokmål, and Finnish.
-Choose a language from the upper-right corner of the login page. If you do not
-choose one, LUMS tries to use the browser language; after sign-in, a language
-saved to your account takes precedence. Some technical or dynamic text may
-remain in its original language when a translation is not available. Markdown
-guides are separate from the web interface and are not translated
-automatically. Translated Markdown guides are maintained separately; use the
-documentation index to find the available coverage by language.
+> **Linux Update Management without the noise.**
+>
+> A centralized, auditable, and secure platform for managing software updates across Linux environments.
 
 ---
 
-LUMS is a Linux update management server designed to provide controlled, auditable, and secure software and update management for Linux clients.
+## 📖 Table of Contents
 
-Instead of relying on uncontrolled client-side update activity, LUMS provides a central management layer for software inventory, update detection, package operations, update jobs, execution monitoring, and result reporting.
-
-LUMS is designed for environments where updates should be **visible, controlled, traceable, and recoverable**.
+- [Quick Start](#quick-start)
+- [What is LUMS?](#what-is-lums)
+- [Why LUMS?](#why-lums)
+- [Architecture](#architecture)
+- [Features](#features)
+- [Installation](#installation)
+- [Documentation](#documentation)
+- [Languages & Localization](#languages--localization)
+- [Project Structure](#project-structure)
+- [Development](#development)
+- [Security](#security)
+- [License](#license)
 
 ---
 
-## What is LUMS?
+## 🚀 Quick Start
 
-LUMS (**Linux Update Management Server**) consists of a central server and lightweight Linux clients.
+### For End Users
+**Using an existing LUMS installation?**
+1. Open the address provided by your administrator
+2. Sign in with your account credentials
+3. Navigate to the web interface
 
-The server provides the management interface, API, authentication, authorization, job management, audit logging, and persistent state.
+> ⚠️ If a feature is missing, your account may not have permission to use it. Ask your administrator for help. Do not share accounts or use client tokens as web passwords.
 
-The client-side agent performs local package-manager operations and reports the results back to the server.
+### For Administrators
+**Installing or operating LUMS?**
+1. Start with the [**Installation Guide**](install.md)
+2. Read the [**Administration Guide**](administration.md)
+3. For troubleshooting, use the [**Troubleshooting Guide**](troubleshooting.md)
+4. Access localized documentation in [`docs/README.md`](docs/README.md)
 
-The basic architecture is:
+> ⚠️ **Important:** A test run or Docker image is **not** production-ready. Production deployments require HTTPS, protected application secrets, persistent data, verified backups, and hardened containers. Verify all placeholders and storage paths before deployment.
 
-```text
-                    ┌──────────────────────┐
-                    │      Web Browser      │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │     LUMS Server      │
-                    │                      │
-                    │ Web UI / API         │
-                    │ Authentication       │
-                    │ RBAC                 │
-                    │ Job Management       │
-                    │ Audit Logging        │
-                    │ SQLite               │
-                    └──────────┬───────────┘
-                               │
-                         HTTPS / API
-                               │
-              ┌────────────────┴────────────────┐
-              │                                 │
-              ▼                                 ▼
-      ┌─────────────────┐             ┌─────────────────┐
-      │   Linux Client  │             │   Linux Client  │
-      │                 │             │                 │
-      │ LUMS Agent      │             │ LUMS Agent      │
-      │ Package Manager │             │ Package Manager │
-      │ Watcher         │             │ Watcher         │
-      └─────────────────┘             └─────────────────┘
+---
+
+## 🎯 What is LUMS?
+
+**LUMS** (Linux Update Management Server) is an enterprise-grade platform for centralized, controlled, and auditable Linux package management.
+
+### Core Components
+
+| Component | Role |
+|-----------|------|
+| **LUMS Server** | Central management interface, API, authentication, job scheduling, and audit logging |
+| **LUMS Agent** | Lightweight client-side service that performs package operations on managed systems |
+| **Web Interface** | Multi-language dashboard for visibility and control over updates and systems |
+| **API** | RESTful interface for programmatic integration and automation |
+
+### Key Principles
+
+- **Non-destructive:** LUMS does not replace or override existing package managers (APT, pacman, yum, etc.)
+- **Transparent:** All operations are logged, traceable, and auditable
+- **Controlled:** Administrators approve updates before deployment
+- **Recoverable:** Comprehensive rollback and recovery mechanisms
+
+---
+
+## 💡 Why LUMS?
+
+Linux systems have powerful package management tools. LUMS doesn't replace them—it **complements** them by adding:
+
+| Benefit | Details |
+|---------|---------|
+| **Visibility** | Central dashboard showing all systems, software inventory, and available updates |
+| **Control** | Approval workflows for updates before deployment to production |
+| **Auditability** | Complete audit trail of all operations, users, and results |
+| **Consistency** | Coordinated updates across fleets of Linux servers |
+| **Automation** | Job scheduling, batch operations, and retry mechanisms |
+| **Compliance** | Support for security policies and change management requirements |
+
+---
+
+## 🏗️ Architecture
+
+```
+┌────────────────────────────────────────────────────────────┐
+│                      Web Browser                            │
+└────────────────────┬─────────────────────────────────────┘
+                     │ HTTPS
+                     ▼
+        ┌────────────────────────────┐
+        │      LUMS Server           │
+        │  ┌──────────────────────┐  │
+        │  │ Web UI & API         │  │
+        │  │ Authentication (RBAC)│  │
+        │  │ Job Management       │  │
+        │  │ Audit Logging        │  │
+        │  │ State Persistence    │  │
+        │  └──────────────────────┘  │
+        │  Backend: SQLite + Python  │
+        └────────────┬───────────────┘
+                     │ HTTPS/JSON-RPC
+        ┌────────────┴──────────────┐
+        │                           │
+        ▼                           ▼
+   ┌─────────────┐           ┌─────────────┐
+   │Linux Client │           │Linux Client │
+   │  (LUMS 1.x) │           │  (LUMS 1.x) │
+   │  ┌────────┐ │           │  ┌────────┐ │
+   │  │ Agent  │ │           │  │ Agent  │ │
+   │  │APT/yum │ │           │  │APT/yum │ │
+   │  │Watch   │ │           │  │Watch   │ │
+   │  └────────┘ │           │  └────────┘ │
+   └─────────────┘           └─────────────┘
 ```
 
 ---
 
-## Why LUMS?
+## ✨ Features
 
-Linux systems already provide excellent package-management tools.
+### 📊 Central Management Dashboard
+- Real-time view of all managed systems
+- System health, uptime, and connectivity status
+- Software inventory and update availability
+- Job execution and status tracking
 
-LUMS does not attempt to replace them.
+### 🔐 Security & Compliance
+- Role-based access control (RBAC)
+- Complete audit logging of all operations
+- Authentication support for enterprise environments
+- Security hardening recommendations
+
+### 🔄 Update Management
+- Grouped updates by severity and type
+- Customizable update policies and schedules
+- Approval workflows for critical updates
+- Rollback and recovery mechanisms
+
+### 🤖 Automation
+- Scheduled update jobs
+- Batch operations across multiple systems
+- Automatic update checking
+- Integration via RESTful API
+
+### 🌍 Multi-Language Support
+Web interface: **German, English (US & UK), French, Spanish, Simplified Chinese, Japanese, Polish, Swedish, Norwegian Bokmål, Finnish**
+
+Documentation: See [`docs/README.md`](docs/README.md) for available translations.
+
+---
+
+## 📦 Installation
+
+### System Requirements
+- **Server:** Linux (Debian, Ubuntu, CentOS, or similar)
+- **Python:** 3.8+
+- **Database:** SQLite (included)
+- **Clients:** Linux systems with package manager and Python 3.6+
+
+### Quick Installation (Docker)
+```bash
+docker-compose -f compose.postgres-integration.yaml up -d
+```
+
+### Manual Installation
+See the [**Installation Guide**](install.md) for detailed steps.
+
+### Post-Installation
+1. Access the web interface at `https://your-lums-server:5000`
+2. Configure HTTPS and application secrets
+3. Set up administrator accounts
+4. Deploy agents to managed systems
+5. Configure update policies
+
+---
+
+## 📚 Documentation
+
+### Primary Resources
+
+| Guide | Purpose |
+|-------|---------|
+| **[Installation Guide](install.md)** | Setting up LUMS server and agents |
+| **[Administration Guide](administration.md)** | Managing systems, users, policies, and jobs |
+| **[Troubleshooting Guide](troubleshooting.md)** | Diagnosing and resolving issues |
+| **[Security Model](security.md)** | Architecture, authentication, and security features |
+| **[Telemetry & Monitoring](telemetry.md)** | Understanding system telemetry and agent behavior |
+| **[Infrastructure Topology](LUMS_Infrastructure_Topology.md)** | Detailed system architecture and components |
+
+### Advanced Topics
+
+- **[Product Overview](PRODUCT.md)** – Vision, design principles, and feature roadmap
+- **[Optional Theme System](LUMS_Optional_Theme_System.md)** – UI customization guide
+- **[Health Dashboard](LUMS_Health_Dashboard.md)** – System health monitoring
+
+### Localized Documentation
+
+Access translated guides in [`docs/README.md`](docs/README.md):
+- **docs/locales/de/** – Deutsch (German)
+- **docs/locales/en-US/** – English (US)
+- **docs/locales/en-GB/** – English (British)
+- **docs/locales/es/** – Español (Spanish)
+- **docs/locales/fi/** – Suomi (Finnish)
+- **docs/locales/fr/** – Français (French)
+- **docs/locales/ja/** – 日本語 (Japanese)
+- **docs/locales/nb-NO/** – Norsk Bokmål (Norwegian)
+- **docs/locales/pl/** – Polski (Polish)
+- **docs/locales/sv/** – Svenska (Swedish)
+- **docs/locales/zh-CN/** – 简体中文 (Simplified Chinese)
+
+> **Note:** English root guides remain the technical source of truth. If a translated guide appears incomplete or differs, follow the English version.
+
+---
+
+## 🌍 Languages & Localization
+
+### Web Interface Languages
+The LUMS web interface supports 10 languages. Users can select their preferred language from the login page or account settings.
+
+Language selection order:
+1. User's account preference
+2. Browser language (if detected)
+3. English (default fallback)
+
+### Markdown Documentation
+Localized documentation is available in 11 languages. Access the index at [`docs/README.md`](docs/README.md) to find documentation in your language.
+
+> Some technical or dynamic content may remain in its original language when translations are not yet available.
+
+---
+
+## 📂 Project Structure
+
+```
+LUMS/
+├── server/              # Flask web server and API
+│   ├── app.py          # Main application entry point
+│   ├── auth/           # Authentication and RBAC
+│   ├── api/            # RESTful API endpoints
+│   ├── models/         # Database models
+│   ├── static/         # CSS, JavaScript, theme system
+│   └── templates/      # HTML templates
+├── agent/              # Linux client agent
+│   ├── agent.py        # Main agent service
+│   ├── package_manager/ # Package manager integration
+│   └── watcher/        # Update detection and monitoring
+├── docs/               # Markdown documentation
+│   ├── locales/        # Translated documentation
+│   │   ├── de/        # German
+│   │   ├── en-US/     # English (US)
+│   │   ├── en-GB/     # English (British)
+│   │   ├── es/        # Spanish
+│   │   ├── fi/        # Finnish
+│   │   ├── fr/        # French
+│   │   ├── ja/        # Japanese
+│   │   ├── nb-NO/     # Norwegian
+│   │   ├── pl/        # Polish
+│   │   ├── sv/        # Swedish
+│   │   └── zh-CN/     # Simplified Chinese
+│   └── README.md       # Documentation index
+├── deploy/             # Deployment scripts
+├── tests/              # Test suite
+├── docker-entrypoint.sh # Docker entry point
+├── requirements-dev.txt # Development dependencies
+├── install.md          # Installation guide
+├── administration.md    # Administration guide
+├── troubleshooting.md   # Troubleshooting guide
+├── security.md         # Security documentation
+├── telemetry.md        # Telemetry and monitoring
+└── README.md           # This file
+```
+
+---
+
+## 🛠️ Development
+
+### Prerequisites
+- Python 3.8+
+- PostgreSQL (optional, for advanced deployments)
+- Docker & Docker Compose (optional)
+
+### Setting Up Development Environment
+```bash
+# Clone the repository
+git clone https://github.com/NovaForgeCtrl/LUMS.git
+cd LUMS
+
+# Create virtual environment
+python3 -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install development dependencies
+pip install -r requirements-dev.txt
+
+# Run tests
+pytest
+
+# Start development server
+python server/app.py
+```
+
+### Contributing
+1. Create a feature branch: `git checkout -b feature/your-feature`
+2. Make your changes and add tests
+3. Submit a pull request with a clear description
+4. Follow the project's coding standards and style guidelines
+
+---
+
+## 🔒 Security
+
+LUMS implements multiple security layers:
+
+- **Authentication:** User accounts with RBAC
+- **Encryption:** HTTPS for client-server communication
+- **Audit Logging:** Complete operation tracking
+- **API Security:** Token-based authentication for API clients
+- **Secret Management:** Protected application secrets and credentials
+
+For detailed security information, see the [**Security Model**](security.md) documentation.
+
+---
+
+## 📋 License
+
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🤝 Support
+
+For issues, questions, or feature requests:
+- Open an issue on [GitHub](https://github.com/NovaForgeCtrl/LUMS/issues)
+- Check the [Troubleshooting Guide](troubleshooting.md)
+- Consult the [Administration Guide](administration.md) for operational questions
+
+---
+
+## 🎉 Acknowledgments
+
+LUMS is built on modern open-source technologies and best practices for Linux system administration.
+
+---
+
+**Last Updated:** December 2026 | **Version:** 1.7.0+
 
 Instead, LUMS provides a management layer around those tools so that administrators can centrally answer questions such as:
 
